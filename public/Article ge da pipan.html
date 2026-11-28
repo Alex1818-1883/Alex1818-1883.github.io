@@ -35,7 +35,6 @@
         /* === 顶部导航栏 === */
         header {
        background-color: transparent;
-            border-bottom: 3px solid #CC0000;
             padding: 20px 40px;
             display: flex;
             justify-content: space-between;
@@ -116,7 +115,7 @@
         }
 
         .article-title {
-            font-size: 3rem;
+            font-size: 4rem;
             font-weight: 900;
             color: #DD0000;
             letter-spacing: 4px;
@@ -140,7 +139,7 @@
         }
 
         .marx-signature {
-            width: 400px;
+            width: 250px;
             height: auto;
             display: block;
             user-select: none;
@@ -202,6 +201,7 @@
 .toc-main-list {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 18px;
 }
 
@@ -950,7 +950,7 @@ font-weight: 400;
 
 <div class="article-header">
     <h1 class="article-title">哥达纲领批判</h1>
-    <div class="article-subtitle">卡尔 · 马克思</div>
+    <div class="article-subtitle">（1875年4—5月）</div>
 
     <div class="article-author">
         <img src="Karl_Marx_signature_(red_version).svg" class="marx-signature" alt="马克思签名" draggable="false">
@@ -1523,6 +1523,83 @@ function closeFootnote() {
         }
     });
 
+
+// 目录平滑滚动，不产生浏览历史记录
+document.querySelectorAll('.toc-panel a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+        const targetId = link.getAttribute("href").substring(1);
+        const target = document.getElementById(targetId);
+
+        if (!target) return;
+
+        event.preventDefault();
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+});
+
+// === 自动记忆阅读位置 ===
+(() => {
+    const storageKey = "reading-position:" + window.location.pathname;
+
+    let saveTimer;
+    let ready = false;
+
+    // 保存当前阅读位置
+    function saveReadingPosition() {
+        if (!ready) return;
+
+        try {
+            localStorage.setItem(
+                storageKey,
+                String(Math.max(0, window.scrollY))
+            );
+        } catch (error) {}
+    }
+
+    // 页面加载完成后恢复上次阅读位置
+    window.addEventListener("pageshow", () => {
+        if (ready) return;
+
+        try {
+            const savedPosition = localStorage.getItem(storageKey);
+
+            if (savedPosition !== null && !window.location.hash) {
+                const position = Number(savedPosition);
+
+                if (Number.isFinite(position)) {
+                    window.scrollTo({
+                        top: position,
+                        behavior: "instant"
+                    });
+                }
+            }
+        } catch (error) {}
+
+        ready = true;
+    });
+
+    // 滚动停止后自动保存
+    window.addEventListener("scroll", () => {
+        if (!ready) return;
+
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveReadingPosition, 150);
+    }, { passive: true });
+
+    // 离开页面时保存
+    window.addEventListener("pagehide", saveReadingPosition);
+
+    // 手机切换应用或浏览器切换标签页时保存
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+            saveReadingPosition();
+        }
+    });
+})();
 
 </script>
 
