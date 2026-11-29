@@ -968,6 +968,20 @@ body.index-open .index-drawer {
     border-radius: 999px;
 }
 
+/* === 手机端目录滚动条圆角修正 === */
+@media (max-width: 600px) {
+    @supports selector(::-webkit-scrollbar) {
+        .index-scroll {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+        }
+
+        .index-scroll::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+        }
+    }
+}
+
 .index-name {
     overflow-wrap: anywhere;
 }
@@ -1075,6 +1089,7 @@ body.index-open .index-drawer {
 .index-drawer .category-index {
     max-height: calc(100vh - 106px);
     max-height: calc(100svh - 106px);
+}
 }
 
 
