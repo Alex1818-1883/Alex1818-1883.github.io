@@ -1013,36 +1013,61 @@ body.index-open .index-drawer {
 /* === 索引手机端适配 === */
 @media (max-width: 600px) {
     .index-toggle {
-        left: 0;
-        top: auto;
-        bottom: 96px;
+        left: auto;
+        right: 0;
+        top: 64%;
+        bottom: auto;
 
         width: 38px;
         height: 52px;
         padding: 0;
-        border-radius: 0 14px 14px 0;
 
-        transform: none;
+        border: 2px solid #CC0000;
+        border-right: none;
+        border-radius: 14px 0 0 14px;
+
+        transform: translateY(-50%);
+
+        visibility: visible;
+
+        transition:
+            opacity 0.25s ease,
+            background-color 0.25s ease,
+            color 0.25s ease,
+            visibility 0s;
     }
 
     .index-star {
         width: 21px;
         height: 21px;
-        transform: translateX(-1px) translateY(0.5px);
+        transform: translateX(1px) translateY(0.5px);
     }
 
+    /* 停止操作后自动隐藏红星按钮 */
+    body.index-ready.index-idle:not(.index-open) .index-toggle {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0s linear 0.25s;
+    }
+
+    /* 右侧目录索引 */
     .index-drawer {
-        left: 48px;
-        top: auto;
-        bottom: 86px;
+        left: auto;
+        right: 48px;
+        top: 50%;
+        bottom: auto;
 
         width: calc(100vw - 64px);
 
-        transform: none;
+        transform: translateY(-50%);
     }
 
     body.index-open .index-drawer {
-        transform: none;
+        transform: translateY(-50%);
     }
 
     .index-drawer .category-index {
@@ -1050,7 +1075,6 @@ body.index-open .index-drawer {
         max-height: calc(100dvh - 106px);
     }
 }
-
 
 
 
@@ -1950,7 +1974,7 @@ function closeFootnote() {
         }
     });
 
-// === 左侧浮动目录索引 ===
+// === 浮动目录索引及手机端自动隐藏 ===
 (() => {
     const body = document.body;
     const tocPanel = document.querySelector(".toc-panel");
@@ -1958,6 +1982,42 @@ function closeFootnote() {
     const indexDrawer = document.querySelector(".index-drawer");
     const indexMask = document.querySelector(".index-mask");
     const indexScroll = document.querySelector(".index-scroll");
+
+    if (!tocPanel || !indexToggle || !indexDrawer ||
+        !indexMask || !indexScroll) return;
+
+    // 手机端自动隐藏设置
+    const mobileIndex = window.matchMedia("(max-width: 600px)");
+    const idleDelay = 5000;
+
+    let idleTimer;
+    let touching = false;
+
+    // 显示按钮并重新开始隐藏计时
+    function refreshMobileIndex() {
+        clearTimeout(idleTimer);
+
+        body.classList.remove("index-idle");
+
+        // 电脑端、未进入正文、目录打开或正在触摸时不计时
+        if (
+            !mobileIndex.matches ||
+            !body.classList.contains("index-ready") ||
+            body.classList.contains("index-open") ||
+            touching
+        ) return;
+
+        idleTimer = setTimeout(() => {
+            if (
+                mobileIndex.matches &&
+                body.classList.contains("index-ready") &&
+                !body.classList.contains("index-open") &&
+                !touching
+            ) {
+                body.classList.add("index-idle");
+            }
+        }, idleDelay);
+    }
 
     // 自动读取文章原有目录
     tocPanel.querySelectorAll('a[href^="#"]').forEach(sourceLink => {
@@ -1986,6 +2046,9 @@ function closeFootnote() {
 
         body.classList.add("index-open");
 
+        // 打开目录后暂停自动隐藏
+        refreshMobileIndex();
+
         indexDrawer.inert = false;
         indexDrawer.setAttribute("aria-hidden", "false");
         indexToggle.setAttribute("aria-expanded", "true");
@@ -1993,6 +2056,8 @@ function closeFootnote() {
 
     // 关闭目录索引
     function closeIndex() {
+        const wasOpen = body.classList.contains("index-open");
+
         if (indexDrawer.contains(document.activeElement)) {
             indexToggle.focus({ preventScroll: true });
         }
@@ -2002,6 +2067,11 @@ function closeFootnote() {
         indexDrawer.inert = true;
         indexDrawer.setAttribute("aria-hidden", "true");
         indexToggle.setAttribute("aria-expanded", "false");
+
+        // 关闭目录后重新开始隐藏计时
+        if (wasOpen) {
+            refreshMobileIndex();
+        }
     }
 
     // 原有目录离开屏幕后显示红星按钮
@@ -2011,9 +2081,14 @@ function closeFootnote() {
         if (tocBottom <= 0) {
             body.classList.add("index-ready");
             indexToggle.disabled = false;
+
+            refreshMobileIndex();
         } else {
             closeIndex();
-            body.classList.remove("index-ready");
+
+            body.classList.remove("index-ready", "index-idle");
+            clearTimeout(idleTimer);
+
             indexToggle.disabled = true;
         }
     }
@@ -2035,12 +2110,42 @@ function closeFootnote() {
         link.addEventListener("click", closeIndex);
     });
 
-    // 根据阅读位置显示或隐藏红星
+    // 滑动页面时显示红星并重新计时
     window.addEventListener(
         "scroll",
         updateIndexButton,
         { passive: true }
     );
+
+    // 手指接触屏幕时立即显示按钮
+    document.addEventListener("touchstart", () => {
+        touching = true;
+        refreshMobileIndex();
+    }, {
+        passive: true,
+        capture: true
+    });
+
+    // 手指离开屏幕后重新开始计时
+    function finishTouch(event) {
+        touching = event.touches.length > 0;
+        refreshMobileIndex();
+    }
+
+    document.addEventListener("touchend", finishTouch, {
+        passive: true,
+        capture: true
+    });
+
+    document.addEventListener("touchcancel", finishTouch, {
+        passive: true,
+        capture: true
+    });
+
+    // 点击屏幕时显示按钮并重新计时
+    document.addEventListener("click", refreshMobileIndex, {
+        capture: true
+    });
 
     window.addEventListener("resize", updateIndexButton);
 
@@ -2061,7 +2166,6 @@ function closeFootnote() {
 
     updateIndexButton();
 })();
-
 
 // === 目录淡出淡入跳转，不产生浏览历史记录 ===
 (() => {
