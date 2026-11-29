@@ -1055,26 +1055,26 @@ bottom: calc(36svh - 26px);
             visibility 0s linear 0.25s;
     }
 
-    /* 右侧目录索引 */
-    .index-drawer {
-        left: auto;
-        right: 48px;
-        top: 50%;
-        bottom: auto;
+/* 右侧目录索引 */
+.index-drawer {
+    left: auto;
+    right: 48px;
+    top: auto;
+    bottom: 50vh;
+    bottom: 50svh;
 
-        width: calc(100vw - 64px);
+    width: calc(100vw - 64px);
 
-        transform: translateY(-50%);
-    }
+    transform: translateY(50%);
+}
 
-    body.index-open .index-drawer {
-        transform: translateY(-50%);
-    }
+body.index-open .index-drawer {
+    transform: translateY(50%);
+}
 
-    .index-drawer .category-index {
-        max-height: calc(100vh - 106px);
-        max-height: calc(100dvh - 106px);
-    }
+.index-drawer .category-index {
+    max-height: calc(100vh - 106px);
+    max-height: calc(100svh - 106px);
 }
 
 
