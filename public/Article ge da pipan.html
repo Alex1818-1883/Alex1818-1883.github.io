@@ -1411,7 +1411,7 @@ font-weight: 400;
     <a href="classics.html" class="logo"><span class="star">★</span> 马列毛主义万岁！</a>
 
 <div class="nav-links">
-    <a href="《共产党宣言》.pdf" download>下载</a>
+<a href="《哥达纲领批判》.pdf" download>下载</a>
 </div>
 </header>
 
@@ -1941,6 +1941,27 @@ footnoteDetails[noteNumber] = clonedParagraph.textContent
     .filter(line => line.trim() !== "");
     });
 
+// === 行内注释自动转换为弹窗按钮 ===
+document.querySelectorAll(".article-body strong").forEach((note, index) => {
+    const content = note.textContent.trim();
+
+    if (!content.startsWith("［注：") || !content.endsWith("］")) return;
+
+    const isTranslator = content.endsWith("——译者注］");
+    const key = (isTranslator ? "translator-" : "editor-") + (index + 1);
+
+    footnoteDetails[key] = [content];
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "citation-ref";
+    button.dataset.note = key;
+    button.setAttribute("aria-label", isTranslator ? "查看译者注" : "查看编者注");
+    button.textContent = "[注]";
+
+    note.parentNode.replaceChild(button, note);
+});
+
     function escapeHTML(text) {
         return text
             .replaceAll("&", "&amp;")
@@ -1955,7 +1976,11 @@ function openFootnote(noteNumber) {
 
     if (!paragraphs || paragraphs.length === 0) return;
 
-    footnoteTitle.textContent = `注释 [${noteNumber}]`;
+footnoteTitle.textContent = noteNumber.startsWith("translator-")
+    ? "译者注"
+    : noteNumber.startsWith("editor-")
+        ? "编者注"
+        : `注释 [${noteNumber}]`;
     footnoteText.innerHTML = paragraphs
         .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
         .join("");
