@@ -1684,6 +1684,81 @@ will-change: transform, opacity;
 
 
  </style>
+<style>
+/* === 支持我们：赞赏弹窗 === */
+.donate-panel {
+    width: min(580px, 100%);
+    background-color: #FFFFFF;
+
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 44px 40px 30px;
+}
+
+/* === 赞赏弹窗标题 === */
+.donate-panel .library-title {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+/* === 标题末尾感叹号不参与居中计算 === */
+.donate-title-punctuation {
+    display: inline-block;
+    width: 0;
+    overflow: visible;
+    white-space: nowrap;
+    text-align: left;
+    vertical-align: baseline;
+}
+
+/* === 捐赠说明 === */
+.donate-description {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+/* === 赞赏二维码图片 === */
+.donate-image {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+/* === 手机端适配 === */
+@media (max-width: 768px) {
+    #donateModal {
+        padding: 16px;
+    }
+
+    .donate-panel {
+        padding: 44px 18px 24px;
+    }
+
+    .donate-panel .library-title {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .donate-description {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .donate-image {
+        width: 220px;
+    }
+}
+</style>
 </head>
 <body>
 
@@ -1735,6 +1810,10 @@ will-change: transform, opacity;
             <a href="Art.html">
                 <span class="index-name">革命文艺</span>
             </a>
+
+<a href="#donateModal" id="donateOpenBtn" aria-haspopup="dialog" aria-controls="donateModal">
+    <span class="index-name">支持我们</span>
+</a>
 
 <a href="https://gh-proxy.org/https://github.com/Alex1818-1883/Alex1818-1883.github.io/releases/latest/download/Marxism.apk"
    target="_blank"
@@ -1976,6 +2055,31 @@ will-change: transform, opacity;
     </div>
 </div>
 
+<div class="library-modal is-hidden" id="donateModal" aria-hidden="true">
+    <div class="library-panel donate-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="donateModalTitle"
+         aria-describedby="donateDescription">
+
+        <button type="button"
+                class="library-close-btn"
+                id="donateCloseBtn"
+                aria-label="关闭赞赏弹窗">×</button>
+
+      <h2 class="library-title" id="donateModalTitle">致以共产主义的敬礼<span class="donate-title-punctuation">！</span></h2>
+
+        <p class="donate-description" id="donateDescription">
+            捐赠将用于网站运维与后续开发
+        </p>
+
+        <img src="donate.png"
+             alt="赞赏二维码"
+             class="donate-image">
+
+    </div>
+</div>
+
 <div id="musicModal" class="modal">
     <div class="modal-content">
        <button type="button" class="close-btn" onclick="toggleMusicModal(false)" aria-label="关闭音频弹窗">&times;</button>
@@ -2094,6 +2198,62 @@ document.addEventListener(
 
     }
 );
+
+// === 支持我们：赞赏弹窗 ===
+const donateModal = document.getElementById('donateModal');
+const donateOpenBtn = document.getElementById('donateOpenBtn');
+const donateCloseBtn = document.getElementById('donateCloseBtn');
+
+function toggleDonateModal(show) {
+    if (show) {
+        closeSiteIndex();
+
+        donateModal.classList.remove('is-hidden');
+        donateModal.setAttribute('aria-hidden', 'false');
+
+        setTimeout(function () {
+            if (!donateModal.classList.contains('is-hidden')) {
+                donateCloseBtn.focus({ preventScroll: true });
+            }
+        }, 280);
+
+    } else {
+        siteIndexToggle.focus({ preventScroll: true });
+
+        donateModal.classList.add('is-hidden');
+        donateModal.setAttribute('aria-hidden', 'true');
+    }
+}
+
+// 点击“支持我们”打开弹窗
+donateOpenBtn.addEventListener('click', function (event) {
+    event.preventDefault();
+    toggleDonateModal(true);
+});
+
+// 点击右上角关闭按钮
+donateCloseBtn.addEventListener('click', function () {
+    toggleDonateModal(false);
+});
+
+// 点击弹窗外部关闭
+donateModal.addEventListener('click', function (event) {
+    if (event.target === donateModal) {
+        toggleDonateModal(false);
+    }
+});
+
+// 键盘交互
+document.addEventListener('keydown', function (event) {
+    if (donateModal.classList.contains('is-hidden')) return;
+
+    if (event.key === 'Escape') {
+        toggleDonateModal(false);
+    } else if (event.key === 'Tab') {
+        event.preventDefault();
+        donateCloseBtn.focus({ preventScroll: true });
+    }
+});
 
 let libraryStarStopTimer = null;
 
