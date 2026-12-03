@@ -1,11 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>《哥达纲领批判》</title>
-<link rel="icon" href="red.ico" type="image/x-icon">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>哥达纲领批判</title>
+<link href="red.ico" rel="icon" type="image/x-icon"/>
+<!-- 阅读位置恢复时的淡入过渡 -->
+<style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
@@ -72,7 +74,7 @@
         }
 
 
-.nav-links a {
+ .nav-links a {
     display: inline-block;
     color: #CC0000;
     text-decoration: none;
@@ -96,15 +98,27 @@
         color 0.3s ease;
 }
 
-        .nav-links a:hover {
-            color: #FFFFFF;
-            background-color: #CC0000;
-            transform: scale(1.1) translateY(-3px) translateZ(0);
-        }
+/* 电脑端：保留原有鼠标悬停动画 */
+@media (hover: hover) and (pointer: fine) {
+    .nav-links a:hover {
+        color: #FFFFFF;
+        background-color: #CC0000;
+        transform: scale(1.1) translateY(-3px) translateZ(0);
+    }
 
-        .nav-links a:active {
-            transform: scale(0.95) translateZ(0);
-        }
+    .nav-links a:active {
+        transform: scale(0.95) translateZ(0);
+    }
+}
+
+/* 手机端：仅在手指按下时显示交互效果 */
+@media (hover: none), (pointer: coarse) {
+    .nav-links a:active {
+        color: #FFFFFF;
+        background-color: #CC0000;
+        transform: scale(1.1) translateY(-3px) translateZ(0);
+    }
+}
 
         .nav-placeholder {
             visibility: hidden;
@@ -208,6 +222,19 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
+}
+
+/* === 电脑端目录双列纵向排列 === */
+@media (min-width: 769px) {
+    .toc-main-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(1, auto);
+        grid-auto-flow: column;
+        align-items: start;
+        justify-items: start;
+        gap: 18px 30px;
+    }
 }
 
 .toc-main-list a {
@@ -331,14 +358,14 @@
             margin: 54px 0 28px;
         }
 
-        .section-subheading {
-            color: #A80000;
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin: 38px 0 18px;
-            text-align: left;
-        }
+  .section-subheading {
+    color: #A80000;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 38px 0 18px;
+    text-align: center;
+}
 
         .small-meta {
             color: #666666;
@@ -629,6 +656,8 @@
         /* === 文献说明 === */
         .article-source-note {
             width: fit-content;
+            max-width: min(480px, 100%);
+            overflow-wrap: anywhere;
             margin: 42px 0 0 auto;
 
             font-size: 16px;
@@ -930,8 +959,8 @@ body.index-open .index-drawer {
     display: flex;
     flex-direction: column;
 
-    max-height: calc(100vh - 40px);
-    max-height: calc(100dvh - 40px);
+    max-height: min(530px, calc(100vh - 40px));
+    max-height: min(530px, calc(100dvh - 40px));
 
     overflow: hidden;
 }
@@ -975,7 +1004,6 @@ body.index-open .index-drawer {
             scrollbar-width: auto;
             scrollbar-color: auto;
         }
-
         .index-scroll::-webkit-scrollbar-thumb {
             border-radius: 999px;
         }
@@ -1087,10 +1115,15 @@ body.index-open .index-drawer {
 }
 
 .index-drawer .category-index {
-    max-height: calc(100vh - 106px);
-    max-height: calc(100svh - 106px);
+    max-height: min(530px, calc(100vh - 106px));
+    max-height: min(530px, calc(100svh - 106px));
 }
-}
+
+
+
+
+  }
+
 
 
 
@@ -1103,7 +1136,7 @@ body.index-open .index-drawer {
                 gap: 10px;
             }
 
- .nav-links {
+       .nav-links {
     display: flex;
     justify-content: center;
     width: 100%;
@@ -1112,6 +1145,7 @@ body.index-open .index-drawer {
 .nav-links a {
     margin-left: 0;
     font-size: 16px;
+    font-weight: 900;
     padding: 6px 22px;
 }
 
@@ -1186,7 +1220,7 @@ font-weight: 400;
             }
 
             .marx-signature {
-             width: 200px;
+                width: 200px;
             }
 
 .signature-meta {
@@ -1252,10 +1286,10 @@ font-weight: 400;
                 margin: 42px 0 22px;
             }
 
-            .section-subheading {
-                font-size: 19px;
-                margin: 30px 0 14px;
-            }
+   .section-subheading {
+    font-size: 22px;
+    margin: 30px 0 14px;
+}
 
             .small-meta {
                 font-size: 14px;
@@ -1298,10 +1332,437 @@ font-weight: 400;
                 letter-spacing: 2px;
             }
         }
-    </style>
+    
+/* === 多级章节及引文结构 === */
 
-    <!-- 阅读位置恢复时的淡入过渡 -->
-    <style>
+.toc-main-list .toc-chapter { padding-left: 0; }
+.article-edition-note { margin: 0 0 38px; padding: 18px 24px; background: #FFF7F7; border-left: 6px solid #CC0000; border-radius: 12px; color: #555; font-size: 16px; line-height: 1.8; }
+.section-subsubheading {
+    color: #A80000;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 26px 0 14px;
+    text-align: center;
+}
+blockquote.quote-line p { margin: 0 0 12px; text-indent: 2em; }
+blockquote.quote-line p:last-child { margin-bottom: 0; }
+blockquote.quote-line .signature-meta { text-indent: 0; margin: 18px 0 0 auto; }
+.article-footnotes { scroll-margin-top: 40px; }
+.footnote-text .bold-black { color: #111; font-weight: 900; }
+
+@media (max-width: 768px) {
+
+.article-edition-note { padding: 15px 18px; font-size: 14px; }
+.section-subsubheading { font-size: 20px; }
+
+}
+
+
+/* === 编者注仅供弹窗读取，不在正文重复显示 === */
+.editor-inline-note {
+    display: none;
+}
+
+/* === 原文文献介绍 === */
+.article-edition-note p { margin: 0; text-indent: 2em; }
+/* === 版本副标题与书名注释 === */
+.article-title .citation-ref { font-size: 0.35em; letter-spacing: 0; }
+.section-block > .section-subtitle {
+    color: #A80000;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-align: center;
+    text-indent: 0;
+    margin: 0 0 28px;
+}
+@media (max-width: 768px) {
+    .section-block > .section-subtitle { font-size: 20px; letter-spacing: 0; margin-bottom: 22px; }
+}
+
+
+
+/* === 超大型著作：多级折叠目录、公式和统计表格 === */
+.capital-dedication { text-align:center; margin: 0 auto 30px; font-size: 18px; line-height: 2; color:#333; }
+.capital-dedication .bold-black { font-weight:900; }
+
+/* === 献词人物姓名 === */
+.capital-dedication .dedication-name {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    .capital-dedication .dedication-name {
+        font-size: 26px;
+    }
+}
+.capital-edition { max-width: 880px; margin: 0 auto 34px; }
+.capital-part-heading { font-size:34px; color:#CC0000; font-weight:900; text-align:center; margin:64px 0 32px; line-height:1.5; }
+.capital-chapter h2,.capital-chapter h3,.capital-chapter h4,.capital-chapter h5,.capital-chapter h6,.capital-part-heading,.capital-note-heading { scroll-margin-top:70px; }
+.capital-chapter h2 .bold-black,.capital-chapter h3 .bold-black,.capital-chapter h4 .bold-black,.capital-chapter h5 .bold-black,.capital-chapter h6 .bold-black {color:inherit;}
+.capital-chapter h5,.capital-chapter h6 {font-size:22px;letter-spacing:0;}
+.capital-note {margin-bottom:36px; font-size:16px; line-height:1.9; text-align:justify; color:#333;}
+.capital-note .source-table-wrap {margin:16px 0;}
+.capital-note-heading { color:#A80000; font-weight:900; margin: 34px 0 20px; font-size:20px; }
+.capital-chapter > .signature-meta + p {margin-top:22px;}
+.source-intr {margin:18px auto; width:min(860px,100%);}
+.capital-formula,.source-table-wrap { max-width:100%; overflow-x:auto; margin:24px auto; padding:8px 0; text-align:center; }
+.capital-formula > div {display:inline-block; text-align:center; min-width: max-content; white-space:pre-wrap; overflow-wrap:normal; font-size:16px; line-height:1.9;}
+.source-table {border-collapse:collapse; margin:0 auto; max-width:none; font-size:16px; line-height:1.8; text-align:left;}
+.source-table td,.source-table th {padding:6px 10px; vertical-align:middle; white-space:pre-wrap; min-width: 0;}
+.source-table .cell-center {text-align:center;}.source-table .cell-right {text-align:right;}
+.statistical-table td,.statistical-table th {border:1px solid #E9BCBC; min-width:70px;}
+.statistical-table {min-width: min(680px, 100%);}
+.formula-table td {white-space:pre-wrap; min-width:max-content;}
+.capital-toc {width:min(880px,100%);}
+.capital-toc-head {display:flex; align-items:center; justify-content:flex-start; gap:12px; margin-bottom:16px; flex-wrap:wrap;}
+.capital-toc-head h2 {color:#CC0000;font-size:22px;font-weight:900;letter-spacing:2px;margin:0;}
+.tree-controls {display:flex;gap:8px; flex-wrap:wrap; flex-shrink:0; margin-bottom:10px;}
+/* === 目录展开与收起胶囊按钮 === */
+.tree-controls button[data-tree-action="toggle"] {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+
+    min-width: 68px;
+    padding: 5px 16px;
+
+    border: 1px solid #CC0000;
+    border-radius: 999px;
+
+    background: #CC0000;
+    color: #FFFFFF;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* 鼠标悬停时加深红色 */
+.tree-controls button[data-tree-action="toggle"]:hover {
+    background: #A80000;
+    border-color: #A80000;
+}
+
+/* === 按钮文字渐隐渐显 === */
+.tree-controls button[data-tree-action="toggle"] > span {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.tree-controls .tree-expand-label {
+    opacity: 1;
+}
+
+.tree-controls .tree-collapse-label {
+    opacity: 0;
+}
+
+.tree-controls button[data-tree-state="expanded"] .tree-expand-label {
+    opacity: 0;
+}
+
+.tree-controls button[data-tree-state="expanded"] .tree-collapse-label {
+    opacity: 1;
+}
+
+/* 主目录展开与收起按钮：与下方箭头左对齐 */
+.capital-toc .tree-controls {
+    padding-left: 9px;
+}
+
+/* 浮动目录按钮靠左排列 */
+.index-drawer .tree-controls {
+    justify-content: flex-start;
+}
+.capital-toc-scroll {
+    max-height: 600px;
+    max-height: min(600px, 65svh);
+
+    overflow: auto;
+    overscroll-behavior: auto;
+    scrollbar-gutter: stable;
+
+    padding-right: 8px;
+}
+
+/* === 电脑端目录滚动条位置优化 === */
+@media (min-width: 769px) {
+    .capital-toc-scroll {
+        margin-right: -20px;
+        padding-right: 28px;
+    }
+}
+/* === 目录滚动条自动隐藏 === */
+@property --directory-scrollbar-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+.capital-toc-scroll,
+.index-scroll {
+    --directory-scrollbar-opacity: 1;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(204, 0, 0, var(--directory-scrollbar-opacity))
+        rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+
+    transition: --directory-scrollbar-opacity 0.25s ease;
+}
+
+/* 停止操作时隐藏滚动条 */
+.scrollbar-auto-hide:not(.scrollbar-active) {
+    --directory-scrollbar-opacity: 0;
+}
+
+/* 滚动条宽度保持不变 */
+.capital-toc-scroll::-webkit-scrollbar,
+.index-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* 滚动条轨道 */
+.capital-toc-scroll::-webkit-scrollbar-track,
+.index-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+    border-radius: 999px;
+}
+
+/* 滚动条滑块 */
+.capital-toc-scroll::-webkit-scrollbar-thumb,
+.index-scroll::-webkit-scrollbar-thumb {
+    background: rgba(204, 0, 0, var(--directory-scrollbar-opacity));
+    border-radius: 999px;
+}
+
+/* 保留原有圆角滚动条兼容设置 */
+@supports selector(::-webkit-scrollbar) {
+    .capital-toc-scroll,
+    .index-scroll {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+}
+.capital-tree ul {list-style:none; padding:0; margin:0; width:100%; min-width:0;}
+.capital-tree .tree-children {padding-left:13px; margin-left:10px; width:auto;}
+.capital-tree .tree-children[hidden] {display:none !important;}
+.capital-tree .tree-node {min-width:0; margin:0; padding:0;}
+.capital-tree .tree-row {display:flex; align-items:flex-start; gap:3px; padding:4px 0; border-radius:7px;}
+.capital-tree .tree-level-0 > .tree-row,.capital-tree .tree-level-1 > .tree-row {margin-top:4px;}
+.capital-tree .tree-row a {display:inline; position:static; min-width:0; padding:3px 0; margin:0; border-radius:0; font-size:15px; font-weight:700; color:#333; line-height:1.65; letter-spacing:0; overflow-wrap:anywhere; text-decoration:none; background:transparent; cursor:pointer; transition:color .2s;}
+.capital-tree .tree-level-0 > .tree-row a {color:#A80000;font-weight:900;font-size:16px;}
+.capital-tree .tree-row a:hover,.capital-tree .tree-row a[aria-current="location"] {color:#CC0000;background:transparent;}
+.capital-tree .tree-row a::after {display:none !important;}
+.index-drawer .capital-tree .tree-row a[aria-current="location"] {
+    color: #CC0000;
+    font-weight: 900;
+    text-decoration: none;
+}
+.capital-tree .tree-toggle {appearance:none; border:0; background:transparent; color:#CC0000; cursor:pointer; padding:0; width:25px;height:30px;flex:0 0 25px;display:flex;align-items:center;justify-content:center; touch-action:manipulation;}
+.capital-tree .tree-toggle:hover {background:#FFF0F0;border-radius:7px;}
+.capital-tree .tree-spacer {flex:0 0 18px;height:27px;position:relative;}
+.capital-tree .tree-spacer::before {content:"";width:5px;height:5px;border-radius:50%;background:#CC0000;position:absolute;top:13px;left:8px;}
+/* === 目录箭头：采用搜索分页同款箭头 === */
+.tree-chevron {
+    width: 7px;
+    height: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    color: #CC0000;
+
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform .2s ease;
+}
+
+.tree-chevron::before {
+    content: "›";
+
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+
+    transform: translateY(-1px);
+}
+
+/* 展开时向下旋转90度 */
+.tree-toggle[aria-expanded="true"] .tree-chevron {
+    transform: rotate(90deg);
+}
+.tree-toggle:focus-visible,.tree-controls button:focus-visible,.capital-tree a:focus-visible {outline:2px solid #CC0000;outline-offset:2px;}
+.index-drawer .tree-controls {margin-bottom:12px;}
+.index-drawer .capital-tree .tree-children {padding-left:8px;margin-left:7px;}
+.index-drawer .capital-tree .tree-row a {font-size:14px;}
+.index-drawer .capital-tree .tree-level-0 > .tree-row a {font-size:15px;}
+.index-drawer .capital-tree .tree-toggle {flex-basis:20px;width:20px;}
+.index-drawer .category-index h2 {margin-bottom:15px;}
+@media(min-width:769px){.capital-toc .capital-tree {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;}}
+@media(max-width:768px){
+ .capital-toc .capital-tree {display:flex;flex-direction:column;gap:0;align-items:stretch;}
+.capital-toc-scroll {max-height:320px;max-height:min(320px,40svh);}
+ .capital-note {font-size:14px; margin-bottom:28px;} .capital-dedication {font-size:16px;}.capital-part-heading {font-size:26px;margin:46px 0 24px;}
+ .capital-chapter h5,.capital-chapter h6 {font-size:18px;}.capital-chapter > .signature-meta + p {margin-top:18px;}
+ .capital-formula > div,.source-table {font-size:14px;}.source-table td,.source-table th {padding:5px 7px;}
+ .capital-tree .tree-row a {font-size:14px;}.capital-tree .tree-children {padding-left:8px;margin-left:7px;}
+}
+
+/* === 父级目录：箭头与文字合并为一个按钮 === */
+.capital-tree .tree-toggle[data-tree-target] {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: auto;
+    height: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 3px 0;
+    background: transparent;
+    color: #333333;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.capital-tree .tree-toggle[data-tree-target] .tree-chevron {
+    flex: 0 0 7px;
+    margin: calc(0.825em - 3.5px) 12px 0 9px;
+    color: #CC0000;
+    pointer-events: none;
+}
+
+.capital-tree .tree-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.capital-tree .tree-level-0 > .tree-row > .tree-toggle[data-tree-target],
+.capital-tree .tree-row > .tree-toggle[data-tree-target="#chapter-00"] {
+    color: #A80000;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.capital-tree .tree-toggle[data-tree-target]:hover,
+.capital-tree .tree-toggle[data-tree-target][aria-current="location"] {
+    color: #CC0000;
+    background: transparent;
+}
+
+.capital-tree .tree-toggle[data-tree-target][aria-current="location"] .tree-label {
+    color: #CC0000;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.index-drawer .capital-tree .tree-toggle[data-tree-target] {
+    font-size: 14px;
+}
+
+.index-drawer .capital-tree .tree-level-0 > .tree-row > .tree-toggle[data-tree-target],
+.index-drawer .capital-tree .tree-row > .tree-toggle[data-tree-target="#chapter-00"] {
+    font-size: 15px;
+}
+
+.index-drawer .capital-tree .tree-toggle[data-tree-target] .tree-chevron {
+    margin: calc(0.825em - 3.5px) 9px 0 7px;
+}
+
+@media (max-width: 768px) {
+    .capital-tree .tree-toggle[data-tree-target] {
+        font-size: 14px;
+    }
+}
+
+/* === 目录文字颜色：收起黑色，展开红色 === */
+
+/* 普通目录文字统一为黑色 */
+.capital-tree .tree-node > .tree-row > a {
+    color: #333333;
+}
+
+/* 可跳转目录文字悬停时变红 */
+.capital-tree .tree-node > .tree-row > a:hover {
+    color: #CC0000;
+}
+
+/* 父级目录收起时为黑色 */
+.capital-tree .tree-row > .tree-toggle[data-tree-target][aria-expanded="false"] {
+    color: #333333;
+}
+
+/* 父级目录展开或鼠标悬停时为红色 */
+.capital-tree .tree-row > .tree-toggle[data-tree-target][aria-expanded="true"],
+.capital-tree .tree-row > .tree-toggle[data-tree-target]:hover {
+    color: #CC0000;
+}
+
+/* === 多级目录统一字号规范 === */
+.capital-tree {
+    --toc-level-1: 17px;
+    --toc-level-2: 16px;
+    --toc-level-3: 15px;
+}
+
+/* 三级及更深层级 */
+.capital-tree .tree-node > .tree-row > a,
+.capital-tree .tree-node > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-3);
+}
+
+/* 一级目录 */
+.capital-tree .tree-node.tree-level-0 > .tree-row > a,
+.capital-tree .tree-node.tree-level-0 > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-1);
+}
+
+/* 二级目录 */
+.capital-tree .tree-node.tree-level-1 > .tree-row > a,
+.capital-tree .tree-node.tree-level-1 > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-2);
+}
+
+/* 手机端目录字号 */
+@media (max-width: 768px) {
+    .capital-tree {
+        --toc-level-1: 16px;
+        --toc-level-2: 15px;
+        --toc-level-3: 14px;
+    }
+}
+
+/* 浮动目录字号 */
+.index-drawer .capital-tree {
+    --toc-level-1: 16px;
+    --toc-level-2: 15px;
+    --toc-level-3: 14px;
+}
+</style><style>
         html.reading-restoring,
         html.reading-restored {
             background-color: #FDFDFD;
@@ -1325,9 +1786,108 @@ font-weight: 400;
         }
 
 
-    </style>
+    </style><style>
+.article-body i,.article-body em,.footnote-text i,.footnote-text em{font-style:normal;}
+.article-body h2 .bold-black,.article-body h3 .bold-black,.article-body h4 .bold-black,.article-subtitle .bold-black{color:inherit;font-weight:inherit;}
+.section-block > .small-meta{text-indent:0;margin:0 auto 24px;}
+.signature-meta,.section-block > .signature-meta,.article-source-note,.section-block > .article-source-note{width:fit-content;max-width:min(480px,100%);margin-left:auto;text-indent:0;text-align:left;overflow-wrap:anywhere;}
+.footnote-entry{font-size:16px;line-height:2.1;color:#222;text-align:justify;margin-bottom:50px;}.footnote-entry>p{display:inline;margin:0;}.footnote-entry>p+p{display:block;margin:12px 0 0;}.footnote-entry:last-child{margin-bottom:0;}
+.article-footnotes .bold-black,.footnote-text .bold-black{color:#111111;font-weight:900;}
+@media(max-width:768px){.footnote-entry{font-size:14px;line-height:1.95;margin-bottom:36px;}.section-block > .small-meta{margin-bottom:18px;}}
+</style><style>
+/* 原文分节符号 */
+.section-block > p.original-section-divider {text-align:center;text-indent:0;margin:34px auto;color:#CC0000;font-weight:900;white-space:pre-wrap;}
+@media(max-width:768px){.section-block > p.original-section-divider{margin:26px auto;}}
+</style><style>
+/* 本书原有图表、引文署名与段落分隔 */
+.article-body,.footnote-text{overflow-wrap:anywhere;}
+.article-subtitle .bold-black{color:inherit;font-weight:inherit;}
+.section-block > blockquote.quote-line{margin:42px auto;}
+.quote-line p.quote-signature-center{text-align:center;text-indent:0;}
+.quote-line p.quote-signature-right{text-align:right;text-indent:0;}
+/* === 原文段落分隔：仅保留留白 === */
+.article-body .manuscript-gap {
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+.source-image{text-align:center;margin:24px auto;}.source-image img{max-width:100%;height:auto;}
+@media (max-width: 768px) {
+    .section-block > blockquote.quote-line {
+        margin: 34px auto;
+    }
 
-    <script>
+    .article-body .manuscript-gap {
+        height: 20px;
+    }
+
+    .source-image {
+        margin: 18px auto;
+    }
+}
+</style><style>
+.article-body .source-centered { text-align:center; margin:24px auto; }
+.footnote-text .source-centered {text-align:center; margin:12px auto;}
+.article-body .source-centered > p { text-indent:0; text-align:center; margin:0; }
+@media(max-width:768px){.article-body .source-centered{margin:18px auto;}}
+</style><style>
+/* 《反杜林论》原文公式、续接段及插图 */
+.article-body .section-block > p.source-continuation {text-indent:0;}
+.article-body .section-block > p.source-caption {text-align:center;text-indent:0;margin:14px auto 28px;font-size:16px;}
+.article-body .source-inline-image {display:inline-block;vertical-align:middle;object-fit:contain;max-width:100%;}
+.article-body .source-image img {max-width:100%;height:auto;}
+@media(max-width:768px){.article-body .section-block > p.source-caption{font-size:14px;margin:12px auto 22px;}}
+</style><style>
+/* 《自然辩证法》手稿层次、原文图示及公式 */
+.article-body .section-block > p.nature-indent {text-indent:0;padding-left:4em;}
+.article-body .nature-table .source-table td {white-space:pre-wrap;vertical-align:middle;line-height:1.8;}
+.article-body .nature-table .source-table td .bold-black {color:#111;}
+.article-body .nature-table .source-table td:has(.source-brace-image) {padding:0;}
+.article-body .source-diagram-image {display:block;max-width:100%;height:auto;margin:12px auto;}
+.article-body .quote-line p:has(.source-diagram-image) {text-indent:0;}
+.article-body .capital-part-heading .bold-black,.article-body .section-subsubheading .bold-black {color:inherit;font-weight:inherit;}
+.article-body .capital-part-heading .citation-ref {font-size:.62em;top:-.55em;}
+@media(max-width:768px){.article-body .section-block > p.nature-indent{padding-left:2em;}}
+</style><style>
+/* === 标题注释不参与居中排列 === */
+.heading-note-tail {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.heading-note-slot {
+    display: inline-block;
+    width: 0;
+    overflow: visible;
+    vertical-align: baseline;
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* === 手机端防止标题末尾注释超出屏幕 === */
+@media (max-width: 768px) {
+    .article-body .heading-with-note {
+        padding-left: 1.2em;
+        padding-right: 1.2em;
+    }
+
+    .article-header .heading-with-note {
+        padding-left: 0.5em;
+        padding-right: 0.5em;
+    }
+}
+</style><noscript><style>.capital-tree .tree-children[hidden]{display:block!important}.tree-controls,.tree-toggle{display:none!important}</style></noscript><style>
+/* MF upgrade: 明确语义的统一排版 */
+.article-header .article-subtitle,.article-body .section-subtitle {color:#A80000;font-weight:900;text-align:center;}
+.article-body .section-heading,.article-body .section-subheading,.article-body .section-subsubheading,.article-body .capital-part-heading {font-weight:900;text-align:center;}
+.article-body .section-heading :is(b,strong,font,span):not(.citation-ref):not(.heading-note-slot), .article-body .section-subheading :is(b,strong,font,span):not(.citation-ref), .article-body .section-subsubheading :is(b,strong,font,span):not(.citation-ref), .article-body .section-subtitle :is(b,strong,font,span):not(.citation-ref), .article-header .article-subtitle :is(b,strong,font,span):not(.citation-ref), .article-header .article-title :is(b,strong,font,span):not(.citation-ref) {color:inherit;font-weight:inherit;}
+.article-body i,.article-body em,.footnote-text i,.footnote-text em {font-style:normal;}
+.article-body .bold-black,.footnote-text .bold-black {color:#111111;font-weight:900;}
+.article-body .editor-inline-note {display:none;}
+.footnote-text .editor-inline-note {display:block;font-size:inherit;}
+.footnote-text .editor-inline-note *:not(.citation-ref) {font-size:inherit;}
+</style><script>
         // === 阅读位置恢复前隐藏页面 ===
         (() => {
             const root = document.documentElement;
@@ -1356,559 +1916,323 @@ font-weight: 400;
                 }
             } catch (error) {}
         })();
-    </script>
-
-</head>
-
+    </script><meta content="2026-12-03.v1" name="mf-upgrade-version"/></head>
 <body id="top">
-
 <!-- 左侧目录索引按钮 -->
-<button class="index-toggle"
-        type="button"
-        aria-label="打开目录索引"
-        aria-expanded="false"
-        aria-controls="articleIndexDrawer"
-        disabled>
-
-    <svg class="index-star"
-         viewBox="-50 -50 100 100"
-         aria-hidden="true">
-
-        <polygon
-            points="0,-47 11,-14.5 45,-14.5 17.8,6 28.5,38.5 0,18.5 -28.5,38.5 -17.8,6 -45,-14.5 -11,-14.5"
-            fill="currentColor"
-            stroke="currentColor"
-            stroke-width="5"
-            stroke-linejoin="round"
-        />
-
-    </svg>
-</button>
-
 <!-- 索引菜单遮罩 -->
-<div class="index-mask" aria-hidden="true"></div>
-
 <!-- 左侧目录索引菜单 -->
-<aside class="index-drawer"
-       id="articleIndexDrawer"
-       aria-hidden="true"
-       aria-label="目录索引"
-       inert>
-
-    <div class="category-index">
-
-        <h2>
-            <span>目录索引</span>
-            <em>CONTENTS INDEX</em>
-        </h2>
-
-        <div class="index-scroll"></div>
-
-    </div>
-</aside>
-
-<header>
-    <a href="classics.html" class="logo"><span class="star">★</span> 马列毛主义万岁！</a>
-
+<button aria-controls="articleIndexDrawer" aria-expanded="false" aria-label="打开目录索引" class="index-toggle" disabled="" type="button">
+<svg aria-hidden="true" class="index-star" viewbox="-50 -50 100 100">
+<polygon fill="currentColor" points="0,-47 11,-14.5 45,-14.5 17.8,6 28.5,38.5 0,18.5 -28.5,38.5 -17.8,6 -45,-14.5 -11,-14.5" stroke="currentColor" stroke-linejoin="round" stroke-width="5"></polygon>
+</svg>
+</button><div aria-hidden="true" class="index-mask"></div><aside aria-hidden="true" aria-label="目录索引" class="index-drawer" id="articleIndexDrawer" inert="">
+<div class="category-index">
+<h2>
+<span>目录索引</span>
+<em>CONTENTS INDEX</em>
+</h2>
+<div class="tree-controls"><button aria-label="展开全部目录" data-tree-action="toggle" data-tree-state="collapsed" type="button"><span aria-hidden="true" class="tree-expand-label">展开</span><span aria-hidden="true" class="tree-collapse-label">收起</span></button></div><div class="index-scroll"><div class="capital-tree"><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#preface">卡·马克思“哥达纲领批判”序言</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#letter">给威·白拉克的信</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><button aria-controls="mf-drawer-branch-3" aria-expanded="false" aria-label="展开或折叠下级目录" class="tree-toggle" type="button"><span aria-hidden="true" class="tree-chevron"></span></button><a href="#notes">对德国工人党纲领的几点意见</a></div><ul class="tree-children" hidden="" id="mf-drawer-branch-3"><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#notes">本篇开头</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-one">一</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-two">二</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-three">三</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-four">四</a></div></li></ul></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#footnotes">注释</a></div></li></ul></div></div>
+</div>
+</aside><header>
+<a class="logo" href="classics.html"><span class="star">★</span> 马列毛主义万岁！</a>
 <div class="nav-links">
-<a href="books/《哥达纲领批判》.pdf" download>下载</a>
+<a download="" href="books/《哥达纲领批判》.pdf">下载</a>
 </div>
 </header>
-
 <div class="article-header">
-    <h1 class="article-title">哥达纲领批判</h1>
-    <div class="article-subtitle">（1875年4—5月）</div>
-
-    <div class="article-author">
-        <img src="Karl_Marx_signature_(red_version).svg" class="marx-signature" alt="马克思签名" draggable="false">
-    </div>
-
-    <div class="article-start-divider" aria-hidden="true">★</div>
+<h1 class="article-title heading-with-note">哥达纲领批<span class="heading-note-tail">判<span class="heading-note-slot"><button aria-label="查看注释13" class="citation-ref" data-note="13" type="button">[13]</button></span></span></h1>
+<div class="article-subtitle">（1875年4—5月）</div>
+<div class="article-author">
+<img alt="马克思签名" class="marx-signature" draggable="false" src="Karl_Marx_signature_(red_version).svg"/>
 </div>
-
+<div aria-hidden="true" class="article-start-divider">★</div>
+</div>
 <main>
-    <div class="article-shell">
-
-<nav class="toc-panel" aria-label="目录">
-    <div class="toc-main-list">
-        <a href="#preface">· 卡·马克思“哥达纲领批判”序言</a>
-        <a href="#letter">· 给威·白拉克的信</a>
-        <a href="#notes">· 对德国工人党纲领的几点意见</a>
-    </div>
-
-    <div class="toc-part-list">
-        <a href="#part-one">➤ 一</a>
-        <a href="#part-two">➤ 二</a>
-        <a href="#part-three">➤ 三</a>
-        <a href="#part-four">➤ 四</a>
-    </div>
-</nav>
-
-        <article class="article-body">
-
-            <section id="preface" class="section-block">
-          <h2 class="section-heading">
-    卡·马克思“哥达纲领批判”序言<button type="button" class="citation-ref" data-note="131" aria-label="查看注释131">[131]</button>
+<div class="article-shell">
+<nav aria-label="目录" class="toc-panel capital-toc"><div class="tree-controls"><button aria-label="展开全部目录" data-tree-action="toggle" data-tree-state="collapsed" type="button"><span aria-hidden="true" class="tree-expand-label">展开</span><span aria-hidden="true" class="tree-collapse-label">收起</span></button></div><div class="capital-toc-scroll"><div class="capital-tree"><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#preface">卡·马克思“哥达纲领批判”序言</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#letter">给威·白拉克的信</a></div></li></ul><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><button aria-controls="mf-main-branch-3" aria-expanded="false" aria-label="展开或折叠下级目录" class="tree-toggle" type="button"><span aria-hidden="true" class="tree-chevron"></span></button><a href="#notes">对德国工人党纲领的几点意见</a></div><ul class="tree-children" hidden="" id="mf-main-branch-3"><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#notes">本篇开头</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-one">一</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-two">二</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-three">三</a></div></li><li class="tree-node tree-level-1"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#part-four">四</a></div></li></ul></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#footnotes">注释</a></div></li></ul></div></div></nav>
+<article class="article-body">
+<section class="section-block" id="preface">
+<h2 class="section-heading heading-with-note">
+    卡·马克思“哥达纲领批判”序<span class="heading-note-tail">言<span class="heading-note-slot"><button aria-label="查看注释131" class="citation-ref" data-note="131" type="button">[131]</button></span></span>
 </h2>
-
-                <p>这里刊印的手稿——对纲领草案的批判以及给白拉克的附信——曾于1875年哥达合并代表大会<button type="button" class="citation-ref" data-note="132" aria-label="查看注释132">[132]</button>召开以前不久送给白拉克，请他转给盖布、奥艾尔、倍倍尔和李卜克内西过目，然后退还马克思。既然哈雷党代表大会<button type="button" class="citation-ref" data-note="133" aria-label="查看注释133">[133]</button>已把关于哥达纲领的讨论提上了党的议程，所以我认为，如果我还延迟发表这个有关这次讨论的重要的——也许是最重要的——文件，那我就要犯隐匿罪了。</p>
-
-                <p>但是，这个手稿还有另外的和更广泛的意义。其中第一次明确而坚定地表明了马克思对拉萨尔从他开始从事鼓动工作起就采取的方针的态度，并且同样地表明了对拉萨尔的经济学原则和策略的态度。</p>
-
-                <p>这里用以剖析纲领草案的那种无情的尖锐性，用来表述得出的结论和揭露草案缺点的那种严厉性，——这一切在十五年以后的今天已不会使人见怪了。道地的拉萨尔主义者只是在国外还作为一些孤独的残余存在着，而哥达纲领甚至也被它的那些创造者们在哈雷当做完全不能令人满意的东西抛弃了。</p>
-             <p>虽然如此，凡是在对内容没有影响的地方，我还是把一些针对个别人的尖锐的词句和评语删掉了，而用省略号来代替。如果马克思今天发表这个手稿，他自己也会这样作的。手稿中有些地方口气很激烈，这是由下述两种情况引起的：第一，马克思和我对德国运动的关系，比对其他任何一国运动的关系都更为亲切；因此这个纲领草案中所表现的断然的退步，就不能不使我们感到特别愤慨。第二，我们那时正在同巴枯宁及其无政府主义者进行最激烈的斗争，——那时离国际海牙代表大会<button type="button" class="citation-ref" data-note="134" aria-label="查看注释134">[134]</button>闭幕才两年，——他们把德国工人运动中发生的一切都归咎于我们；因而我们不得不预料，他们也会诬指我们是这个纲领的秘密创作者。这些顾虑现在已经消失，因而一些有关的地方也就随之失去必要性了。</p>
-             <p>由于出版法的缘故，有些语句只用省略号暗示出来。凡是我不得不选用比较缓和的说法的地方，都加上了方括弧。其他地方都按手稿付印。</p>
-        
-
- <p class="signature-meta">
-    <span>弗·恩格斯</span>
-    <span>1891年1月6日于伦敦</span>
+<p>这里刊印的手稿——对纲领草案的批判以及给白拉克的附信——曾于1875年哥达合并代表大会<button aria-label="查看注释132" class="citation-ref" data-note="132" type="button">[132]</button>召开以前不久送给白拉克，请他转给盖布、奥艾尔、倍倍尔和李卜克内西过目，然后退还马克思。既然哈雷党代表大会<button aria-label="查看注释133" class="citation-ref" data-note="133" type="button">[133]</button>已把关于哥达纲领的讨论提上了党的议程，所以我认为，如果我还延迟发表这个有关这次讨论的重要的——也许是最重要的——文件，那我就要犯隐匿罪了。</p>
+<p>但是，这个手稿还有另外的和更广泛的意义。其中第一次明确而坚定地表明了马克思对拉萨尔从他开始从事鼓动工作起就采取的方针的态度，并且同样地表明了对拉萨尔的经济学原则和策略的态度。</p>
+<p>这里用以剖析纲领草案的那种无情的尖锐性，用来表述得出的结论和揭露草案缺点的那种严厉性，——这一切在十五年以后的今天已不会使人见怪了。道地的拉萨尔主义者只是在国外还作为一些孤独的残余存在着，而哥达纲领甚至也被它的那些创造者们在哈雷当做完全不能令人满意的东西抛弃了。</p>
+<p>虽然如此，凡是在对内容没有影响的地方，我还是把一些针对个别人的尖锐的词句和评语删掉了，而用省略号来代替。如果马克思今天发表这个手稿，他自己也会这样作的。手稿中有些地方口气很激烈，这是由下述两种情况引起的：第一，马克思和我对德国运动的关系，比对其他任何一国运动的关系都更为亲切；因此这个纲领草案中所表现的断然的退步，就不能不使我们感到特别愤慨。第二，我们那时正在同巴枯宁及其无政府主义者进行最激烈的斗争，——那时离国际海牙代表大会<button aria-label="查看注释134" class="citation-ref" data-note="134" type="button">[134]</button>闭幕才两年，——他们把德国工人运动中发生的一切都归咎于我们；因而我们不得不预料，他们也会诬指我们是这个纲领的秘密创作者。这些顾虑现在已经消失，因而一些有关的地方也就随之失去必要性了。</p>
+<p>由于出版法的缘故，有些语句只用省略号暗示出来。凡是我不得不选用比较缓和的说法的地方，都加上了方括弧。其他地方都按手稿付印。</p>
+<p class="signature-meta">
+<span>弗·恩格斯</span>
+<span>1891年1月6日于伦敦</span>
 <span>载于1890—1891年“新时代”杂志第1卷第18期</span>
-    <span>原文是德文</span>
+<span>原文是德文</span>
 <span>俄文译自“新时代”杂志</span>
 </p>
-            </section>
-
-            <section id="letter" class="section-block">
-    <h2 class="section-heading">给威·白拉克的信</h2>
-
-
-    <p class="letter-salutation">亲爱的白拉克：</p>
-
-                <p>对合并纲领的下列批评意见，请您阅后转交盖布和奥艾尔、倍倍尔和李卜克内西过目。我工作太忙，已经不得不远远超过医生给我规定的工作时间。所以，写这么多张纸，对我来说决不是一种“享受”。但是，为了使党内的朋友们——而这些意见就是为他们写的——以后不致误解我这方面不得不采取的步骤，这是必要的。这里指的是，在合并大会以后，恩格斯和我将要发表的一个简短的声明，声明的内容是：我们和上述原则性纲领毫不相干，我们和它毫无共同之点。</p>
-
-                <p>这样做是必要的，因为在国外有一种为党的敌人所热心支持的见解——一种完全荒谬的见解，仿佛我们在这里秘密地领导所谓爱森纳赫党的运动。例如巴枯宁还在他新近出版的一本俄文著作里要我不仅为这个党的所有纲领等等负责，甚至要为李卜克内西自从和人民党合作以来所采取的每一个步骤负责。</p>
-
-                <p>撇开这一点不谈，我的义务也不容许我即使只用外交式的沉默方法来承认一个我认为应当根本抛弃并且会使党瓦解的纲领。</p>
-               <p>一步实际运动要比一打纲领更为重要。所以，既然不可能——而局势也不容许这样做——<span class="bold-black">超过</span>爱森纳赫纲领，那就干脆缔结一个反对共同敌人的行动协定好了。但是，制定一个原则性纲领（应该是把这件事情推迟到由较长时间的共同工作准备好了的时候再做），这就是在全世界面前树立起一些可供人们用以判定党的运动水平的界碑。</p>
-               <p>拉萨尔派的领袖们之所以跑来靠拢我们，是因为他们为形势所迫。如果一开始就向他们声明决不会拿原则来做买卖，那末他们就<span class="bold-black">只好</span>满足于一个行动纲领或共同行动的组织计划了。可是并没有这样做，反而允许他们拿着全权委托书来出席，并且自己承认他们的这种全权委托书有效，就是说，向那些本身需要援助的人们无条件投降。不仅如此，他们甚至在召开<span class="bold-black">妥协的代表大会以前</span>就召开了代表大会，而自己的党却只是在<span class="bold-black">事后</span>才召开自己的代表大会。人们显然是想杜绝一切批评，不让自己的党有一个深思的机会。大家知道，合并这一事实本身是使工人感到满意的；但是，如果有人以为这种一时的成功不是用过高的代价换来的，那他就错了。</p>
-               <p>此外，即使这个纲领没有把拉萨尔的信条奉为神圣，也是完全不适宜的。</p>
-               <p>我将在最近把“资本论”法文版的最后几册寄给您。排印工作因法国政府禁止而耽搁了很久。在本星期内或下星期初本书可以印完。前六册您已经收到没有？请把伯恩哈特·贝克尔的<span class="bold-black">地址</span>也告诉我，我也要给他寄最后几册<button type="button" class="citation-ref" data-note="14" aria-label="查看注释14">[14]</button>去。</p>
-<p><span class="bold-black">“人民国家报”出版社</span>有一种特别的习气。例如到现在为止连一本新版的“科伦共产党人案件”<button type="button" class="citation-ref" data-note="15" aria-label="查看注释15">[15]</button>也没有给我寄来。</p>
+</section>
+<section class="section-block" id="letter">
+<h2 class="section-heading">给威·白拉克的信</h2>
+<p class="letter-salutation">亲爱的白拉克：</p>
+<p>对合并纲领的下列批评意见，请您阅后转交盖布和奥艾尔、倍倍尔和李卜克内西过目。我工作太忙，已经不得不远远超过医生给我规定的工作时间。所以，写这么多张纸，对我来说决不是一种“享受”。但是，为了使党内的朋友们——而这些意见就是为他们写的——以后不致误解我这方面不得不采取的步骤，这是必要的。这里指的是，在合并大会以后，恩格斯和我将要发表的一个简短的声明，声明的内容是：我们和上述原则性纲领毫不相干，我们和它毫无共同之点。</p>
+<p>这样做是必要的，因为在国外有一种为党的敌人所热心支持的见解——一种完全荒谬的见解，仿佛我们在这里秘密地领导所谓爱森纳赫党的运动。例如巴枯宁还在他新近出版的一本俄文著作里要我不仅为这个党的所有纲领等等负责，甚至要为李卜克内西自从和人民党合作以来所采取的每一个步骤负责。</p>
+<p>撇开这一点不谈，我的义务也不容许我即使只用外交式的沉默方法来承认一个我认为应当根本抛弃并且会使党瓦解的纲领。</p>
+<p>一步实际运动要比一打纲领更为重要。所以，既然不可能——而局势也不容许这样做——<span class="bold-black">超过</span>爱森纳赫纲领，那就干脆缔结一个反对共同敌人的行动协定好了。但是，制定一个原则性纲领（应该是把这件事情推迟到由较长时间的共同工作准备好了的时候再做），这就是在全世界面前树立起一些可供人们用以判定党的运动水平的界碑。</p>
+<p>拉萨尔派的领袖们之所以跑来靠拢我们，是因为他们为形势所迫。如果一开始就向他们声明决不会拿原则来做买卖，那末他们就<span class="bold-black">只好</span>满足于一个行动纲领或共同行动的组织计划了。可是并没有这样做，反而允许他们拿着全权委托书来出席，并且自己承认他们的这种全权委托书有效，就是说，向那些本身需要援助的人们无条件投降。不仅如此，他们甚至在召开<span class="bold-black">妥协的代表大会以前</span>就召开了代表大会，而自己的党却只是在<span class="bold-black">事后</span>才召开自己的代表大会。人们显然是想杜绝一切批评，不让自己的党有一个深思的机会。大家知道，合并这一事实本身是使工人感到满意的；但是，如果有人以为这种一时的成功不是用过高的代价换来的，那他就错了。</p>
+<p>此外，即使这个纲领没有把拉萨尔的信条奉为神圣，也是完全不适宜的。</p>
+<p>我将在最近把“资本论”法文版的最后几册寄给您。排印工作因法国政府禁止而耽搁了很久。在本星期内或下星期初本书可以印完。前六册您已经收到没有？请把伯恩哈特·贝克尔的<span class="bold-black">地址</span>也告诉我，我也要给他寄最后几册<button aria-label="查看注释14" class="citation-ref" data-note="14" type="button">[14]</button>去。</p>
+<p><span class="bold-black">“人民国家报”出版社</span>有一种特别的习气。例如到现在为止连一本新版的“科伦共产党人案件”<button aria-label="查看注释15" class="citation-ref" data-note="15" type="button">[15]</button>也没有给我寄来。</p>
 <p>致衷心的问候</p>
-
-       <p class="signature-meta">
-    <span>1875年5月5日于伦敦</span>
-    <span>您的卡尔·马克思</span>
+<p class="signature-meta">
+<span>1875年5月5日于伦敦</span>
+<span>您的卡尔·马克思</span>
 </p>
-            </section>
-
-            <section id="notes" class="section-block">
-                <h2 class="section-heading">对德国工人党纲领的几点意见</h2>
-
-            </section>
-
-            <section id="part-one" class="section-block">
-                <h2 class="section-heading">一</h2>
-
-                <p class="quote-line">
+</section>
+<section class="section-block" id="notes">
+<h2 class="section-heading">对德国工人党纲领的几点意见</h2>
+</section>
+<section class="section-block" id="part-one">
+<h2 class="section-heading">一</h2>
+<p class="quote-line">
    1．“劳动是一切财富和一切文化的源泉，<span class="bold-black">而因为</span>有益的劳动只有在社会里和通过社会才是可能的，所以劳动所得应当不折不扣和按照平等的权利属于社会一切成员。”
 </p>
-
-                <p><span class="bold-black">本段第一部分：</span>“劳动是一切财富和一切文化的源泉。”</p>
-
-                <p>劳动<span class="bold-black">不是</span>一切财富的<span class="bold-black">源泉</span>。<span class="bold-black">自然界</span>和劳动一样也是使用价值（而物质财富本来就是由使用价值构成的！）的源泉，劳动本身不过是一种自然力的表现，即人的劳动力的表现。上面那句话在一切儿童识字课本里都可以找到，但是这句话只是在它<span class="bold-black">包含着</span>劳动具备了相应的对象和资料这层意思的时候才是正确的。然而，一个社会主义的纲领不应当容许这种资产阶级的说法，对那些唯一使这种说法具有意义的<span class="bold-black">条件</span>避而不谈。只有一个人事先就以所有者的身分来对待自然界这个一切劳动资料和劳动对象的第一源泉，把自然界当做隶属于他的东西来处置，他的劳动才成为使用价值的源泉，因而也成为财富的源泉，资产者有很充分的理由给劳动加上一种<span class="bold-black">超自然的创造力</span>，因为正是从劳动所受的自然制约性中才产生出如下的情况：一个除自己的劳动力外没有任何其他财产的人，在任何社会的和文化的状态中，都不得不为占有劳动的物质条件的他人做奴隶。他只有得到他人的允许才能劳动，因而只有得到他人的允许才能生存。</p>
+<p><span class="bold-black">本段第一部分：</span>“劳动是一切财富和一切文化的源泉。”</p>
+<p>劳动<span class="bold-black">不是</span>一切财富的<span class="bold-black">源泉</span>。<span class="bold-black">自然界</span>和劳动一样也是使用价值（而物质财富本来就是由使用价值构成的！）的源泉，劳动本身不过是一种自然力的表现，即人的劳动力的表现。上面那句话在一切儿童识字课本里都可以找到，但是这句话只是在它<span class="bold-black">包含着</span>劳动具备了相应的对象和资料这层意思的时候才是正确的。然而，一个社会主义的纲领不应当容许这种资产阶级的说法，对那些唯一使这种说法具有意义的<span class="bold-black">条件</span>避而不谈。只有一个人事先就以所有者的身分来对待自然界这个一切劳动资料和劳动对象的第一源泉，把自然界当做隶属于他的东西来处置，他的劳动才成为使用价值的源泉，因而也成为财富的源泉，资产者有很充分的理由给劳动加上一种<span class="bold-black">超自然的创造力</span>，因为正是从劳动所受的自然制约性中才产生出如下的情况：一个除自己的劳动力外没有任何其他财产的人，在任何社会的和文化的状态中，都不得不为占有劳动的物质条件的他人做奴隶。他只有得到他人的允许才能劳动，因而只有得到他人的允许才能生存。</p>
 <p>但是不管这句话缺点如何，我们且把它放在一旁，不去管它。那么结论应当怎样呢？显然应当是：</p>
 <p>“既然劳动是一切财富的源泉，社会中的任何一个人要不占有劳动的产品就不能占有财富。因此，如果他自己不劳动，他就是靠别人的劳动生活，而且他自己的文化也是靠别人的劳动获得的。”</p>
 <p>可是并没有这样做，反而借助于“<span class="bold-black">而因为</span>”这种暧昧的字眼添上第二句话，以便从第二句中，而不是从第一句中作出结论来。</p>
 <p><span class="bold-black">本段第二部分：</span>“有益的劳动只有在社会里和通过社会才是可能的。”</p>
 <p>根据第一句话，劳动是一切财富和一切文化的源泉，就是说，任何一个社会都不能离开劳动。相反地，我们现在却看到，任何一种“有益的”劳动都不能离开社会。</p>
-
 <p>那么同样也可以说，只有在社会里，无益的、甚至有损公益的劳动才能成为一个职业部门，只有在社会里才可以游手好闲，如此等等，——一句话，可以抄袭卢梭的全部著作了。</p>
 <p>而什么是“有益的”劳动呢？只不过是能产生预期效果的劳动。一个蒙昧人（而人在他已不再是猿类以后就是蒙昧人）用石头击毙野兽，采集果实等等，就是进行“有益的”劳动。</p>
 <p><span class="bold-black">第三，结论：</span>“而因为有益的劳动只有在社会里和通过社会才是可能的，所以劳动所得应当不折不扣和按照平等的权利属于社会一切成员。”</p>
 <p>多妙的结论！既然有益的劳动只有在社会里和通过社会才是可能的，劳动所得就应当属于社会，而单个的工人从中获得的仅仅是不必用来维持劳动“条件”即维持社会的那一部分。</p>
-
-<p>事实上，这个论点在一切时代都被<span class="bold-black">当时的社会制度的捍卫者</span>所承认。首先要满足政府方面以及依附于它的各个方面的要求，因为政府是维持社会秩序的社会机关；其次要满足各种私有财产<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里是：私有者。——译者注］</strong>方面的要求，因为各种私有财产是社会的基础，如此等等。你们看，这些空洞的辞句是随便怎么摆弄都可以的。</p>
-
+<p>事实上，这个论点在一切时代都被<span class="bold-black">当时的社会制度的捍卫者</span>所承认。首先要满足政府方面以及依附于它的各个方面的要求，因为政府是维持社会秩序的社会机关；其次要满足各种私有财产<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-1" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-1" id="mf-editor-note-1"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里是：私有者。——译者注］</span>方面的要求，因为各种私有财产是社会的基础，如此等等。你们看，这些空洞的辞句是随便怎么摆弄都可以的。</p>
 <p>本段第一和第二两部分只有像下面这样说才能有些合乎情理的联系：</p>
-
 <p>“劳动只有作为社会的劳动”，或者换个说法，“只有在社会里和通过社会”，“才能成为财富和文化的源泉”。</p>
-
 <p>这个论点无可争辩地是正确的，因为孤立的劳动（假定它的物质条件是具备的）虽能创造使用价值，但它既不能创造财富，也不能创造文化。</p>
-
 <p>但是另一个论点也是同样无可争辩的：</p>
-
 <p>“随着劳动的社会性的发展，以及由此而来的劳动之成为财富和文化的源泉，劳动者方面的贫穷和愚昧、非劳动者方面的财富和文化也发展起来。”</p>
-
-<p>这是到现时为止的全部历史的规律。因此，不应当泛泛地谈论“劳动”和“社会”，而应当在这里清楚地证明，在现今的资本主义社会中最终创造了物质的和其他的条件，使工人能够并且不得不铲除这个社会祸害<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里是：历史祸害。——译者注］</strong>。</p>
-
+<p>这是到现时为止的全部历史的规律。因此，不应当泛泛地谈论“劳动”和“社会”，而应当在这里清楚地证明，在现今的资本主义社会中最终创造了物质的和其他的条件，使工人能够并且不得不铲除这个社会祸害<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-2" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-2" id="mf-editor-note-2"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里是：历史祸害。——译者注］</span>。</p>
 <p>实际上，把这整个行文和内容都不妥当的条文放在这里，只不过是为了要把拉萨尔的“不折不扣的劳动所得”作为第一个口号写在党的旗帜上。以后我还要回过来谈“劳动所得”、“平等的权利”等等，因为同样的东西在下面又以稍微不同的形式重复出现。</p>
-
-
-
-
-                <p class="quote-line">
+<p class="quote-line">
 2．“在现代社会中，劳动资料为资本家阶级所垄断。由此造成的工人阶级的依附性是一切形式的贫困和奴役的原因。”
 </p>
-
-                <p>这段从国际章程中抄来的话，经过这番“修订”就变成荒谬的了。</p>
-   <p>在现代社会中，劳动资料为土地所有者<span class="bold-black">和</span>资本家所垄断（地产的垄断甚至是资本垄断的基础）。无论是前一个或者后一个垄断者阶级，国际章程在有关条文中都没有提到。它谈到的是“<span class="bold-black">劳动资料即生活源泉的垄断</span>”。“生活源泉”这一补充语充分表明，劳动资料也包括土地。</p>
-   <p>其所以作这种修订，是因为拉萨尔由于现在大家都知道的理由<span class="bold-black">仅仅</span>攻击了资本家阶级，而没有攻击土地所有者。在英国，资本家多半不是他的工厂所在的那块土地的所有者。</p>
-
-
-       <p class="quote-line">
+<p>这段从国际章程中抄来的话，经过这番“修订”就变成荒谬的了。</p>
+<p>在现代社会中，劳动资料为土地所有者<span class="bold-black">和</span>资本家所垄断（地产的垄断甚至是资本垄断的基础）。无论是前一个或者后一个垄断者阶级，国际章程在有关条文中都没有提到。它谈到的是“<span class="bold-black">劳动资料即生活源泉的垄断</span>”。“生活源泉”这一补充语充分表明，劳动资料也包括土地。</p>
+<p>其所以作这种修订，是因为拉萨尔由于现在大家都知道的理由<span class="bold-black">仅仅</span>攻击了资本家阶级，而没有攻击土地所有者。在英国，资本家多半不是他的工厂所在的那块土地的所有者。</p>
+<p class="quote-line">
 3．“劳动的解放要求把劳动资料提高为社会的公共财产，要求集体调节总劳动并公平分配劳动所得。”
 </p>
-
 <p>“把劳动资料提高为社会的公共财产”（！），应当是说把它们“变为社会的公共财产”。这不过是顺便提一句罢了。</p>
-
-                <p>什么是“<span class="bold-black">劳动所得</span>”呢？是劳动的产品呢，还是产品的价值？如果是后者，那末，是产品的总价值呢，或者只是劳动新添加在消费掉的生产资料的价值上的那部分价值？</p>
-
-                <p>“劳动所得”是拉萨尔为了代替明确的经济概念而提出的一个模糊观念。</p>
-
+<p>什么是“<span class="bold-black">劳动所得</span>”呢？是劳动的产品呢，还是产品的价值？如果是后者，那末，是产品的总价值呢，或者只是劳动新添加在消费掉的生产资料的价值上的那部分价值？</p>
+<p>“劳动所得”是拉萨尔为了代替明确的经济概念而提出的一个模糊观念。</p>
 <p>什么是“公平的”分配呢？</p>
-
 <p>难道资产者不是断定今天的分配是“公平的”吗？难道它事实上不是在现今的生产方式基础上唯一“公平的”分配吗？难道经济关系是由法权概念来调节，而不是相反地由经济关系产生出法权关系吗？难道各种社会主义宗派分子关于“公平的”分配不是有各种极为不同的观念吗？</p>
-
 <p>为了弄清楚“公平的”分配一语在这里指什么东西，我们必须把第一段和本段对照一下。本段设想的是这样一个社会，在那里“劳动资料是公共财产，总劳动是由集体调节的”，而在第一段里我们则看到，“劳动所得应当不折不扣和按照平等的权利属于社会一切成员”。</p>
-
 <p>“属于社会一切成员”？也属于不劳动的成员吗？那么“不折不扣的劳动所得”又在哪里呢？只属于社会中劳动的成员吗？那么社会一切成员的“平等的权利”又在哪里呢？</p>
-
 <p>“社会一切成员”和“平等的权利”显然只是些空话。问题的实质在于：在这个共产主义社会里，每个劳动者都应当得到“不折不扣的”拉萨尔的“劳动所得”。</p>
-
 <p>如果我们把“劳动所得”这个用语首先理解为劳动的产品，那末集体的劳动所得就是<span class="bold-black">社会总产品</span>。</p>
-
 <p>现在从它里面应该扣除：</p>
-
 <p><span class="bold-black">第一，</span>用来补偿消费掉的生产资料的部分。</p>
-
 <p><span class="bold-black">第二，</span>用来扩大生产的追加部分。</p>
-
 <p><span class="bold-black">第三，</span>用来应付不幸事故、自然灾害等的后备基金或保险基金。</p>
-
 <p>从“不折不扣的劳动所得”里扣除这些部分，在经济上是必要的，至于扣除多少，应当根据现有的资料和力量来确定，部分地应当根据概率论来确定，但是这些扣除根据公平原则无论如何是不能计算的。</p>
-
 <p>剩下的总产品中的其他部分是用来作为消费资料的。</p>
-
 <p>在把这部分进行个人分配之前，还得从里面扣除：</p>
-
-<p><span class="bold-black">第一，和生产没有关系</span><strong>［注：在“马克思恩格斯全集”德文版第19卷中这里是：没有直接关系。——译者注］</strong>的<span class="bold-black">一般管理费用</span>。</p>
-
+<p><span class="bold-black">第一，和生产没有关系</span><button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-3" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-3" id="mf-editor-note-3"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里是：没有直接关系。——译者注］</span>的<span class="bold-black">一般管理费用</span>。</p>
 <p>和现代社会比起来，这一部分将会立即极为显著地缩减，并将随着新社会的发展而日益减少。</p>
-
 <p><span class="bold-black">第二，用来满足共同需要的部分，</span>如学校、保健设施等。</p>
-
 <p>和现代社会比起来，这一部分将会立即显著增加，并将随着新社会的发展而日益增加。</p>
-
 <p><span class="bold-black">第三，为丧失劳动能力的人等等设立的基金，</span>总之，就是现在属于所谓官办济贫事业的部分。</p>
-
 <p>只有现在才谈得上纲领在拉萨尔的影响下偏狭地专门注意的那种“分配”，就是说，才谈得上在集体中的个别生产者之间进行分配的那部分消费资料。</p>
-
 <p>“不折不扣的劳动所得”已经不知不觉地变成“有折有扣的”了，虽然从一个处于私人地位的生产者身上扣除的一切，又会直接或间接地用来为处于社会成员地位的这个生产者谋福利。</p>
-
 <p>正如“不折不扣的劳动所得”一语消失了一样，“劳动所得”一语现在也在整个地消失。</p>
-
 <p>在一个集体的、以共同占有生产资料为基础的社会里，生产者并不交换自己的产品；耗费在产品生产上的劳动，在这里也不表现<span class="bold-black">为</span>这些产品的<span class="bold-black">价值</span>，不表现为它们所具有的某种物的属性，因为这时和资本主义社会相反，个人的劳动不再经过迂回曲折的道路，而是直接地作为总劳动的构成部分存在着。于是，“劳动所得”这个由于含意模糊就是现在也不能接受的用语，便失去了任何意义。</p>
-
 <p>我们这里所说的是这样的共产主义社会，它不是在它自身基础上已经<span class="bold-black">发展了的</span>，恰好相反，是刚刚从资本主义社会中<span class="bold-black">产生出来的</span>，因此它在各方面，在经济、道德和精神方面都还带着它脱胎出来的那个旧社会的痕迹。所以，每一个生产者，在作了各项扣除之后，从社会方面正好领回他所给予社会的一切。他所给予社会的，就是他个人的劳动量。例如，社会劳动日是由所有的个人劳动小时构成的；每一个生产者的个人劳动时间就是社会劳动日中他所提供的部分，就是他在社会劳动日里的一分。他从社会方面领得一张证书，证明他提供了多少劳动（扣除他为社会基金而进行的劳动），而他凭这张证书从社会储存中领得和他所提供的劳动量相当的一分消费资料。他以一种形式给予社会的劳动量，又以另一种形式全部领回来。</p>
-
 <p>显然，这里通行的就是调节商品交换（就它是等价的交换而言）的同一原则。内容和形式都改变了，因为在改变了的环境下，除了自己的劳动，谁都不能提供其他任何东西，另一方面，除了个人的消费资料，没有任何东西可以成为个人的财产。至于消费资料在各个生产者中间的分配，那末这里通行的是商品等价物的交换中也通行的同一原则，即一种形式的一定量的劳动可以和另一种形式的同量劳动相交换。</p>
-
 <p>所以，在这里<span class="bold-black">平等的权利</span>按照原则仍然是<span class="bold-black">资产阶级的法权</span>，虽然原则和实践在这里已不再互相矛盾，而在商品交换中，等价物的交换只存在于<span class="bold-black">平均数中</span>，并不是存在于每个个别场合。</p>
-
 <p>虽然有这种进步，但这个<span class="bold-black">平等的权利</span>还仍然被限制在一个资产阶级的框框里。生产者的权利是和他们提供的劳动<span class="bold-black">成比例的</span>；平等就在于以<span class="bold-black">同一的尺度</span>——劳动——来计量。</p>
-
-<p>但是，一个人在体力或智力上胜过另一个人，因此在同一时间内提供较多的劳动，或者能够劳动较长的时间；而劳动，为了要使它能够成为一种尺度，就必须按照它的时间或强度来确定，不然它就不成其为尺度了。这种<span class="bold-black">平等的</span>权利，对不同等的劳动来说是不平等的权利。它不承认任何阶级差别，因为每个人都像其他人一样只是劳动者；但是它默认<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里还有：劳动者的。——译者注］</strong>不同等的个人天赋，因而也就默认<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里还有：劳动者的。——译者注］</strong>不同等的工作能力是天然特权。<span class="bold-black">所以就它的内容来讲，它像一切权利一样是一种不平等的权利</span>。权利，就它的本性来讲，只在于使用同一的尺度；但是不同等的个人（而如果他们不是不同等的，他们就不成其为不同的个人）要用同一的尺度去计量，就只有从同一个角度去看待他们，从一个<span class="bold-black">特定的</span>方面去对待他们，例如在现在所讲的这个场合，把他们<span class="bold-black">只当做劳动者</span>；再不把他们看做别的什么，把其他一切都撇开了。其次，一个劳动者已经结婚，另一个则没有；一个劳动者的子女较多，另一个的子女较少，如此等等。在劳动成果相同、从而由社会消费品中分得的份额相同的条件下，某一个人事实上所得到的比另一个人多些，也就比另一个人富些，如此等等。要避免所有这些弊病，权利就不应当是平等的，而应当是不平等的。</p>
-
+<p>但是，一个人在体力或智力上胜过另一个人，因此在同一时间内提供较多的劳动，或者能够劳动较长的时间；而劳动，为了要使它能够成为一种尺度，就必须按照它的时间或强度来确定，不然它就不成其为尺度了。这种<span class="bold-black">平等的</span>权利，对不同等的劳动来说是不平等的权利。它不承认任何阶级差别，因为每个人都像其他人一样只是劳动者；但是它默认<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-4" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-4" id="mf-editor-note-4"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里还有：劳动者的。——译者注］</span>不同等的个人天赋，因而也就默认<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-5" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-5" id="mf-editor-note-5"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里还有：劳动者的。——译者注］</span>不同等的工作能力是天然特权。<span class="bold-black">所以就它的内容来讲，它像一切权利一样是一种不平等的权利</span>。权利，就它的本性来讲，只在于使用同一的尺度；但是不同等的个人（而如果他们不是不同等的，他们就不成其为不同的个人）要用同一的尺度去计量，就只有从同一个角度去看待他们，从一个<span class="bold-black">特定的</span>方面去对待他们，例如在现在所讲的这个场合，把他们<span class="bold-black">只当做劳动者</span>；再不把他们看做别的什么，把其他一切都撇开了。其次，一个劳动者已经结婚，另一个则没有；一个劳动者的子女较多，另一个的子女较少，如此等等。在劳动成果相同、从而由社会消费品中分得的份额相同的条件下，某一个人事实上所得到的比另一个人多些，也就比另一个人富些，如此等等。要避免所有这些弊病，权利就不应当是平等的，而应当是不平等的。</p>
 <p>但是这些弊病，在共产主义社会第一阶段，在它经过长久的阵痛刚刚从资本主义社会里产生出来的形态中，是不可避免的。权利永远不能超出社会的经济结构以及由经济结构所制约的社会的文化发展。</p>
-
 <p>在共产主义社会高级阶段上，在迫使人们奴隶般地服从分工的情形已经消失，从而脑力劳动和体力劳动的对立也随之消失之后；在劳动已经不仅仅是谋生的手段，而且本身成了生活的第一需要之后；在随着个人的全面发展生产力也增长起来，而集体财富的一切源泉都充分涌流之后，——只有在那个时候，才能完全超出资产阶级法权的狭隘眼界，社会才能在自己的旗帜上写上：各尽所能，按需分配！</p>
-
 <p>我较为详细地一方面谈到“不折不扣的劳动所得”，另一方面谈到“平等的权利”和“公平的分配”，这是为了要指出：这些人犯了多么大的罪，他们一方面企图把那些在某个时期曾经有一些意思，而现在已变成陈词滥调的见解作为教条重新强加于我们党，另一方面又打算用民主主义者和法国社会主义者所惯用的关于权利等等的空洞的废话，来歪曲那些花费了很大力量才灌输给党而现在已在党内扎了根的现实主义观点。</p>
-
 <p>除了上述的一切之外，把所谓<span class="bold-black">分配</span>看做事物的本质并把重点放在它上面，那也是根本错误的。</p>
-
 <p>消费资料的任何一种分配，都不过是生产条件本身分配的结果。而生产条件的分配，则表现生产方式本身的性质。例如，资本主义生产方式的基础就在于：物质的生产条件以资本和地产的形式掌握在非劳动者的手中，而人民大众则只有人身的生产条件，即劳动力。既然生产的要素是这样分配的，那末自然而然地就要产生消费资料的现在这样的分配。如果物质的生产条件是劳动者自己的集体财产，那末同样要产生一种和现在不同的消费资料的分配。庸俗的社会主义仿效资产阶级经济学家（一部分民主派又仿效庸俗社会主义）把分配看成并解释成一种不依赖于生产方式的东西，从而把社会主义描写为主要是在分配问题上兜圈子。既然真实的关系早已弄清楚了，为什么又要开倒车呢？</p>
-
-
-                <p class="quote-line">
+<p class="quote-line">
 4．“劳动的解放应当是工人阶级的事情，对它说来，其他一切阶级只是<span class="bold-black">反动的一帮</span>。”
 </p>
-
 <p>前一句是从国际章程的导言中抄来的，但是经过了“修订”。那里写道：“工人阶级的解放应当是工人自己的事情”，这里却说“工人阶级”应当解放——解放什么？——“劳动”。谁能了解，就让他去了解吧。</p>
-
 <p>另一方面，作为一种补偿，后一句却纯粹引用了拉萨尔的话：“对它（工人阶级）说来，其他一切阶级<span class="bold-black">只组成反动的一帮</span>。”</p>
-
-<p>在“共产党宣言”里写道：“在当前同资产阶级对立的一切阶级中，只有无产阶级是<span class="bold-black">真正革命的阶级</span>。其余的阶级都随着大工业的发展而日趋衰落和灭亡，无产阶级却是大工业本身的产物。”<button type="button" class="citation-ref" data-note="16" aria-label="查看注释16">[16]</button></p>
-
+<p>在“共产党宣言”里写道：“在当前同资产阶级对立的一切阶级中，只有无产阶级是<span class="bold-black">真正革命的阶级</span>。其余的阶级都随着大工业的发展而日趋衰落和灭亡，无产阶级却是大工业本身的产物。”<button aria-label="查看注释16" class="citation-ref" data-note="16" type="button">[16]</button></p>
 <p>在这里，资产阶级作为大工业的体现者，对那些力求保持过时的生产方式所创造的一切社会阵地的封建主和中层等级说来，是被当做革命阶级看待的。所以他们并不是<span class="bold-black">同资产阶级一起</span>只组成反动的一帮。</p>
-
 <p>另一方面，无产阶级对资产阶级说来是革命的，因为它本身是在大工业基地上成长起来的，它力求使生产摆脱资产阶级企图永远保存的资本主义性质。但是，“宣言”又补充说：“中间等级……是革命的，那是鉴于他们行将转入无产阶级的队伍。”</p>
-
 <p>所以，从这个观点看来，说什么对工人阶级说来，中间等级“同资产阶级一起”并且加上封建主“只组成反动的一帮”，这也是荒谬的。</p>
-
 <p>难道在最近这次选举中有人向手工业者、小工业家等等以及<span class="bold-black">农民</span>宣布说：“对我们说来，你们同资产者和封建主一起只组成反动的一帮”吗？</p>
-
 <p>拉萨尔熟知“共产党宣言”，就像他的信徒熟知他写的福音书一样。他这样粗暴地歪曲“宣言”，不过是为了粉饰他同专制主义者和封建主义者这些敌人结成的反资产阶级联盟。</p>
-
-<p>此外，在上面这一段里他的格言是勉强被塞进去的，它同那句从国际章程中摘来但被歪曲了的引语毫不相干。这纯粹是一种狂妄无耻的做法，这种做法当然绝对不是俾斯麦先生所不喜欢的，这是柏林的马拉<button type="button" class="citation-ref" data-note="17" aria-label="查看注释17">[17]</button>所干出来的廉价的无耻行径之一。</p>
-
-                <p class="quote-line">
+<p>此外，在上面这一段里他的格言是勉强被塞进去的，它同那句从国际章程中摘来但被歪曲了的引语毫不相干。这纯粹是一种狂妄无耻的做法，这种做法当然绝对不是俾斯麦先生所不喜欢的，这是柏林的马拉<button aria-label="查看注释17" class="citation-ref" data-note="17" type="button">[17]</button>所干出来的廉价的无耻行径之一。</p>
+<p class="quote-line">
     5．“工人阶级为了本身的解放，首先是在<span class="bold-black">现代民族国家的范围内</span>进行活动，同时意识到，它的为一切文明国家的工人所共有的那种意图必然导致的结果，将是各民族的国际的兄弟联合。”
 </p>
-
 <p>同“共产党宣言”和先前的一切社会主义相反，拉萨尔以最狭隘的民族观点来对待工人运动。有人竟在这方面追随他，而且这是在国际的活动以后！</p>
-
 <p>为了能够进行斗争，工人阶级必须在国内组成为<span class="bold-black">一个阶级</span>，而且它的直接的斗争舞台就是本国，这是不言而喻的。所以，它的阶级斗争不是就内容来说，而是像“共产党宣言”所指出“就形式来说”是本国范围内的斗争。但是，“现代民族国家的范围”，例如德意志帝国，本身在经济上又处在“世界市场的范围内”，而在政治上则处在“国家体系的范围内”。任何一个商人都知道，德国的贸易同时就是对外贸易，而俾斯麦先生的伟大恰好在于他实行一种<span class="bold-black">国际的</span>政策。</p>
-
 <p>而德国工人党把自己的国际主义归结为什么呢？就是意识到它的意图所导致的结果将是“<span class="bold-black">各民族的国际的兄弟联合</span>”。这句话是从资产阶级的和平和自由同盟那里抄来的，它应当被当做各国工人阶级在反对各国统治阶级及其政府的共同斗争中的国际兄弟联合的等价物。这样，关于德国工人阶级的<span class="bold-black">国际职责</span>连一个字也没有提到！德国工人阶级就应当这样对付本国的、为反对工人阶级而已经同其他一切国家的资产者紧密联合起来的资产阶级和俾斯麦先生的国际阴谋政策！</p>
-
 <p>实际上，这个纲领的国际主义，比那个自由贸易派的国际主义<span class="bold-black">还差得难以估量</span>。自由贸易派也说，它的意图所导致的结果是“各民族的国际的兄弟联合”。但是它还<span class="bold-black">做</span>一些事使贸易成为国际性的，而决不满足于一切民族各自在本国内从事贸易的意识。</p>
-
 <p>各国工人阶级的国际活动绝对不依赖于“<span class="bold-black">国际工人协会</span>”的存在。“国际工人协会”只是要为这种活动创立一个中央机关的第一个尝试；这种尝试由于它所产生的推动力已留下了不可磨灭的成绩，但是在巴黎公社失败之后，已经不能再以<span class="bold-black">它的第一个历史形态</span>继续下去了。</p>
-
-<p>俾斯麦的“北德报”为了取悦于自己的主人，宣称德国工人党在新纲领中放弃了国际主义，它的这种说法是完全正确的<button type="button" class="citation-ref" data-note="18" aria-label="查看注释18">[18]</button>。</p>
-
-
-            </section>
-
-            <section id="part-two" class="section-block">
-                <h2 class="section-heading">二</h2>
-
-                <p class="quote-line">“德国工人党从这些原则出发，力求用一切合法手段来争取<span class="bold-black">自由国家</span>——<span class="bold-black">和</span>——社会主义社会，废除工资制度<span class="bold-black">连同铁的工资规律</span>——和——任何形式的剥削，消除一切社会的和政治的不平等。”</p>
-
-                <p>关于“自由”国家，我以后再讲。</p>
-
- <p>这样，德国工人党将来就不得不相信拉萨尔的“铁的工资规律”了！为了不让它埋没掉，竟胡说什么“废除工资制度（应当说：雇佣劳动制度）<span class="bold-black">连同</span>铁的工资规律”。如果我废除了雇佣劳动，那末我当然也废除了它的规律，不管这些规律是“铁的”还是海绵的。但是拉萨尔反对雇佣劳动的斗争几乎只是绕着这个所谓规律兜圈子。所以，为了证明拉萨尔派已经获得胜利，“工资制度<span class="bold-black">连同</span>铁的工资规律”都应当被废除掉，而不是不连同后者。</p>
-
- <p>大家知道，在“铁的工资规律”中，除了从歌德的“永恒的、铁的、伟大的规律”<strong>［注：引自歌德的诗“神妙的”。——编者注］</strong>中抄来的“<span class="bold-black">铁的</span>”这个词以外，没有一样东西是拉萨尔的。“铁的”这个词是虔诚的信徒们借以互相识别的一个标记。但是，如果我接受带有拉萨尔印记因而是拉萨尔意义下的规律，那末我就不得不连同他的论据一块接受下来。这个论据是什么呢？正如朗格在拉萨尔死后不久的言行所表明的，这就是（朗格自己宣扬的）马尔萨斯的人口论<button type="button" class="citation-ref" data-note="19" aria-label="查看注释19">[19]</button>。但是，如果这个理论是正确的，那末，我即使把雇佣劳动废除了一百次，也还废除<span class="bold-black">不了</span>这个规律，因为在这种情况下，这个规律不仅支配着雇佣劳动制度，而且支配着<span class="bold-black">一切</span>社会制度。经济学家们五十多年以来正是以此为根据证明社会主义不能消除<span class="bold-black">自然本身造成的</span>贫困，而只能使它<span class="bold-black">普遍化</span>，使它同时分布在社会的整个表面上！</p>
-
- <p>但是，这一切都不是主要的。<span class="bold-black">完全撇开</span>拉萨尔对这个规律的错误了解不谈，真正令人气愤的退步是在于：</p>
-
- <p>自从拉萨尔死后，在<span class="bold-black">我们党</span>内，这样一种科学见解已经给自己开辟了道路，这就是<span class="bold-black">工资</span>不是它<span class="bold-black">表面上呈现的</span>那种东西，不是<span class="bold-black">劳动的价值</span>或<span class="bold-black">价格</span>，而只是<span class="bold-black">劳动力的价值</span>或<span class="bold-black">价格</span>的掩蔽形式。这样，过去关于工资的全部资产阶级见解以及对这种见解的全部批评都被彻底推翻了，并且弄清了：雇佣工人只有为资本家（因而也为他们的剩余价值的分享者）白白地劳动一定的时间，才被允许为维持自己的生活而劳动，就是说，才被允许<span class="bold-black">生存</span>；整个资本主义生产体系的中心问题就在于：用延长劳动日的办法，或者用提高生产率、从而使劳动力更加紧张的办法等等，来增加这个无偿劳动；因此，雇佣劳动制度是奴隶制度，而且社会劳动生产力愈发展，这种奴隶制度就愈残酷，不管工人得到的报酬较好或是较坏。而现在，当这个见解已经在我们党内愈来愈给自己开辟出道路的时候，竟有人倒退到拉萨尔的教条那里去，虽然他们应当知道，拉萨尔并<span class="bold-black">不懂得</span>什么是工资，而是跟着资产阶级经济学家把外表当做事物的本质。</p>
-
- <p>这正像奴隶们最终发现了自己处于奴隶地位的秘密而举行起义时，其中有一个为陈旧观点所束缚的奴隶竟要在起义的纲领上写道：奴隶制度必须废除，因为在奴隶制度下，奴隶的给养最大限度不能超过一定的、非常低的标准！</p>
-
- <p>我们党的代表们对这个在党员群众中广泛传播的见解竟能进行这样惊人的侵犯，仅仅这一件事实岂不就证明了他们在草拟妥协的纲领时轻率得多么令人不能容忍，多么缺乏责任感！</p>
-
- <p>本段末尾“消除一切社会的和政治的不平等”这一不明确的语句，应当改成：随着阶级差别的消灭，一切由此差别产生的社会的和政治的不平等也就自行消失。</p>
-
-            </section>
-
-            <section id="part-three" class="section-block">
-                <h2 class="section-heading">三</h2>
-
-                <p class="quote-line">“为了<span class="bold-black">替社会问题的解决开辟道路</span>，德国工人党要求<span class="bold-black">在劳动人民的民主监督下依靠国家帮助</span>建立生产合作社。无论在工业中，或是在农业中，生产合作社都必须普遍<span class="bold-black">建立起来</span>，以便<span class="bold-black">从它们里面产生出调节总劳动的社会主义组织</span>。”</p>
-
-                <p>在拉萨尔的“铁的工资规律”之后，就是这个先知提出的救世良方。这里“道路开辟”得确实不错。现存的阶级斗争被换上了拙劣的报刊作家的空话：需要“开辟道路”来“<span class="bold-black">解决</span>”的“社会<span class="bold-black">问题</span>”。“调节总劳动的社会主义组织”不是从社会的革命转变过程中，而是从国家给予生产合作社的“国家帮助”中“产生出来”，并且这些生产合作社是由<span class="bold-black">国家</span>而不是由工人“<span class="bold-black">建立起来</span>”的。这真不愧为拉萨尔的幻想：靠国家贷款能够建设一个新社会，就像能够建设一条新铁路一样！</p>
-
-      <p>由于还知道点羞耻，于是就把“国家帮助”置于……“劳动人民”的民主监督之下。</p>
-
-      <p>第一，德国的“劳动人民”大多数是农民而不是无产者。</p>
-
-      <p>第二，“民主的”这个词在德文里意思是“人民当权的”。什么是“劳动人民的人民当权的监督呢”？何况所说的是这样的劳动人民，他们通过向国家提出的这些要求表明他们充分意识到自己既没有当权，也没有成熟到当权的程度！</p>
-
-      <p>在这里详细批评毕舍在路易－菲力浦时代为了<span class="bold-black">对付</span>法国社会主义者而开列并由“工场”<button type="button" class="citation-ref" data-note="20" aria-label="查看注释20">[20]</button>派的反动工人所采用的药方，那是多余的。主要的过失不在于把这个特殊的万灵药方写入了纲领，而在于从阶级运动的立场完全退到宗派运动的立场。</p>
-
-      <p>如果工人们力求在社会的范围内，首先是在本民族的范围内建立集体生产的条件，这只是表明，他们在争取变革现在的生产条件，而这同靠国家帮助建立合作社毫无共同之处。至于现存的合作社，那末它们之所以可贵，<span class="bold-black">仅仅</span>是因为它们是工人自己独立创设的，既不受政府的保护，也不受资产者的保护。</p>
-
-
-            </section>
-
-           <section id="part-four" class="section-block">
-    <h2 class="section-heading">四</h2>
-
-    <p>现在我们来谈民主的一节。</p>
-
-    <p class="quote-line">
+<p>俾斯麦的“北德报”为了取悦于自己的主人，宣称德国工人党在新纲领中放弃了国际主义，它的这种说法是完全正确的<button aria-label="查看注释18" class="citation-ref" data-note="18" type="button">[18]</button>。</p>
+</section>
+<section class="section-block" id="part-two">
+<h2 class="section-heading">二</h2>
+<p class="quote-line">“德国工人党从这些原则出发，力求用一切合法手段来争取<span class="bold-black">自由国家</span>——<span class="bold-black">和</span>——社会主义社会，废除工资制度<span class="bold-black">连同铁的工资规律</span>——和——任何形式的剥削，消除一切社会的和政治的不平等。”</p>
+<p>关于“自由”国家，我以后再讲。</p>
+<p>这样，德国工人党将来就不得不相信拉萨尔的“铁的工资规律”了！为了不让它埋没掉，竟胡说什么“废除工资制度（应当说：雇佣劳动制度）<span class="bold-black">连同</span>铁的工资规律”。如果我废除了雇佣劳动，那末我当然也废除了它的规律，不管这些规律是“铁的”还是海绵的。但是拉萨尔反对雇佣劳动的斗争几乎只是绕着这个所谓规律兜圈子。所以，为了证明拉萨尔派已经获得胜利，“工资制度<span class="bold-black">连同</span>铁的工资规律”都应当被废除掉，而不是不连同后者。</p>
+<p>大家知道，在“铁的工资规律”中，除了从歌德的“永恒的、铁的、伟大的规律”<button aria-label="查看编者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-6" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-6" id="mf-editor-note-6"><span class="note-number mf-generated-note-label">[注]</span>［注：引自歌德的诗“神妙的”。——编者注］</span>中抄来的“<span class="bold-black">铁的</span>”这个词以外，没有一样东西是拉萨尔的。“铁的”这个词是虔诚的信徒们借以互相识别的一个标记。但是，如果我接受带有拉萨尔印记因而是拉萨尔意义下的规律，那末我就不得不连同他的论据一块接受下来。这个论据是什么呢？正如朗格在拉萨尔死后不久的言行所表明的，这就是（朗格自己宣扬的）马尔萨斯的人口论<button aria-label="查看注释19" class="citation-ref" data-note="19" type="button">[19]</button>。但是，如果这个理论是正确的，那末，我即使把雇佣劳动废除了一百次，也还废除<span class="bold-black">不了</span>这个规律，因为在这种情况下，这个规律不仅支配着雇佣劳动制度，而且支配着<span class="bold-black">一切</span>社会制度。经济学家们五十多年以来正是以此为根据证明社会主义不能消除<span class="bold-black">自然本身造成的</span>贫困，而只能使它<span class="bold-black">普遍化</span>，使它同时分布在社会的整个表面上！</p>
+<p>但是，这一切都不是主要的。<span class="bold-black">完全撇开</span>拉萨尔对这个规律的错误了解不谈，真正令人气愤的退步是在于：</p>
+<p>自从拉萨尔死后，在<span class="bold-black">我们党</span>内，这样一种科学见解已经给自己开辟了道路，这就是<span class="bold-black">工资</span>不是它<span class="bold-black">表面上呈现的</span>那种东西，不是<span class="bold-black">劳动的价值</span>或<span class="bold-black">价格</span>，而只是<span class="bold-black">劳动力的价值</span>或<span class="bold-black">价格</span>的掩蔽形式。这样，过去关于工资的全部资产阶级见解以及对这种见解的全部批评都被彻底推翻了，并且弄清了：雇佣工人只有为资本家（因而也为他们的剩余价值的分享者）白白地劳动一定的时间，才被允许为维持自己的生活而劳动，就是说，才被允许<span class="bold-black">生存</span>；整个资本主义生产体系的中心问题就在于：用延长劳动日的办法，或者用提高生产率、从而使劳动力更加紧张的办法等等，来增加这个无偿劳动；因此，雇佣劳动制度是奴隶制度，而且社会劳动生产力愈发展，这种奴隶制度就愈残酷，不管工人得到的报酬较好或是较坏。而现在，当这个见解已经在我们党内愈来愈给自己开辟出道路的时候，竟有人倒退到拉萨尔的教条那里去，虽然他们应当知道，拉萨尔并<span class="bold-black">不懂得</span>什么是工资，而是跟着资产阶级经济学家把外表当做事物的本质。</p>
+<p>这正像奴隶们最终发现了自己处于奴隶地位的秘密而举行起义时，其中有一个为陈旧观点所束缚的奴隶竟要在起义的纲领上写道：奴隶制度必须废除，因为在奴隶制度下，奴隶的给养最大限度不能超过一定的、非常低的标准！</p>
+<p>我们党的代表们对这个在党员群众中广泛传播的见解竟能进行这样惊人的侵犯，仅仅这一件事实岂不就证明了他们在草拟妥协的纲领时轻率得多么令人不能容忍，多么缺乏责任感！</p>
+<p>本段末尾“消除一切社会的和政治的不平等”这一不明确的语句，应当改成：随着阶级差别的消灭，一切由此差别产生的社会的和政治的不平等也就自行消失。</p>
+</section>
+<section class="section-block" id="part-three">
+<h2 class="section-heading">三</h2>
+<p class="quote-line">“为了<span class="bold-black">替社会问题的解决开辟道路</span>，德国工人党要求<span class="bold-black">在劳动人民的民主监督下依靠国家帮助</span>建立生产合作社。无论在工业中，或是在农业中，生产合作社都必须普遍<span class="bold-black">建立起来</span>，以便<span class="bold-black">从它们里面产生出调节总劳动的社会主义组织</span>。”</p>
+<p>在拉萨尔的“铁的工资规律”之后，就是这个先知提出的救世良方。这里“道路开辟”得确实不错。现存的阶级斗争被换上了拙劣的报刊作家的空话：需要“开辟道路”来“<span class="bold-black">解决</span>”的“社会<span class="bold-black">问题</span>”。“调节总劳动的社会主义组织”不是从社会的革命转变过程中，而是从国家给予生产合作社的“国家帮助”中“产生出来”，并且这些生产合作社是由<span class="bold-black">国家</span>而不是由工人“<span class="bold-black">建立起来</span>”的。这真不愧为拉萨尔的幻想：靠国家贷款能够建设一个新社会，就像能够建设一条新铁路一样！</p>
+<p>由于还知道点羞耻，于是就把“国家帮助”置于……“劳动人民”的民主监督之下。</p>
+<p>第一，德国的“劳动人民”大多数是农民而不是无产者。</p>
+<p>第二，“民主的”这个词在德文里意思是“人民当权的”。什么是“劳动人民的人民当权的监督呢”？何况所说的是这样的劳动人民，他们通过向国家提出的这些要求表明他们充分意识到自己既没有当权，也没有成熟到当权的程度！</p>
+<p>在这里详细批评毕舍在路易－菲力浦时代为了<span class="bold-black">对付</span>法国社会主义者而开列并由“工场”<button aria-label="查看注释20" class="citation-ref" data-note="20" type="button">[20]</button>派的反动工人所采用的药方，那是多余的。主要的过失不在于把这个特殊的万灵药方写入了纲领，而在于从阶级运动的立场完全退到宗派运动的立场。</p>
+<p>如果工人们力求在社会的范围内，首先是在本民族的范围内建立集体生产的条件，这只是表明，他们在争取变革现在的生产条件，而这同靠国家帮助建立合作社毫无共同之处。至于现存的合作社，那末它们之所以可贵，<span class="bold-black">仅仅</span>是因为它们是工人自己独立创设的，既不受政府的保护，也不受资产者的保护。</p>
+</section>
+<section class="section-block" id="part-four">
+<h2 class="section-heading">四</h2>
+<p>现在我们来谈民主的一节。</p>
+<p class="quote-line">
         A．“<span class="bold-black">国家的自由基础</span>”。
     </p>
-
-    <p>首先，照第二节的说法，德国工人党力求争取“自由国家”。</p>
-
-    <p>自由国家是个什么东西呢？</p>
-
-    <p>使国家变成“自由的”，这决不是已经摆脱了狭隘的奴才思想的工人的目的。在德意志帝国，“国家”差不多是和在俄国一样地“自由”。自由就在于把国家由一个站在社会之上的机关变成完全服从这个社会的机关；而且就在今天，各种国家形式比较自由或比较不自由，也取决于这些国家形式把“国家的自由”限制到什么程度。</p>
-
-    <p>德国工人党——至少是当它接受了这个纲领的时候——表明：它对社会主义思想领会得多么肤浅；它不把现存社会（对任何未来的社会也是一样）当做现存<span class="bold-black">国家的基础</span>（或者不把未来社会当做未来国家的基础），反而把国家当做一种具有自己的“<span class="bold-black">精神的、道德的、自由的基础</span>”的独立本质。</p>
-
-    <p>而且在纲领中还荒谬地滥用了“<span class="bold-black">现代国家</span>”、“<span class="bold-black">现代社会</span>”等字眼，甚至更荒谬地误解了向之提出自己要求的那个国家！</p>
-
-    <p>“现代社会”就是存在于一切文明国度中的资本主义社会，它或多或少地摆脱了中世纪的杂质，或多或少地由于每个国度的特殊的历史发展而改变了形态，或多或少地发展了。“现代国家”却各不相同。它在普鲁士德意志帝国同在瑞士不一样，在英国同在美国不一样。所以，“现代国家”是一种虚构。</p>
-
-    <p>但是，不同的文明国度中的不同的国家，不管它们的形式如何纷繁，却有一个共同点：它们都建筑在资本主义多少已经发展了的现代资产阶级社会的基础上。所以，它们具有某些极重要的共同特征。在这个意义上可以谈“现代国家制度”，而未来就不同了，到那时“现代国家制度”现在的根基即资产阶级社会已经消亡了。</p>
-
-    <p>于是就产生了一个问题：在共产主义社会里国家制度会发生怎样的变化呢？换句话说，那时有哪些同现代国家职能相类似的社会职能保留下来呢？这个问题只能科学地回答；否则，即使你把“人民”和“国家”这两个名词联接一千次，也丝毫不会对这个问题的解决有所帮助。</p>
-
-    <p>在资本主义社会和共产主义社会之间，有一个从前者变为后者的革命转变时期。同这个时期相适应的也有一个政治上的过渡时期，这个时期的国家只能是<span class="bold-black">无产阶级的革命专政</span>。</p>
-
+<p>首先，照第二节的说法，德国工人党力求争取“自由国家”。</p>
+<p>自由国家是个什么东西呢？</p>
+<p>使国家变成“自由的”，这决不是已经摆脱了狭隘的奴才思想的工人的目的。在德意志帝国，“国家”差不多是和在俄国一样地“自由”。自由就在于把国家由一个站在社会之上的机关变成完全服从这个社会的机关；而且就在今天，各种国家形式比较自由或比较不自由，也取决于这些国家形式把“国家的自由”限制到什么程度。</p>
+<p>德国工人党——至少是当它接受了这个纲领的时候——表明：它对社会主义思想领会得多么肤浅；它不把现存社会（对任何未来的社会也是一样）当做现存<span class="bold-black">国家的基础</span>（或者不把未来社会当做未来国家的基础），反而把国家当做一种具有自己的“<span class="bold-black">精神的、道德的、自由的基础</span>”的独立本质。</p>
+<p>而且在纲领中还荒谬地滥用了“<span class="bold-black">现代国家</span>”、“<span class="bold-black">现代社会</span>”等字眼，甚至更荒谬地误解了向之提出自己要求的那个国家！</p>
+<p>“现代社会”就是存在于一切文明国度中的资本主义社会，它或多或少地摆脱了中世纪的杂质，或多或少地由于每个国度的特殊的历史发展而改变了形态，或多或少地发展了。“现代国家”却各不相同。它在普鲁士德意志帝国同在瑞士不一样，在英国同在美国不一样。所以，“现代国家”是一种虚构。</p>
+<p>但是，不同的文明国度中的不同的国家，不管它们的形式如何纷繁，却有一个共同点：它们都建筑在资本主义多少已经发展了的现代资产阶级社会的基础上。所以，它们具有某些极重要的共同特征。在这个意义上可以谈“现代国家制度”，而未来就不同了，到那时“现代国家制度”现在的根基即资产阶级社会已经消亡了。</p>
+<p>于是就产生了一个问题：在共产主义社会里国家制度会发生怎样的变化呢？换句话说，那时有哪些同现代国家职能相类似的社会职能保留下来呢？这个问题只能科学地回答；否则，即使你把“人民”和“国家”这两个名词联接一千次，也丝毫不会对这个问题的解决有所帮助。</p>
+<p>在资本主义社会和共产主义社会之间，有一个从前者变为后者的革命转变时期。同这个时期相适应的也有一个政治上的过渡时期，这个时期的国家只能是<span class="bold-black">无产阶级的革命专政</span>。</p>
 <p>但是，这个纲领既没谈到无产阶级的革命专政，也没谈到未来共产主义社会的国家制度。</p>
-
-<p>纲领的政治要求除了陈旧的<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里没有：陈旧的。——译者注］</strong>、人所共知的民主主义的废话，如普选权、直接立法权、人民权利、人民军队等等之外，没有任何其他内容。这纯粹是资产阶级的人民党、和平和自由同盟的回声。所有这些要求凡不属于空想的，都已经<span class="bold-black">实现了</span>。不过实现了这些要求的国家不是在德意志帝国境内，而是在瑞士、美国等等。这类“未来的国家”就是<span class="bold-black">现代的国家</span>，虽然它是存在于德意志帝国的“范围”以外。</p>
-
+<p>纲领的政治要求除了陈旧的<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-7" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-7" id="mf-editor-note-7"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里没有：陈旧的。——译者注］</span>、人所共知的民主主义的废话，如普选权、直接立法权、人民权利、人民军队等等之外，没有任何其他内容。这纯粹是资产阶级的人民党、和平和自由同盟的回声。所有这些要求凡不属于空想的，都已经<span class="bold-black">实现了</span>。不过实现了这些要求的国家不是在德意志帝国境内，而是在瑞士、美国等等。这类“未来的国家”就是<span class="bold-black">现代的国家</span>，虽然它是存在于德意志帝国的“范围”以外。</p>
 <p>但是他们忘记了一点。既然德国工人党明确地声明，它是在“现代民族国家”内，就是说，是在自己的国家即普鲁士德意志帝国内进行活动，——否则，它的大部分要求就没有意义了，因为人们只要求他们所没有的东西——那末，它就不应该忘记主要的一点，这就是这一切美丽的东西都建立在承认所谓人民主权的基础上，所以它们只有在<span class="bold-black">民主共和国</span>内才是适宜的。</p>
-
-<p>既然他们没有勇气<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里有一个脚注：“1891年版是：既然他们不能。”——译者注］</strong>——而这是明智的，因为形势要求小心谨慎——像法国工人纲领在路易-菲力浦和路易-拿破仑时代那样要求民主共和国，那就不应当采取这个既不“诚实”也不体面的手法：居然向一个以议会形式粉饰门面、混杂着封建残余、已经受到资产阶级影响、按官僚制度组织起来、并以警察来保卫的、军事专制制度的国家，要求只有在民主共和国里才有意义的东西，并且还庄严地向这个国家保证：他们认为能够用“合法手段”争得这类东西！</p>
-
+<p>既然他们没有勇气<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-8" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-8" id="mf-editor-note-8"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里有一个脚注：“1891年版是：既然他们不能。”——译者注］</span>——而这是明智的，因为形势要求小心谨慎——像法国工人纲领在路易-菲力浦和路易-拿破仑时代那样要求民主共和国，那就不应当采取这个既不“诚实”也不体面的手法：居然向一个以议会形式粉饰门面、混杂着封建残余、已经受到资产阶级影响、按官僚制度组织起来、并以警察来保卫的、军事专制制度的国家，要求只有在民主共和国里才有意义的东西，并且还庄严地向这个国家保证：他们认为能够用“合法手段”争得这类东西！</p>
 <p>庸俗的民主派把民主共和国看做千年王国，他们完全没有想到，正是在资产阶级社会的这个最后的国家形式里阶级斗争要进行最后的决战，——就连这样的庸俗的民主派也比这种局限于为警察所容许而为逻辑所不容许的范围内的民主主义高明得多。</p>
-
-    <p>事实上，他们是把“国家”了解为政府机器，或者了解为构成一个由于分工而和社会分离的独特机体的国家，这可以从下面的话得到证明：“德国工人党提出下列要求<span class="bold-black">作为国家的经济基础</span>：实行统一的累进所得税……”。赋税是政府机器的经济基础，而不是其他任何东西。在存在于瑞士的“未来国家”里，这种要求差不多已经实现了。所得税是以不同社会阶级的不同收入来源为前提，就是说，以资本主义社会为前提。所以，利物浦的财政改革派——以格莱斯顿的弟弟为首的资产者们——提出和这个纲领相同的要求，这是不足为奇的。</p>
-
-    <p class="quote-line">
-        Ｂ．德国工人党提出下列要求作为国家的精神的和道德的基础：<br>
+<p>事实上，他们是把“国家”了解为政府机器，或者了解为构成一个由于分工而和社会分离的独特机体的国家，这可以从下面的话得到证明：“德国工人党提出下列要求<span class="bold-black">作为国家的经济基础</span>：实行统一的累进所得税……”。赋税是政府机器的经济基础，而不是其他任何东西。在存在于瑞士的“未来国家”里，这种要求差不多已经实现了。所得税是以不同社会阶级的不同收入来源为前提，就是说，以资本主义社会为前提。所以，利物浦的财政改革派——以格莱斯顿的弟弟为首的资产者们——提出和这个纲领相同的要求，这是不足为奇的。</p>
+<p class="quote-line">
+        Ｂ．德国工人党提出下列要求作为国家的精神的和道德的基础：<br/>
         1．通过国家去实施普遍的和<span class="bold-black">平等的国民教育</span>。实施普遍的义务教育。实施免费教育。”
     </p>
-
-    <p><span class="bold-black">平等的国民教育</span>？他们怎样理解这句话呢？是不是以为在现代社会里（而所谈到的只能是现代社会）教育对一切阶级都可能是<span class="bold-black">平等的</span>呢？或者是要求上层阶级也被迫降到很低的教育水平——国民小学，即降到不仅唯一适合于雇佣工人的经济状况、而且唯一适合于农民的经济状况的教育水平呢？</p>
-
-    <p>“实施普遍的义务教育。实施免费教育”。前者甚至存在于德国，后者就国民小学来说存在于瑞士和美国。如果说，在美国的几个州里，高等学校也是“免费的”，那末，事实上这不过是从总税收中替上层阶级支付了教育费用而已。顺便指出，Ａ．项第5条所要求的“免费诉讼”也是如此。刑事诉讼到处都是免费的；而民事诉讼几乎只涉及财产纠纷，因而几乎只和有产阶级有关。难道它们应当用人民的金钱来打官司吗？</p>
-
-    <p>在关于学校的一段里，和国民小学一起至少还应当提出技术学校（理论的和实践的）。</p>
-
-    <p>“<span class="bold-black">通过国家来实施国民教育</span>”是完全要不得的。用一般的法律来确定国民小学的经费、教员的资格、学习的科目等等，并且像美国那样通过国家视察员来监督这些法律规定的实施，这和指定国家为人民的教育者完全是两回事！相反地，应该使政府和教会一样地对学校不起任何影响。在普鲁士德意志帝国内（他们会说，他们谈的是“未来的国家”，但是这种空洞的遁辞在这里也无济于事，——我们已经看到，在这方面是怎样一回事了），倒是国家需要从人民方面受到严格的教育。</p>
-
-    <p>但是整个纲领，尽管满是民主的喧嚣，却彻头彻尾地感染了拉萨尔派的对国家的忠顺信仰，或者说感染了并不比前者好一些的对民主奇迹的信仰，或者说得更正确些，它是这两种同样背离社会主义的对奇迹的信仰的妥协。</p>
-
-    <p>“<span class="bold-black">科学自由</span>”——普鲁士宪法中有一条就是这样写的。为什么把它写在这里呢？</p>
-
-    <p>“<span class="bold-black">信仰自由</span>”！如果现在，在进行“文化斗争”<button type="button" class="citation-ref" data-note="21" aria-label="查看注释21">[21]</button>的时候，要想提醒自由主义者记住他们的旧口号，那末只有采用下面这样的形式才能做到这一点：每一个人都应当有可能实现自己的宗教需要，就像实现自己的肉体需要一样<strong>［注：在“马克思恩格斯全集”德文版第19卷中这里有一个脚注：“1891年版是：实现自己的宗教……需要一样。”——译者注］</strong>，不受警察干涉。但是工人党本来应当乘此机会说出自己的看法：资产阶级的“信仰自由”不过是容忍各种各样的<span class="bold-black">宗教信仰自由</span>而已，而工人党却力求把信仰从宗教的妖术中解放出来。但是他们不愿越过“资产阶级的”水平。</p>
-
-  <p>现在我就要讲完了，因为纲领中接下去的部分在里面并不是主要的。所以我在这里只简单地谈一谈。</p>
-
-    <p class="quote-line">
+<p><span class="bold-black">平等的国民教育</span>？他们怎样理解这句话呢？是不是以为在现代社会里（而所谈到的只能是现代社会）教育对一切阶级都可能是<span class="bold-black">平等的</span>呢？或者是要求上层阶级也被迫降到很低的教育水平——国民小学，即降到不仅唯一适合于雇佣工人的经济状况、而且唯一适合于农民的经济状况的教育水平呢？</p>
+<p>“实施普遍的义务教育。实施免费教育”。前者甚至存在于德国，后者就国民小学来说存在于瑞士和美国。如果说，在美国的几个州里，高等学校也是“免费的”，那末，事实上这不过是从总税收中替上层阶级支付了教育费用而已。顺便指出，Ａ．项第5条所要求的“免费诉讼”也是如此。刑事诉讼到处都是免费的；而民事诉讼几乎只涉及财产纠纷，因而几乎只和有产阶级有关。难道它们应当用人民的金钱来打官司吗？</p>
+<p>在关于学校的一段里，和国民小学一起至少还应当提出技术学校（理论的和实践的）。</p>
+<p>“<span class="bold-black">通过国家来实施国民教育</span>”是完全要不得的。用一般的法律来确定国民小学的经费、教员的资格、学习的科目等等，并且像美国那样通过国家视察员来监督这些法律规定的实施，这和指定国家为人民的教育者完全是两回事！相反地，应该使政府和教会一样地对学校不起任何影响。在普鲁士德意志帝国内（他们会说，他们谈的是“未来的国家”，但是这种空洞的遁辞在这里也无济于事，——我们已经看到，在这方面是怎样一回事了），倒是国家需要从人民方面受到严格的教育。</p>
+<p>但是整个纲领，尽管满是民主的喧嚣，却彻头彻尾地感染了拉萨尔派的对国家的忠顺信仰，或者说感染了并不比前者好一些的对民主奇迹的信仰，或者说得更正确些，它是这两种同样背离社会主义的对奇迹的信仰的妥协。</p>
+<p>“<span class="bold-black">科学自由</span>”——普鲁士宪法中有一条就是这样写的。为什么把它写在这里呢？</p>
+<p>“<span class="bold-black">信仰自由</span>”！如果现在，在进行“文化斗争”<button aria-label="查看注释21" class="citation-ref" data-note="21" type="button">[21]</button>的时候，要想提醒自由主义者记住他们的旧口号，那末只有采用下面这样的形式才能做到这一点：每一个人都应当有可能实现自己的宗教需要，就像实现自己的肉体需要一样<button aria-label="查看译者注" class="citation-ref mf-generated-note-label" data-note="mf-editor-note-9" type="button">[注]</button><span class="editor-inline-note" data-note-key="mf-editor-note-9" id="mf-editor-note-9"><span class="note-number mf-generated-note-label">[注]</span>［注：在“马克思恩格斯全集”德文版第19卷中这里有一个脚注：“1891年版是：实现自己的宗教……需要一样。”——译者注］</span>，不受警察干涉。但是工人党本来应当乘此机会说出自己的看法：资产阶级的“信仰自由”不过是容忍各种各样的<span class="bold-black">宗教信仰自由</span>而已，而工人党却力求把信仰从宗教的妖术中解放出来。但是他们不愿越过“资产阶级的”水平。</p>
+<p>现在我就要讲完了，因为纲领中接下去的部分在里面并不是主要的。所以我在这里只简单地谈一谈。</p>
+<p class="quote-line">
         2．“<span class="bold-black">正常的劳动日</span>。”
     </p>
-
-    <p>其他任何国家的工人党都没有局限于这种含糊的要求，而总是明确地指出，在当前条件下多长的劳动日是正常的。</p>
-
-    <p class="quote-line">
+<p>其他任何国家的工人党都没有局限于这种含糊的要求，而总是明确地指出，在当前条件下多长的劳动日是正常的。</p>
+<p class="quote-line">
         3．“限制妇女劳动和禁止童工。”
     </p>
-
-    <p>如果限制妇女劳动指的是劳动日的长短和工间休息等等，那末劳动日的正常化就应当已经包括了这个问题；否则，限制妇女劳动只能意味着在那些对妇女身体特别有害或者对女性不道德的劳动部门中禁止妇女劳动。如果指的就是这点，那就应当加以说明。</p>
-
-    <p>“<span class="bold-black">禁止童工</span>”！这里绝对必须指出<span class="bold-black">年龄界限</span>。</p>
-
-  <p><span class="bold-black">普遍禁止</span>童工是和大工业的存在不相容的，所以这是空洞的虔诚的愿望。</p>
-
-  <p>实行这一措施——如果可能的话——是反动的，因为在按照各种年龄严格调节劳动时间并采取其他保护儿童的预防措施的条件下，生产劳动和教育的早期结合是改造现代社会的最强有力的手段之一。</p>
-
-
-    <p class="quote-line">
+<p>如果限制妇女劳动指的是劳动日的长短和工间休息等等，那末劳动日的正常化就应当已经包括了这个问题；否则，限制妇女劳动只能意味着在那些对妇女身体特别有害或者对女性不道德的劳动部门中禁止妇女劳动。如果指的就是这点，那就应当加以说明。</p>
+<p>“<span class="bold-black">禁止童工</span>”！这里绝对必须指出<span class="bold-black">年龄界限</span>。</p>
+<p><span class="bold-black">普遍禁止</span>童工是和大工业的存在不相容的，所以这是空洞的虔诚的愿望。</p>
+<p>实行这一措施——如果可能的话——是反动的，因为在按照各种年龄严格调节劳动时间并采取其他保护儿童的预防措施的条件下，生产劳动和教育的早期结合是改造现代社会的最强有力的手段之一。</p>
+<p class="quote-line">
       4．“对工厂工业、作坊工业和家庭工业实行国家监督。”
     </p>
-
-    <p>在普鲁士德意志这样一个国家里，应该明确地要求，工厂视察员只有经过法庭才能撤换；每个工人都可以向法庭告发视察员的失职行为；视察员必须是医生出身。</p>
-
-    <p class="quote-line">
+<p>在普鲁士德意志这样一个国家里，应该明确地要求，工厂视察员只有经过法庭才能撤换；每个工人都可以向法庭告发视察员的失职行为；视察员必须是医生出身。</p>
+<p class="quote-line">
         5．“调整监狱劳动。”
     </p>
-
-    <p>在一个一般的工人纲领里面，这是一种微不足道的要求。无论如何应该明白说出，工人们完全不愿意由于担心竞争而让一般犯人受到牲畜一样的待遇，特别是不愿意使他们失掉改过自新的唯一手段即生产劳动。这是应当期望于社会主义者的最低限度的东西。</p>
-
-    <p class="quote-line">
+<p>在一个一般的工人纲领里面，这是一种微不足道的要求。无论如何应该明白说出，工人们完全不愿意由于担心竞争而让一般犯人受到牲畜一样的待遇，特别是不愿意使他们失掉改过自新的唯一手段即生产劳动。这是应当期望于社会主义者的最低限度的东西。</p>
+<p class="quote-line">
         6．“有效的责任法。”
     </p>
-
-    <p>应该说明，“有效的”责任法是指什么东西。</p>
-
-    <p>顺便指出，在关于正常劳动日的一条中，忽略了工厂立法中关于卫生设施和安全措施等等那一部分。只有当这些规定遭到破坏时，责任法才发生效力。</p>
-
-    <p>总之，这一部分也是写得很草率的。</p>
-
-    <p>Dixi et salvavi animam meam〔我已经说了，我已经拯救了自己的灵魂〕。</p>
+<p>应该说明，“有效的”责任法是指什么东西。</p>
+<p>顺便指出，在关于正常劳动日的一条中，忽略了工厂立法中关于卫生设施和安全措施等等那一部分。只有当这些规定遭到破坏时，责任法才发生效力。</p>
+<p>总之，这一部分也是写得很草率的。</p>
+<p>Dixi et salvavi animam meam〔我已经说了，我已经拯救了自己的灵魂〕。</p>
 </section>
-
-            <section id="source" class="section-block">
-            
-
-                <div class="article-source-note">
-                    <div>卡·马克思写于1875年4月—5月初</div>
-                    <div>载于1891年“新时代”杂志第1卷第18期，并作了某些删节</div>
-                    <div>原文是德文</div>
-                    <div>中文根据“马克思恩格斯文选”两卷集</div>
-                    <div>1953年柏林狄茨出版社德文版第2卷译出</div>
-                </div>
-
-                <section class="article-footnotes" aria-label="注释">
-                    <h2>注释：</h2>
-
-                    <p>
-                        <span class="note-number">[131]</span> 恩格斯为发表卡·马克思的著作“哥达纲领批判”（见“马克思恩格斯全集”中文版第19卷第11—35页）写了这篇序言。“哥达纲领批判”是科学共产主义最重要的纲领性文献，同时是对机会主义进行不调和斗争的典范，恩格斯发表它，是为了给德国社会民主党里活跃起来的机会主义分子以打击，这在党即将在爱尔福特代表大会上讨论并通过新的纲领来代替哥达纲领的时候是特别重要的。恩格斯在发表“哥达纲领批判”时，不得不克服来自德国社会民主党的领导人方面的某种反对。他在发表时所做的一些小删节以及将某些尖锐的词句改成别的说法，在很大的程度上是“新时代”杂志的出版者狄茨和编辑卡·考茨基的立场所引起的。这一著作发表后，德国社会民主党国会党团和“前进报”编辑部对它不表欢迎。但是，正如恩格斯所预见的，无论是在德国党内，还是在其他国家的社会主义者当中，马克思的这一著作都受到了欢迎，其他国家的社会主义者把这一著作看做整个国际社会主义运动的纲领性文献。
+<section class="section-block" id="source">
+<div class="article-source-note">
+<div>卡·马克思写于1875年4月—5月初</div>
+<div>载于1891年“新时代”杂志第1卷第18期，并作了某些删节</div>
+<div>原文是德文</div>
+<div>中文根据“马克思恩格斯文选”两卷集</div>
+<div>1953年柏林狄茨出版社德文版第2卷译出</div>
+</div>
+<section aria-label="注释" class="article-footnotes" id="footnotes">
+<h2>注释：</h2>
+<p>
+<span class="note-number">[131]</span> 恩格斯为发表卡·马克思的著作“哥达纲领批判”（见“马克思恩格斯全集”中文版第19卷第11—35页）写了这篇序言。“哥达纲领批判”是科学共产主义最重要的纲领性文献，同时是对机会主义进行不调和斗争的典范，恩格斯发表它，是为了给德国社会民主党里活跃起来的机会主义分子以打击，这在党即将在爱尔福特代表大会上讨论并通过新的纲领来代替哥达纲领的时候是特别重要的。恩格斯在发表“哥达纲领批判”时，不得不克服来自德国社会民主党的领导人方面的某种反对。他在发表时所做的一些小删节以及将某些尖锐的词句改成别的说法，在很大的程度上是“新时代”杂志的出版者狄茨和编辑卡·考茨基的立场所引起的。这一著作发表后，德国社会民主党国会党团和“前进报”编辑部对它不表欢迎。但是，正如恩格斯所预见的，无论是在德国党内，还是在其他国家的社会主义者当中，马克思的这一著作都受到了欢迎，其他国家的社会主义者把这一著作看做整个国际社会主义运动的纲领性文献。
 　　“哥达纲领批判”和恩格斯的序言，在恩格斯生前没有再版。根据路易莎·考茨基的手抄副本译出的“哥达纲领批判”的全文，于1932年在苏联第一次发表。第19卷所载这篇著作，是第一次根据马克思列宁主义研究院搜集到的马克思亲笔手稿译出发表的。——第105页。
                     </p>
-
-        <p>
-                        <span class="note-number">[132]</span> 在1875年5月22—27日哥达代表大会上，德国工人运动中的两个派别——由奥·倍倍尔和威·李卜克内西领导的社会民主工党（爱森纳赫派）在拉萨尔派全德工人联合会——实行了合并。合并后的党叫做德国社会主义工人党。这样，德国工人阶级队伍中的分裂是克服了。但是，向哥达代表大会提出的合并起来的党的纲领草案（主要起草人是威·李卜克内西，他在这个问题上采取了妥协的立场）有严重的错误，在原则上对拉萨尔派作了让步。马克思和恩格斯虽然对建立德国统一的社会主义政党这件事表示赞许，但是反对在思想上同拉萨尔派妥协，他们尖锐地批评了纲领草案的错误论点，可是该草案只是略加修改就被代表大会通过了。——第105页。
+<p>
+<span class="note-number">[132]</span> 在1875年5月22—27日哥达代表大会上，德国工人运动中的两个派别——由奥·倍倍尔和威·李卜克内西领导的社会民主工党（爱森纳赫派）在拉萨尔派全德工人联合会——实行了合并。合并后的党叫做德国社会主义工人党。这样，德国工人阶级队伍中的分裂是克服了。但是，向哥达代表大会提出的合并起来的党的纲领草案（主要起草人是威·李卜克内西，他在这个问题上采取了妥协的立场）有严重的错误，在原则上对拉萨尔派作了让步。马克思和恩格斯虽然对建立德国统一的社会主义政党这件事表示赞许，但是反对在思想上同拉萨尔派妥协，他们尖锐地批评了纲领草案的错误论点，可是该草案只是略加修改就被代表大会通过了。——第105页。
                     </p>
-
-        <p>
-                        <span class="note-number">[133]</span> 1890年10月12—18日的德国社会民主党哈雷代表大会，是在反社会党人非常法废除后举行的第一次代表大会。根据威·李卜克内西的提议，代表大会决定起草一个新纲领草案，提交将在爱尔福特举行的下届党代表大会，并在下届代表大会召开前三个月内把新纲领草案公布，以便在各地方党组织里和在报刊上讨论。——第105页。
+<p>
+<span class="note-number">[133]</span> 1890年10月12—18日的德国社会民主党哈雷代表大会，是在反社会党人非常法废除后举行的第一次代表大会。根据威·李卜克内西的提议，代表大会决定起草一个新纲领草案，提交将在爱尔福特举行的下届党代表大会，并在下届代表大会召开前三个月内把新纲领草案公布，以便在各地方党组织里和在报刊上讨论。——第105页。
                     </p>
-
-        <p>
-                        <span class="note-number">[134]</span> 国际工人协会海牙代表大会是在1872年9月2—7日召开的。和过去历次代表大会相比，海牙代表大会按其组成来说是最有代表性的大会。出席这次代表大会的有代表15个全国性组织的65名代表。马克思和恩格斯亲自领导了这次代表大会。在代表大会上，马克思、恩格斯和他们的战友们多年来为反对工人运动中的各种小资产阶级宗派主义而进行的斗争胜利结束了。无政府主义者的分裂活动受到谴责，他们的领导者被开除出国际。海牙代表大会的决议为将来建立各国独立的工人阶级政党奠定了基础。——第106页。
+<p>
+<span class="note-number">[134]</span> 国际工人协会海牙代表大会是在1872年9月2—7日召开的。和过去历次代表大会相比，海牙代表大会按其组成来说是最有代表性的大会。出席这次代表大会的有代表15个全国性组织的65名代表。马克思和恩格斯亲自领导了这次代表大会。在代表大会上，马克思、恩格斯和他们的战友们多年来为反对工人运动中的各种小资产阶级宗派主义而进行的斗争胜利结束了。无政府主义者的分裂活动受到谴责，他们的领导者被开除出国际。海牙代表大会的决议为将来建立各国独立的工人阶级政党奠定了基础。——第106页。
                     </p>
-
-  <p>
-                        <span class="note-number">[13]</span> 卡·马克思的著作“哥达纲领批判”，是对科学共产主义理论的根本问题的发展的重大贡献，是对机会主义进行不调和的斗争的典范，于1875年4—5月初写成，并于1875年5月5日寄给了爱森纳赫派的领导（给威·白拉克）。这一著作包含了对将要合并的社会民主党的纲领草案的批评意见，这些意见是为在哥达举行的合并大会而准备的。
+<p>
+<span class="note-number">[13]</span> 卡·马克思的著作“哥达纲领批判”，是对科学共产主义理论的根本问题的发展的重大贡献，是对机会主义进行不调和的斗争的典范，于1875年4—5月初写成，并于1875年5月5日寄给了爱森纳赫派的领导（给威·白拉克）。这一著作包含了对将要合并的社会民主党的纲领草案的批评意见，这些意见是为在哥达举行的合并大会而准备的。
 　　“哥达纲领批判”是恩格斯于1891年不顾德国社会民主党的机会主义领导的反对而首先发表的。它当时刊登在德国社会民主党的理论性机关刊物“新时代”杂志1891年第1卷第18期上，并附有恩格斯的说明。
 　　恩格斯在发表“哥达纲领批判”的同时，也一起发表了直接同它有关的马克思在1875年5月5日给威·白拉克的信。
 　　正如大家从恩格斯1891年2月23日给卡·考茨基的信中所知道的，在发表“哥达纲领批判”时，恩格斯不得不同意缓和某些最尖锐的地方。收集在本版中的这一文件是同马克思的手稿完全一致的。——第11页。
                     </p>
-
-  <p>
-                        <span class="note-number">[14]</span> 指作者亲自校订的“资本论”第一卷的法文译本，这一译本于1872—1875年在巴黎分册出版。——第14页。
+<p>
+<span class="note-number">[14]</span> 指作者亲自校订的“资本论”第一卷的法文译本，这一译本于1872—1875年在巴黎分册出版。——第14页。
                     </p>
-
-  <p>
-                        <span class="note-number">[15]</span> 指马克思的著作“揭露科伦共产党人案件”的第二版（见“马克思恩格斯全集”中文版第8卷第457—536页），它是由社会民主工党中央机关报“人民国家报”编辑部所属的该党的出版社于1875年在莱比锡出版的。——第14页。
+<p>
+<span class="note-number">[15]</span> 指马克思的著作“揭露科伦共产党人案件”的第二版（见“马克思恩格斯全集”中文版第8卷第457—536页），它是由社会民主工党中央机关报“人民国家报”编辑部所属的该党的出版社于1875年在莱比锡出版的。——第14页。
                     </p>
-
-  <p>
-                        <span class="note-number">[16]</span> 见“马克思恩格斯全集”中文版第4卷第476页。——第24页。
+<p>
+<span class="note-number">[16]</span> 见“马克思恩格斯全集”中文版第4卷第476页。——第24页。
                     </p>
-
-  <p>
-                        <span class="note-number">[17]</span> 马克思在这里大概是把“新社会民主党人报”的主编哈赛尔曼讽刺地称为马拉。“新社会民主党人报”（《Neuer　Social-Demokrat》）是从1871年至1876年在柏林每周出版三次的德文报纸，拉萨尔派的全德工人联合会的机关报。该报的方针完全反映了拉萨尔派所执行的迎合俾斯麦制度和巴结德国统治阶级的政策，反映了拉萨尔派领袖的机会主义和民族主义。该报站在宗派主义的立场上，一贯反对国际的马克思主义的领导，反对德国社会民主工党，支持巴枯宁分子和其他反无产阶级流派的人们所进行的仇视总委员会的活动。——第25页。
+<p>
+<span class="note-number">[17]</span> 马克思在这里大概是把“新社会民主党人报”的主编哈赛尔曼讽刺地称为马拉。“新社会民主党人报”（《Neuer　Social-Demokrat》）是从1871年至1876年在柏林每周出版三次的德文报纸，拉萨尔派的全德工人联合会的机关报。该报的方针完全反映了拉萨尔派所执行的迎合俾斯麦制度和巴结德国统治阶级的政策，反映了拉萨尔派领袖的机会主义和民族主义。该报站在宗派主义的立场上，一贯反对国际的马克思主义的领导，反对德国社会民主工党，支持巴枯宁分子和其他反无产阶级流派的人们所进行的仇视总委员会的活动。——第25页。
                     </p>
-
-  <p>
-                        <span class="note-number">[18]</span> 马克思指的是1875年3月20日“北德总汇报”就德国社会民主党的纲领草案发表的一篇社论；文章同时指出，“社会民主党的鼓动在某些方面变得比较谨慎了：它在背弃国际”。
+<p>
+<span class="note-number">[18]</span> 马克思指的是1875年3月20日“北德总汇报”就德国社会民主党的纲领草案发表的一篇社论；文章同时指出，“社会民主党的鼓动在某些方面变得比较谨慎了：它在背弃国际”。
 　　“北德总汇报”（《Norddeutsche　Allgemeine　Zeitung》）是反动的日报，在六十至八十年代是俾斯麦政府的机关报；1861年至1918年在柏林出版。——第26页。
                     </p>
-
-  <p>
-                        <span class="note-number">[19]</span> 指弗·阿·朗格在其著作“工人问题对现在和将来的意义”1865年杜斯堡版第144—161、180页（《Die　Arbeiterfrage　in　ihrer　Be-deutung　für　Gegenwart　und　Zukunft》．Duisburg，1865，S．144-161，180）上所发表的言论。——第27页。
+<p>
+<span class="note-number">[19]</span> 指弗·阿·朗格在其著作“工人问题对现在和将来的意义”1865年杜斯堡版第144—161、180页（《Die　Arbeiterfrage　in　ihrer　Be-deutung　für　Gegenwart　und　Zukunft》．Duisburg，1865，S．144-161，180）上所发表的言论。——第27页。
                     </p>
-
-  <p>
-                       <span class="note-number">[20]</span> “工场”（《L’Atelier》）是一种法文月刊，受基督教社会主义思想影响的手工业者和工人的刊物，1840年至1850年在巴黎出版，编辑部由工人代表组成，每三月改选一次。——第29页。
+<p>
+<span class="note-number">[20]</span> “工场”（《L’Atelier》）是一种法文月刊，受基督教社会主义思想影响的手工业者和工人的刊物，1840年至1850年在巴黎出版，编辑部由工人代表组成，每三月改选一次。——第29页。
                     </p>
-
-  <p>
-                        <span class="note-number">[21]</span> “文化斗争”是资产阶级自由派给俾斯麦政府在十九世纪七十年代采取的一套法律措施所起的名称。这套措施是在为世俗文化而斗争的幌子下实行的，其目的是反对天主教，反对支持德国西南部中小各邦的官吏、地主和资产阶级的分裂主义和反普鲁士倾向的“中央”党。在八十年代，俾斯麦为了纠集反动力量把这些措施中的大部分取消了。——第34页。
+<p>
+<span class="note-number">[21]</span> “文化斗争”是资产阶级自由派给俾斯麦政府在十九世纪七十年代采取的一套法律措施所起的名称。这套措施是在为世俗文化而斗争的幌子下实行的，其目的是反对天主教，反对支持德国西南部中小各邦的官吏、地主和资产阶级的分裂主义和反普鲁士倾向的“中央”党。在八十年代，俾斯麦为了纠集反动力量把这些措施中的大部分取消了。——第34页。
                     </p>
-
-
-                </section>
-            </section>
-
-        </article>
-    </div>
-</main>
-
-<footer>
-    <h3>全世界无产者，联合起来！</h3>
-</footer>
-
-<div class="footnote-modal is-hidden" id="footnoteModal" aria-hidden="true">
-    <div class="footnote-panel" role="dialog" aria-modal="true" aria-labelledby="footnoteTitle">
-
-        <div class="footnote-header">
-            <h2 class="footnote-title" id="footnoteTitle">注释</h2>
-            <button type="button" class="footnote-close" id="footnoteClose" aria-label="关闭注释">×</button>
-        </div>
-
-        <div class="footnote-scroll">
-            <div class="footnote-text" id="footnoteText"></div>
-        </div>
-
-    </div>
+</section>
+</section>
+</article>
 </div>
-
-<script>
+</main>
+<footer>
+<h3>全世界无产者，联合起来！</h3>
+</footer>
+<div aria-hidden="true" class="footnote-modal is-hidden" id="footnoteModal">
+<div aria-labelledby="footnoteTitle" aria-modal="true" class="footnote-panel" role="dialog">
+<div class="footnote-header">
+<h2 class="footnote-title" id="footnoteTitle">注释</h2>
+<button aria-label="关闭注释" class="footnote-close" id="footnoteClose" type="button">×</button>
+</div>
+<div class="footnote-scroll">
+<div class="footnote-text" id="footnoteText"></div>
+</div>
+</div>
+</div><script>
  const footnoteModal = document.getElementById("footnoteModal");
 const footnoteScroll = document.querySelector(".footnote-scroll");
 const footnoteTitle = document.getElementById("footnoteTitle");
@@ -1917,7 +2241,8 @@ const footnoteClose = document.getElementById("footnoteClose");
 
     const footnoteDetails = {};
 
-    document.querySelectorAll(".article-footnotes p").forEach(noteParagraph => {
+    document.querySelectorAll(".article-footnotes .footnote-entry, .article-footnotes .capital-note, .article-footnotes p, .editor-inline-note").forEach(noteParagraph => {
+        if (noteParagraph.parentElement.closest('.footnote-entry,.capital-note,.editor-inline-note')) return;
         const noteNumberElement = noteParagraph.querySelector(".note-number");
 
         if (!noteNumberElement) return;
@@ -1934,33 +2259,8 @@ const footnoteClose = document.getElementById("footnoteClose");
             clonedNumber.remove();
         }
 
-footnoteDetails[noteNumber] = clonedParagraph.textContent
-    .replace(/\r/g, "")
-    .split(/\n+/)
-    .map(line => line.replace(/^[\s\u3000]+|[\s\u3000]+$/g, ""))
-    .filter(line => line.trim() !== "");
+footnoteDetails[noteParagraph.dataset.noteKey || noteNumber] = clonedParagraph.innerHTML;
     });
-
-// === 行内注释自动转换为弹窗按钮 ===
-document.querySelectorAll(".article-body strong").forEach((note, index) => {
-    const content = note.textContent.trim();
-
-    if (!content.startsWith("［注：") || !content.endsWith("］")) return;
-
-    const isTranslator = content.endsWith("——译者注］");
-    const key = (isTranslator ? "translator-" : "editor-") + (index + 1);
-
-    footnoteDetails[key] = [content];
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "citation-ref";
-    button.dataset.note = key;
-    button.setAttribute("aria-label", isTranslator ? "查看译者注" : "查看编者注");
-    button.textContent = "[注]";
-
-    note.parentNode.replaceChild(button, note);
-});
 
     function escapeHTML(text) {
         return text
@@ -1971,19 +2271,13 @@ document.querySelectorAll(".article-body strong").forEach((note, index) => {
             .replaceAll("'", "&#039;");
     }
 
-function openFootnote(noteNumber) {
+function openFootnote(noteNumber, displayNumber = `[${noteNumber}]`) {
     const paragraphs = footnoteDetails[noteNumber];
 
     if (!paragraphs || paragraphs.length === 0) return;
 
-footnoteTitle.textContent = noteNumber.startsWith("translator-")
-    ? "译者注"
-    : noteNumber.startsWith("editor-")
-        ? "编者注"
-        : `注释 [${noteNumber}]`;
-    footnoteText.innerHTML = paragraphs
-        .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
-        .join("");
+    footnoteTitle.textContent = `注释 ${displayNumber}`;
+    footnoteText.innerHTML = paragraphs;
 footnoteScroll.scrollTop = 0;
 
 footnoteModal.classList.remove("is-hidden");
@@ -1995,10 +2289,9 @@ function closeFootnote() {
     footnoteModal.setAttribute("aria-hidden", "true");
 }
 
-    document.querySelectorAll(".citation-ref").forEach(button => {
-        button.addEventListener("click", () => {
-            openFootnote(button.dataset.note);
-        });
+    document.addEventListener("click", event => {
+        const button = event.target.closest(".citation-ref");
+        if (button) openFootnote(button.dataset.note, button.textContent.trim());
     });
 
     footnoteClose.addEventListener("click", closeFootnote);
@@ -2015,344 +2308,1696 @@ function closeFootnote() {
         }
     });
 
-// === 浮动目录索引及手机端自动隐藏 ===
+// === 超大型著作：分级目录交互 ===
+(() => {
+function setExpanded(button, expanded) {
+    const child = document.getElementById(button.getAttribute("aria-controls"));
+    if (!child) return;
+    button.setAttribute("aria-expanded", String(expanded));
+    child.hidden = !expanded;
+}
+    document.querySelectorAll(".capital-tree .tree-toggle").forEach(button => {
+        const link = button.nextElementSibling;
+
+        if (link && link.matches('a[href^="#"]')) {
+            button.dataset.treeTarget = link.getAttribute("href");
+
+            const label = document.createElement("span");
+            label.className = "tree-label";
+            label.textContent = link.textContent;
+
+            button.appendChild(label);
+            button.removeAttribute("aria-label");
+
+                    // === 为含有开篇正文的父级目录添加跳转入口 ===
+            const openingTargets = [];
+
+            const child = document.getElementById(
+                button.getAttribute("aria-controls")
+            );
+
+            if (openingTargets.includes(button.dataset.treeTarget) && child) {
+                const item = document.createElement("li");
+                item.className = child.firstElementChild.className;
+
+                const row = document.createElement("div");
+                row.className = "tree-row";
+
+                const spacer = document.createElement("span");
+                spacer.className = "tree-spacer";
+                spacer.setAttribute("aria-hidden", "true");
+
+                           const openingLabels = {};
+                if (openingLabels[button.dataset.treeTarget]) {
+                    link.textContent = openingLabels[button.dataset.treeTarget];
+                } else if (button.dataset.treeTarget.startsWith("#part-")) {
+                    link.textContent = "本篇开头";
+                } else if (button.dataset.treeTarget.startsWith("#chapter-")) {
+                    link.textContent = "本章开头";
+                } else {
+                    link.textContent = "本节开头";
+                }
+
+                row.appendChild(spacer);
+                row.appendChild(link);
+                item.appendChild(row);
+
+                child.insertBefore(item, child.firstChild);
+            } else {
+                link.remove();
+            }
+        }
+
+button.addEventListener("click", () => {
+    setExpanded(
+        button,
+        button.getAttribute("aria-expanded") !== "true"
+    );
+});
+    });
+    // === 目录展开与收起按钮自动切换 ===
+    document.querySelectorAll('[data-tree-action="toggle"]').forEach(button => {
+        const panel = button.closest(".capital-toc, .category-index");
+        if (!panel) return;
+
+        const toggles = Array.from(panel.querySelectorAll(".tree-toggle"));
+
+        // 判断当前是否存在可见的展开目录
+        function hasExpanded() {
+            return toggles.some(toggle =>
+                toggle.getAttribute("aria-expanded") === "true" &&
+                !toggle.closest(".tree-children[hidden]")
+            );
+        }
+
+        // 自动同步按钮文字及显示状态
+        function syncButton() {
+            const expanded = hasExpanded();
+
+            button.dataset.treeState = expanded
+                ? "expanded"
+                : "collapsed";
+
+            button.setAttribute(
+                "aria-label",
+                expanded ? "收起全部目录" : "展开全部目录"
+            );
+        }
+
+        // 点击按钮：全部展开或全部收起
+        button.addEventListener("click", () => {
+            const expand = !hasExpanded();
+
+            toggles.forEach(toggle => {
+                setExpanded(toggle, expand);
+            });
+
+            syncButton();
+        });
+
+        // 监听目录展开状态变化
+        const observer = new MutationObserver(syncButton);
+
+        observer.observe(panel, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["aria-expanded", "hidden"]
+        });
+
+        // 初始化按钮状态
+        syncButton();
+    });
+    const drawer = document.querySelector(".index-scroll");
+    const links = Array.from(drawer.querySelectorAll('a[href^="#"], .tree-toggle[data-tree-target]'));
+
+    const targets = links.map(link => ({
+        link,
+        target: document.getElementById(
+            (link.dataset.treeTarget || link.getAttribute("href")).slice(1)
+        )
+    })).filter(x => x.target);
+    window.revealCapitalCurrent = () => {
+        // Choose the closest heading at or above the reading line, using document order.
+        let current = targets[0]; let best = -Infinity;
+        for (const item of targets) {
+            const y = item.target.getBoundingClientRect().top;
+            if (y <= 105 && y >= best) {best=y; current=item;}
+        }
+        if (!current) return;
+        links.forEach(link => link.removeAttribute("aria-current"));
+        current.link.setAttribute("aria-current","location");
+        let branch = current.link.closest(".tree-children");
+        while (branch) {
+            const toggle = branch.parentElement.querySelector(".tree-toggle");
+            if (toggle) setExpanded(toggle,true);
+            branch = branch.parentElement.parentElement.closest(".tree-children");
+        }
+        requestAnimationFrame(() => {
+            const delta = current.link.getBoundingClientRect().top - drawer.getBoundingClientRect().top;
+            drawer.scrollTop += delta - drawer.clientHeight/2;
+        });
+    };
+})();
+
+// === 阅读工具栏：目录 / 返回顶部 / 全文搜索 ===
 (() => {
     const body = document.body;
-    const tocPanel = document.querySelector(".toc-panel");
-    const indexToggle = document.querySelector(".index-toggle");
-    const indexDrawer = document.querySelector(".index-drawer");
-    const indexMask = document.querySelector(".index-mask");
-    const indexScroll = document.querySelector(".index-scroll");
+    const tocPanel = document.querySelector('.toc-panel');
+    const indexToggle = document.querySelector('.index-toggle');
+    const indexDrawer = document.querySelector('.index-drawer');
+    const indexMask = document.querySelector('.index-mask');
+    if (!tocPanel || !indexToggle || !indexDrawer || !indexMask) return;
 
-    if (!tocPanel || !indexToggle || !indexDrawer ||
-        !indexMask || !indexScroll) return;
+    // 原来的书签及目录结构不变，新增工具栏及搜索窗口。
+    const style = document.createElement('style');
+    style.textContent = `
+    .index-toggle {
+        transition: opacity .25s ease, transform .25s ease,
+                    background-color .25s ease, color .25s ease,
+                    visibility .25s ease;
+    }
+    body.index-open .index-toggle {
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transform: translate(-12px, -50%);
+    }
+    .reader-tools {
+        position: fixed; z-index: 235;
+        left: 8px; top: 50%; width: 46px;
+        padding: 3px; display: flex; flex-direction: column;
+        background: #FFF; border: 1px solid #E5E5E5;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.07);
+        transform: translate(-12px, -50%);
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+        user-select: none; -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body.index-open .reader-tools {
+        transform: translate(0,-50%);
+        opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .reader-tools button {
+        appearance: none; -webkit-appearance: none;
+        width: 100%; height: 46px;
+        display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 7px; background: transparent;
+        color: #CC0000; cursor: pointer; padding: 0;
+        transition: background-color .2s ease;
+        touch-action: manipulation;
+    }
+/* === 普通工具栏按钮悬停效果 === */
+.reader-tools button:not(.reader-top):hover,
+.reader-tools button:not(.reader-top)[aria-pressed="true"] {
+    background: #FFF0F0;
+}
 
-    // 手机端自动隐藏设置
-    const mobileIndex = window.matchMedia("(max-width: 600px)");
-    const idleDelay = 2000;
+/* === 中间红星独立悬停效果 === */
+.reader-tools .reader-top {
+    background: transparent;
+    color: #CC0000;
+    transition: color 0.25s ease;
+}
 
-    let idleTimer;
-    let touching = false;
-
-    // 显示按钮并重新开始隐藏计时
-    function refreshMobileIndex() {
-        clearTimeout(idleTimer);
-
-        body.classList.remove("index-idle");
-
-        // 电脑端、未进入正文、目录打开或正在触摸时不计时
-        if (
-            !mobileIndex.matches ||
-            !body.classList.contains("index-ready") ||
-            body.classList.contains("index-open") ||
-            touching
-        ) return;
-
-        idleTimer = setTimeout(() => {
-            if (
-                mobileIndex.matches &&
-                body.classList.contains("index-ready") &&
-                !body.classList.contains("index-open") &&
-                !touching
-            ) {
-                body.classList.add("index-idle");
-            }
-        }, idleDelay);
+.reader-tools .reader-top:hover {
+    background: transparent;
+    color: #FF0000;
+}
+    .reader-tools button:focus-visible, .reader-search button:focus-visible,
+    .reader-search input:focus-visible { outline: 2px solid #CC0000; outline-offset: 2px; }
+    .reader-tools svg { display: block; width: 21px; height: 21px; }
+    .reader-tools .reader-top .index-star { width: 30px; height: 30px; transform: none; }
+    .reader-tool-divider { height: 1px; background: transparent; margin: 0 7px; }
+    /* 原目录只在点击目录图标之后显示。 */
+    body.index-open:not(.index-toc-open) .index-drawer {
+        opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .index-drawer { left: 66px; width: min(310px, calc(100vw - 78px)); visibility: hidden;
+        transition: opacity .22s ease, visibility .22s ease; }
+    body.index-open.index-toc-open .index-drawer { visibility: visible; }
+    .reader-search {
+        position: fixed; z-index: 240; left: 66px; top: 50%;
+        width: min(360px, calc(100vw - 78px));
+        transform: translateY(-50%); opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .22s ease, visibility .22s ease;
+    }
+    body.index-open.index-search-open .reader-search { opacity: 1; visibility: visible; pointer-events: auto; }
+    .reader-search .category-index {
+        display: flex; flex-direction: column; gap: 12px;
+        padding: 22px 16px 18px 18px; max-height: min(530px, calc(100vh - 40px));
+        max-height: min(530px, calc(100dvh - 40px));
+        box-shadow: 0 4px 16px rgba(0,0,0,.06); overflow: hidden;
+    }
+    .reader-search .category-index h2 { margin: 0; flex: 0 0 auto; }
+    .reader-search input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #E7B7B7;
+        border-radius: 7px; background: #FFF; color: #333; font: inherit; font-size: 16px;
+        user-select: text; -webkit-user-select: text; }
+    .reader-search-status { color: #777; font-size: 13px; line-height: 1.5; }
+    .reader-search-results { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+        scrollbar-color: #CC0000 #FFF5F5; }
+    .reader-search-result { display: block; width: 100%; text-align: left; padding: 10px 5px;
+        border: 0; border-bottom: 1px dashed #EBCACA; background: #FFF; color: #333;
+        font: inherit; font-size: 14px; line-height: 1.65; cursor: pointer; overflow-wrap: anywhere; }
+    .reader-search-result:hover { background: #FFF5F5; }
+    .reader-search-result mark { color: #CC0000; background: #FFE7E7; font-weight: 900; }
+    .reader-search-pages { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .reader-search-pages button { color: #CC0000; background: white; border: 1px solid #CC0000; border-radius: 999px;
+        padding: 4px 10px; font: inherit; cursor: pointer; }
+    .reader-search-pages button:disabled { opacity: .35; cursor: default; }
+    .reader-search-pages[hidden] { display: none; }
+    ::highlight(reader-search-hit) { background: #FFDEDE; color: #A80000; }
+    .reader-search-hit { outline: 2px solid #E9A0A0; outline-offset: 3px; }
+    @media (max-width: 600px) {
+        body.index-open .index-toggle { transform: translateX(12px); }
+        .reader-tools { left: auto; right: 8px; top: auto; bottom: 36vh; bottom: 36svh;
+            transform: translate(12px,50%); }
+        body.index-open .reader-tools { transform: translate(0,50%); }
+        .reader-tools .reader-top .index-star { width: 28px; height: 28px; }
+        .index-drawer, .reader-search { left: auto; right: 64px; top: auto;
+            bottom: 50vh; bottom: 50svh; width: calc(100vw - 76px); transform: translateY(50%); }
+        .reader-search .category-index { max-height: min(530px, calc(100vh - 106px));
+            max-height: min(530px, calc(100svh - 106px)); }
+    }
+    `;
+    // === 阅读工具栏尺寸优化 ===
+    style.textContent += `
+    .reader-tools {
+        width: 60px;
+        padding: 6px;
+        border-radius: 14px;
     }
 
-    // 自动读取文章原有目录
-    tocPanel.querySelectorAll('a[href^="#"]').forEach(sourceLink => {
-        const link = document.createElement("a");
-        const name = document.createElement("span");
-
-        link.setAttribute(
-            "href",
-            sourceLink.getAttribute("href")
-        );
-
-        name.className = "index-name";
-
-        // 去掉原目录前面的项目符号
-        name.textContent = sourceLink.textContent
-            .trim()
-            .replace(/^[·➤]\s*/, "");
-
-        link.appendChild(name);
-        indexScroll.appendChild(link);
-    });
-
-    // 打开目录索引
-    function openIndex() {
-        if (!body.classList.contains("index-ready")) return;
-
-        body.classList.add("index-open");
-
-        // 打开目录后暂停自动隐藏
-        refreshMobileIndex();
-
-        indexDrawer.inert = false;
-        indexDrawer.setAttribute("aria-hidden", "false");
-        indexToggle.setAttribute("aria-expanded", "true");
+    .reader-tools button {
+        height: 64px;
+        border-radius: 10px;
     }
 
-    // 关闭目录索引
-    function closeIndex() {
-        const wasOpen = body.classList.contains("index-open");
+    .reader-tools svg {
+        width: 27px;
+        height: 27px;
+    }
 
-        if (indexDrawer.contains(document.activeElement)) {
-            indexToggle.focus({ preventScroll: true });
+.reader-tools .reader-top .index-star {
+        width: 30px;
+        height: 30px;
+    }
+
+    .reader-tool-divider {
+        margin: 0 9px;
+    }
+
+    /* 目录与搜索窗口同步向右移动 */
+    .index-drawer {
+        left: 80px;
+        width: min(310px, calc(100vw - 92px));
+    }
+
+    .reader-search {
+        left: 80px;
+        width: min(360px, calc(100vw - 92px));
+    }
+
+    /* 手机端工具栏尺寸 */
+    @media (max-width: 600px) {
+        .reader-tools {
+            width: 56px;
+            padding: 5px;
+            border-radius: 12px;
         }
 
-        body.classList.remove("index-open");
+        .reader-tools button {
+            height: 58px;
+        }
 
-        indexDrawer.inert = true;
-        indexDrawer.setAttribute("aria-hidden", "true");
-        indexToggle.setAttribute("aria-expanded", "false");
+        .reader-tools svg {
+            width: 25px;
+            height: 25px;
+        }
 
-        // 关闭目录后重新开始隐藏计时
-        if (wasOpen) {
-            refreshMobileIndex();
+.reader-tools .reader-top .index-star {
+            width: 28px;
+            height: 28px;
+        }
+
+        .index-drawer,
+        .reader-search {
+            left: auto;
+            right: 74px;
+            width: calc(100vw - 86px);
+        }
+    }
+    `;
+
+    // === 全文搜索：全屏白幕与大尺寸搜索区域 ===
+    style.textContent += `
+    .reader-search {
+        position: fixed;
+        z-index: 250;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+
+        height: 100vh;
+        height: 100dvh;
+
+        padding: clamp(24px, 9vh, 80px) 24px 24px;
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+
+        overflow: hidden;
+        overscroll-behavior: contain;
+
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        transform: none;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s;
+    }
+
+    body.index-open.index-search-open .reader-search {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+
+        transition: opacity .25s ease;
+    }
+
+/* === 固定滚动条预留空间，防止页面偏移 === */
+html {
+    scrollbar-gutter: stable;
+}
+
+body.index-search-open {
+    overflow-y: hidden;
+}
+
+    /* === 搜索区域整体尺寸 === */
+    .reader-search-shell {
+   width: min(650px, 90vw, 100%);
+        height: 100%;
+        min-height: 0;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .reader-search-field {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    /* === 经典文库同款搜索框 === */
+    .reader-search input {
+        display: block;
+        width: 100%;
+
+padding: 20px 60px 20px 30px;
+line-height: normal;
+
+font-family: inherit;
+font-size: 20px;
+font-weight: 700;
+
+        color: #CC0000;
+        background: #FFFFFF;
+
+        border: 2px solid #CC0000;
+        border-radius: 40px;
+
+        outline: none;
+        box-shadow: none;
+
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    .reader-search input:focus,
+    .reader-search input:focus-visible {
+        outline: none;
+        box-shadow: none;
+        border-color: #CC0000;
+    }
+
+    .reader-search input::placeholder {
+        color: #FFCCCC;
+        font-weight: 400;
+    }
+
+    /* === 移除浏览器默认清除按钮 === */
+    .reader-search input::-webkit-search-cancel-button {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    .reader-search input::-ms-clear {
+        display: none;
+    }
+
+    /* === 注释弹窗同款圆形交互按钮 === */
+.reader-search-pages button {
+        appearance: none;
+        -webkit-appearance: none;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+        padding: 0;
+
+        border: none;
+        border-radius: 50%;
+
+        background: transparent;
+        color: #CC0000;
+
+        font: inherit;
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1;
+
+        cursor: pointer;
+
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+
+        touch-action: manipulation;
+
+        transition:
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    /* === 搜索框清除按钮渐显渐隐 === */
+    .reader-search-clear {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    .reader-search input:not(:placeholder-shown)
+    + .reader-search-clear {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            opacity .25s ease,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+/* 清除按钮保留红底白× */
+.reader-search-clear:hover {
+    background: #CC0000;
+    color: #FFFFFF;
+}
+
+/* 电脑端：保留翻页箭头悬停效果 */
+@media (hover: hover) and (pointer: fine) {
+    .reader-search-pages button:not(:disabled):hover {
+        background: #FFF0F0;
+        color: #CC0000;
+    }
+}
+
+/* 手机端：仅在按下箭头时显示粉色背景 */
+@media (hover: none), (pointer: coarse) {
+    .reader-search-pages button:not(:disabled):active {
+        background: #FFF0F0;
+        color: #CC0000;
+    }
+}
+
+    /* === 大尺寸搜索结果面板 === */
+    .reader-search-dropdown {
+        display: flex;
+        flex-direction: column;
+
+        flex: 0 1 auto;
+        min-height: 0;
+max-height: 65vh;
+max-height: 65dvh;
+
+margin-top: 15px;
+
+        background: #FFFFFF;
+        border: 1px solid #FFEEEE;
+        border-radius: 20px;
+
+        box-shadow: 0 15px 40px rgba(0,0,0,.08);
+
+        overflow: hidden;
+    }
+
+    .reader-search-dropdown[hidden] {
+        display: none;
+    }
+
+    .reader-search-status {
+        padding: 16px 30px;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    .reader-search-results {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .reader-search-result {
+padding: 16px 24px;
+
+font-size: 16px;
+line-height: 1.8;
+
+        border-bottom: 1px solid #FFF0F0;
+
+        transition: background-color .2s ease;
+    }
+
+    .reader-search-result:last-child {
+        border-bottom: none;
+    }
+
+    /* === 搜索关键词只使用红色粗体 === */
+    .reader-search-result mark {
+        color: #CC0000;
+        font-weight: 900;
+        background: transparent;
+    }
+
+    /* === 底部左右翻页箭头 === */
+    .reader-search-pages {
+        padding: 12px 24px;
+        flex-shrink: 0;
+
+        border-top: 1px solid #FFF0F0;
+
+        font-size: 14px;
+        color: #A80000;
+    }
+
+    .reader-search-pages button {
+        width: 40px;
+        height: 40px;
+    }
+
+/* 隐藏原有 SVG 箭头 */
+.reader-search-pages button svg {
+    display: none;
+}
+
+.reader-search-pages button::before {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+}
+
+.reader-search-pages .reader-prev::before {
+    content: "‹";
+    transform: translateX(-1px) translateY(-2px);
+}
+
+.reader-search-pages .reader-next::before {
+    content: "›";
+    transform: translateX(1px) translateY(-2px);
+}
+
+    .reader-search-pages button:disabled {
+        opacity: .3;
+        cursor: default;
+    }
+
+    /* === 正文关键词临时强调 === */
+    .reader-search-word {
+        color: #CC0000;
+        font-weight: 900;
+        background: transparent;
+
+        transition:
+            color .65s ease,
+            font-weight .65s ease;
+    }
+
+    /* === 手机端搜索界面 === */
+    @media (max-width: 600px) {
+        .reader-search {
+            padding: 24px 12px 14px;
+        }
+
+        .reader-search input {
+padding: 20px 52px 20px 30px;
+font-size: 20px;
+        }
+
+        .reader-search-clear {
+            right: 10px;
+        }
+
+        .reader-search-dropdown {
+            margin-top: 14px;
+            border-radius: 16px;
+        }
+
+        .reader-search-result {
+            padding: 16px 20px;
+            font-size: 16px;
+        }
+
+        .reader-search-status {
+            padding: 12px 20px;
+        }
+
+        .reader-search-pages {
+            padding: 8px 16px;
+        }
+    }
+    `;
+
+   
+    // === 搜索结果滚动条与圆角悬停 ===
+    style.textContent += `
+    .reader-search-results {
+        --directory-scrollbar-opacity: 1;
+
+        margin: 0 14px;
+        padding-right: 8px;
+
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        scrollbar-color:
+            rgba(204, 0, 0, var(--directory-scrollbar-opacity))
+            rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+
+        transition: --directory-scrollbar-opacity .25s ease;
+    }
+
+    /* === 滚动条宽度 === */
+    .reader-search-results::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    /* === 删除滚动条上下箭头 === */
+    .reader-search-results::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    /* === 滚动条轨道 === */
+    .reader-search-results::-webkit-scrollbar-track {
+        background: rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+        border-radius: 999px;
+    }
+
+    /* === 红色圆角滑块 === */
+    .reader-search-results::-webkit-scrollbar-thumb {
+        background: rgba(204, 0, 0, var(--directory-scrollbar-opacity));
+        border-radius: 999px;
+    }
+
+    /* === 保留目录滚动条兼容机制 === */
+    @supports selector(::-webkit-scrollbar) {
+        .reader-search-results {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
         }
     }
 
-    // 原有目录离开屏幕后显示红星按钮
-    function updateIndexButton() {
-        const tocBottom = tocPanel.getBoundingClientRect().bottom;
+/* === 搜索结果四周圆角 === */
+.reader-search-result {
+    border-radius: 12px;
+    padding: 16px 10px;
 
-        if (tocBottom <= 0) {
-            body.classList.add("index-ready");
-            indexToggle.disabled = false;
+    -webkit-tap-highlight-color: transparent;
+}
 
-            refreshMobileIndex();
-        } else {
-            closeIndex();
+    /* === 手机端滚动条位置 === */
+    @media (max-width: 600px) {
+        .reader-search-results {
+            margin: 0 10px;
+            padding-right: 6px;
+        }
+    }
+    `;
 
-            body.classList.remove("index-ready", "index-idle");
-            clearTimeout(idleTimer);
+    // === 搜索结果过渡与清除按钮优化 ===
+    style.textContent += `
 
-            indexToggle.disabled = true;
+    /* 去掉底部分页区域的分隔线 */
+    .reader-search-pages {
+        border-top: none;
+    }
+
+    /* 搜索结果面板渐隐 */
+    .reader-search-dropdown {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s;
+    }
+
+    /* 搜索结果面板渐显 */
+    .reader-search-dropdown.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s;
+    }
+
+    /* 搜索清除按钮直接复用注释关闭按钮 */
+    .reader-search .reader-search-clear {
+        margin: 0;
+    }
+
+    `;
+
+    // === 搜索结果与翻页箭头独立过渡 ===
+    style.textContent += `
+
+    /* 无匹配内容时保留原来的居中留白 */
+    .reader-search-dropdown.is-single-page:not(.has-results) {
+        padding-bottom: 30px;
+    }
+
+    /* 翻页箭头渐显渐隐 */
+    .reader-search-pages button {
+        visibility: visible;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    /* 单页时仅隐藏左右箭头，保留红星位置 */
+    .reader-search-dropdown.is-single-page .reader-search-pages button {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+
+
+    @media (max-width: 600px) {
+        .reader-search-dropdown.is-single-page:not(.has-results) {
+            padding-bottom: 24px;
         }
     }
 
-    // 点击红星按钮
-    indexToggle.addEventListener("click", () => {
-        if (body.classList.contains("index-open")) {
-            closeIndex();
-        } else {
-            openIndex();
+    `;
+
+    // === 搜索结果提示优化 ===
+    style.textContent += `
+    .reader-search-status[hidden] {
+        display: none;
+    }
+
+    /* 有匹配内容时保留顶部留白 */
+    .reader-search-dropdown.has-results {
+        padding-top: 0px;
+    }
+
+    /* 未找到匹配内容时的提示样式 */
+    .reader-search-status {
+        padding: 30px 20px 0;
+        color: #A80000;
+        font-size: 18px;
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+.reader-search-dropdown.has-results {
+    padding-top: 0px;
+}
+
+        .reader-search-status {
+            padding: 24px 16px 0;
+            font-size: 17px;
         }
-    });
+    }
+    `;
 
-    // 点击菜单外部时关闭
-    indexMask.addEventListener("click", closeIndex);
+    // === 搜索分页红星与滚动条顶部留白 ===
+    style.textContent += `
+    .reader-search-pages > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #CC0000;
+        pointer-events: none;
+    }
 
-    // 点击目录项目时关闭菜单
-    indexScroll.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeIndex);
-    });
+.reader-search-pages {
+    justify-content: center;
+    gap: 120px;
+}
 
-    // 滑动页面时显示红星并重新计时
-    window.addEventListener(
-        "scroll",
-        updateIndexButton,
-        { passive: true }
+.reader-search-pages .index-star {
+    width: 30px;
+    height: 30px;
+    transform: none;
+}
+
+    /* 滚动条底部避开面板圆角 */
+    .reader-search-results::-webkit-scrollbar-track {
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+.reader-search-pages {
+    gap: 56px;
+}
+
+.reader-search-pages .index-star {
+    width: 28px;
+    height: 28px;
+}
+
+        .reader-search-results::-webkit-scrollbar-track {
+            margin-bottom: 16px;
+        }
+    }
+    `;
+
+    document.head.appendChild(style);
+
+    const tools = document.createElement('div');
+    tools.className = 'reader-tools';
+    tools.id = 'articleReaderTools';
+    tools.setAttribute('role', 'group');
+    tools.setAttribute('aria-label', '阅读工具栏');
+    tools.setAttribute('aria-hidden', 'true');
+    tools.inert = true;
+    tools.innerHTML = `
+        <button type="button" class="reader-toc"  aria-label="目录" aria-controls="articleIndexDrawer" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M9 5h12M9 12h12M9 19h12"/><circle cx="3.5" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="19" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+        </button>
+        <div class="reader-tool-divider" aria-hidden="true"></div>
+        <button type="button" class="reader-top"  aria-label="返回顶部"></button>
+        <div class="reader-tool-divider" aria-hidden="true"></div>
+        <button type="button" class="reader-find"  aria-label="全文搜索" aria-controls="articleReaderSearch" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        </button>`;
+    // 直接复制本站原有红星，形状及描边完全相同。
+    tools.querySelector('.reader-top').appendChild(indexToggle.querySelector('.index-star').cloneNode(true));
+    indexToggle.after(tools);
+    indexToggle.setAttribute('aria-controls', tools.id);
+    indexToggle.setAttribute('aria-label', '打开阅读工具栏');
+    const search = document.createElement('aside');
+    search.id = 'articleReaderSearch';
+    search.className = 'reader-search';
+    search.setAttribute('aria-label', '全文搜索');
+    search.setAttribute('aria-hidden', 'true');
+    search.inert = true;
+    search.innerHTML = `
+        <div class="reader-search-shell">
+
+            <div class="reader-search-field">
+                <input type="search" aria-label="搜索当前著作" placeholder="输入关键词..." maxlength="200" autocomplete="off">
+
+<button type="button" class="footnote-close reader-search-clear" aria-label="清空搜索">×</button>
+            </div>
+
+            <div class="reader-search-dropdown" hidden>
+                <div class="reader-search-status" role="status"></div>
+
+                <div class="reader-search-results"></div>
+
+                <div class="reader-search-pages" hidden>
+
+                    <button type="button" class="reader-prev" aria-label="上一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 5l-7 7 7 7"/>
+                        </svg>
+                    </button>
+
+                    <span></span>
+
+                    <button type="button" class="reader-next" aria-label="下一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+
+                </div>
+            </div>
+        </div>`;
+
+    // === 将搜索分页区域移动至结果顶部 ===
+    search.querySelector('.reader-search-pages').after(
+        search.querySelector('.reader-search-results')
     );
 
-    // 手指接触屏幕时立即显示按钮
-    document.addEventListener("touchstart", () => {
-        touching = true;
-        refreshMobileIndex();
-    }, {
-        passive: true,
-        capture: true
+    indexDrawer.after(search);
+
+    const pageStar = search.querySelector('.reader-search-pages > span');
+
+    pageStar.setAttribute('aria-hidden', 'true');
+
+    pageStar.appendChild(
+        indexToggle.querySelector('.index-star').cloneNode(true)
+    );
+
+    search.querySelector('.reader-search-pages').setAttribute('role', 'group');
+
+    // === 清除关键词 ===
+    search.querySelector('.reader-search-clear').addEventListener('click', () => {
+        input.value = '';
+        clearTimeout(searchTimer);
+        runSearch();
+        input.focus({preventScroll:true});
     });
 
-    // 手指离开屏幕后重新开始计时
-    function finishTouch(event) {
-        touching = event.touches.length > 0;
-        refreshMobileIndex();
-    }
-
-    document.addEventListener("touchend", finishTouch, {
-        passive: true,
-        capture: true
-    });
-
-    document.addEventListener("touchcancel", finishTouch, {
-        passive: true,
-        capture: true
-    });
-
-    // 点击屏幕时显示按钮并重新计时
-    document.addEventListener("click", refreshMobileIndex, {
-        capture: true
-    });
-
-    window.addEventListener("resize", updateIndexButton);
-
-    // 恢复上次阅读位置后更新红星按钮
-    window.addEventListener("pageshow", () => {
-        requestAnimationFrame(updateIndexButton);
-    });
-
-    // 按下 ESC 关闭目录索引
-    document.addEventListener("keydown", event => {
+    // === 点击搜索区域外部关闭 ===
+    search.addEventListener('click', event => {
         if (
-            event.key === "Escape" &&
-            body.classList.contains("index-open")
+            event.target === search ||
+            event.target === search.querySelector('.reader-search-shell')
         ) {
             closeIndex();
         }
     });
+    const tocButton = tools.querySelector('.reader-toc');
+    const findButton = tools.querySelector('.reader-find');
+    const input = search.querySelector('input');
+    const status = search.querySelector('.reader-search-status');
+    const results = search.querySelector('.reader-search-results');
+    const pages = search.querySelector('.reader-search-pages');
+    const prev = pages.querySelector('.reader-prev');
+    const next = pages.querySelector('.reader-next');
+    const mobile = window.matchMedia('(max-width: 600px)');
+    let idleTimer, touching = false, mode = '', isJumping = false;
 
+    function refreshMobileIndex() {
+        clearTimeout(idleTimer);
+        body.classList.remove('index-idle');
+        if (!mobile.matches || !body.classList.contains('index-ready') ||
+            body.classList.contains('index-open') || touching) return;
+        idleTimer = setTimeout(() => {
+            if (mobile.matches && body.classList.contains('index-ready') &&
+                !body.classList.contains('index-open') && !touching) body.classList.add('index-idle');
+        }, 2000);
+    }
+    function setPanel(panel) {
+        mode = panel;
+        body.classList.toggle('index-toc-open', panel === 'toc');
+        body.classList.toggle('index-search-open', panel === 'search');
+        indexDrawer.inert = panel !== 'toc';
+        search.inert = panel !== 'search';
+        indexDrawer.setAttribute('aria-hidden', String(panel !== 'toc'));
+        search.setAttribute('aria-hidden', String(panel !== 'search'));
+        tocButton.setAttribute('aria-pressed', String(panel === 'toc'));
+        findButton.setAttribute('aria-pressed', String(panel === 'search'));
+        if (panel === 'toc' && typeof window.revealCapitalCurrent === 'function') window.revealCapitalCurrent();
+        if (panel === 'search') input.focus({preventScroll:true});
+    }
+    function openIndex() {
+        if (!body.classList.contains('index-ready')) return;
+        body.classList.add('index-open');
+        tools.inert = false;
+        tools.setAttribute('aria-hidden', 'false');
+        indexToggle.setAttribute('aria-expanded', 'true');
+        tocButton.focus({preventScroll:true});
+        indexToggle.disabled = true;
+        refreshMobileIndex();
+    }
+    function closeIndex(restoreFocus = true) {
+        if (!body.classList.contains('index-open')) return;
+        if (tools.contains(document.activeElement) || search.contains(document.activeElement) || indexDrawer.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+        setPanel('');
+        body.classList.remove('index-open');
+        tools.inert = true;
+        tools.setAttribute('aria-hidden', 'true');
+        indexToggle.setAttribute('aria-expanded', 'false');
+        indexToggle.disabled = !body.classList.contains('index-ready');
+        if (restoreFocus && !indexToggle.disabled) indexToggle.focus({preventScroll:true});
+        refreshMobileIndex();
+    }
+    function updateIndexButton() {
+        const ready = tocPanel.getBoundingClientRect().bottom <= 0;
+        if (!ready) {
+            closeIndex(false);
+            body.classList.remove('index-ready','index-idle');
+            clearTimeout(idleTimer);
+            indexToggle.disabled = true;
+        } else {
+            body.classList.add('index-ready');
+            indexToggle.disabled = body.classList.contains('index-open');
+            refreshMobileIndex();
+        }
+    }
+    indexToggle.addEventListener('click', openIndex);
+    indexMask.addEventListener('click', () => closeIndex());
+    tocButton.addEventListener('click', () => setPanel(mode === 'toc' ? '' : 'toc'));
+    findButton.addEventListener('click', () => setPanel(mode === 'search' ? '' : 'search'));
+    window.addEventListener('scroll', updateIndexButton, {passive:true});
+    window.addEventListener('resize', updateIndexButton);
+    window.addEventListener('pageshow', () => requestAnimationFrame(updateIndexButton));
+    document.addEventListener('touchstart', () => { touching = true; refreshMobileIndex(); }, {passive:true,capture:true});
+    function finishTouch(event) { touching = event.touches.length > 0; refreshMobileIndex(); }
+    document.addEventListener('touchend', finishTouch, {passive:true,capture:true});
+    document.addEventListener('touchcancel', finishTouch, {passive:true,capture:true});
+    document.addEventListener('click', refreshMobileIndex, {capture:true});
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && body.classList.contains('index-open')) closeIndex();
+    });
+
+    // 目录、顶部、搜索共用原有的 150ms 淡出 / 150ms 淡入跳转。
+    async function fadeJump(action) {
+        if (isJumping) return;
+        isJumping = true;
+        let layer;
+        try {
+            if (typeof Element.prototype.animate !== 'function') { action(); return; }
+            layer = document.createElement('div');
+            layer.setAttribute('aria-hidden','true');
+            layer.style.cssText = 'position:fixed;inset:0;background:#FDFDFD;z-index:10000;opacity:0;pointer-events:auto;';
+            body.appendChild(layer);
+            await layer.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-in-out',fill:'forwards'}).finished;
+            action();
+            await layer.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in-out',fill:'forwards'}).finished;
+        } finally {
+            if (layer) layer.remove();
+            isJumping = false;
+        }
+    }
+    function instantScroll(y) {
+        const root = document.documentElement;
+        const original = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+
+        try {
+            window.scrollTo({
+                left: 0,
+                top: Math.max(0, y),
+                behavior: 'instant'
+            });
+        } catch (error) {
+            window.scrollTo(0, Math.max(0, y));
+        } finally {
+            root.style.scrollBehavior = original;
+        }
+    }
+    // === 正文搜索关键词临时强调与恢复 ===
+    let highlightedParts = [];
+    let hitHoldTimer, hitRestoreTimer;
+
+    function clearHit() {
+        clearTimeout(hitHoldTimer);
+        clearTimeout(hitRestoreTimer);
+
+        highlightedParts.forEach(({node, inserted}) => {
+            const first = inserted[0];
+
+            if (!first.parentNode) return;
+
+            first.parentNode.insertBefore(node, first);
+
+            inserted.forEach(part => part.remove());
+        });
+
+        highlightedParts = [];
+    }
+
+    function highlightHit(hit) {
+        const {block, at, length} = hit;
+        const end = at + length;
+
+        block.parts.forEach(({node, start, end: partEnd}) => {
+
+            if (
+                partEnd <= at ||
+                start >= end ||
+                !node.parentNode
+            ) return;
+
+            const from = Math.max(0, at - start);
+            const to = Math.min(node.length, end - start);
+
+            const text = node.nodeValue;
+
+            // 保存关键词原有的颜色及字重
+            const computed = getComputedStyle(node.parentElement);
+            const originalColor = computed.color;
+            const originalWeight = computed.fontWeight;
+
+            const span = document.createElement('span');
+
+            span.className = 'reader-search-word';
+            span.textContent = text.slice(from, to);
+
+            const inserted = [];
+
+            if (from > 0) {
+                inserted.push(
+                    document.createTextNode(text.slice(0, from))
+                );
+            }
+
+            inserted.push(span);
+
+            if (to < text.length) {
+                inserted.push(
+                    document.createTextNode(text.slice(to))
+                );
+            }
+
+            const fragment = document.createDocumentFragment();
+
+            inserted.forEach(part => fragment.appendChild(part));
+
+            node.parentNode.replaceChild(fragment, node);
+
+            highlightedParts.push({
+                node,
+                inserted,
+                span,
+                originalColor,
+                originalWeight
+            });
+        });
+
+        // 保持红色粗体3秒
+        hitHoldTimer = setTimeout(() => {
+
+            highlightedParts.forEach(({
+                span,
+                originalColor,
+                originalWeight
+            }) => {
+                span.style.color = originalColor;
+                span.style.fontWeight = originalWeight;
+            });
+
+            // 渐变结束后恢复原始文字节点
+            hitRestoreTimer = setTimeout(clearHit, 700);
+
+        }, 3000);
+
+        return highlightedParts.length
+            ? highlightedParts[0].span
+            : block.el;
+    }
+    tools.querySelector('.reader-top').addEventListener('click', () => {
+        if (isJumping) return;
+        closeIndex(false); clearHit();
+        fadeJump(() => instantScroll(0));
+    });
+    document.querySelectorAll('.toc-panel a[href^="#"], .index-drawer a[href^="#"]').forEach(link => {
+        link.addEventListener('click', event => {
+            const target = document.getElementById(link.getAttribute('href').slice(1));
+            if (!target) return;
+            event.preventDefault();
+            if (isJumping) return;
+            closeIndex(false); clearHit();
+            fadeJump(() => target.scrollIntoView({behavior:'instant',block:'start'}));
+        });
+    });
+
+    // 全文搜索：只读取正文、标题、表格和可见文末注释，不修改原文 HTML。
+    let bookBlocks = null, hits = [], page = 0, query = '', searchTimer;
+    const pageSize = 50;
+    function getBookBlocks() {
+        if (bookBlocks) return bookBlocks;
+        const selector = '.article-header .article-title,.article-header .article-subtitle,.article-body p,.article-body h2,.article-body h3,.article-body h4,.article-body h5,.article-body h6,.article-body td,.article-body th,.article-body .footnote-entry,.article-body .capital-note,.article-body .capital-formula > div';
+        bookBlocks = Array.from(document.querySelectorAll(selector)).filter(el => {
+            if (el.closest('.editor-inline-note,[hidden]')) return false;
+            const note = el.closest('.footnote-entry,.capital-note');
+            if (note && note !== el) return false;
+            if (el.matches('td,th') && el.querySelector('p')) return false;
+            return true;
+        }).map(el => {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    return node.parentElement.closest('.citation-ref,.note-number,.editor-inline-note,[hidden]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                }
+            });
+            let text = '', node;
+            const parts = [];
+            while ((node = walker.nextNode())) {
+                parts.push({node,start:text.length,end:text.length + node.length});
+                text += node.nodeValue;
+            }
+            return {el,text,parts};
+        }).filter(block => block.text.trim());
+        return bookBlocks;
+    }
+    function runSearch() {
+        query = input.value.trim(); hits = []; page = 0; clearHit();
+        if (query) {
+            getBookBlocks().forEach(block => {
+                let start = 0, at;
+                while ((at = block.text.indexOf(query,start)) !== -1) {
+                    hits.push({block,at,length:query.length});
+                    start = at + query.length;
+                }
+            });
+        }
+        renderResults();
+    }
+    let dropdownHideTimer, panelHeightAnimation;
+    let renderedRows = [];
+    let stateTimer;
+    let stateAnimations = [];
+
+    // 取消尚未完成的状态切换动画
+    function cancelStateTransition() {
+        clearTimeout(stateTimer);
+
+        stateAnimations.forEach(animation => animation.cancel());
+
+        stateAnimations = [];
+    }
+
+    function renderResults() {
+        const dropdown = search.querySelector('.reader-search-dropdown');
+
+        cancelStateTransition();
+
+        const hasResults = hits.length > 0;
+        const hadResults = dropdown.classList.contains('has-results');
+
+        const stateChanged = query &&
+            dropdown.classList.contains('is-visible') &&
+            hasResults !== hadResults;
+
+        // 普通搜索直接更新，不播放结果动画
+        if (!stateChanged || typeof dropdown.animate !== 'function') {
+            renderResultsNow();
+            return;
+        }
+
+        const outgoing = hadResults ? [pages, results] : [status];
+
+        dropdown.inert = true;
+
+        // 仅在有匹配和无匹配之间切换时淡出旧状态
+        stateAnimations = outgoing.map(element => element.animate([
+            { opacity: 1 },
+            { opacity: 0 }
+        ], {
+            duration: 100,
+            easing: 'ease-in',
+            fill: 'forwards'
+        }));
+
+        stateTimer = setTimeout(() => {
+            cancelStateTransition();
+
+            // 连续输入时，不显示已经过期的结果
+            if (input.value.trim() !== query) {
+                dropdown.inert = false;
+                return;
+            }
+
+            renderResultsNow();
+
+            const incoming = hasResults ? [pages, results] : [status];
+
+            stateAnimations = incoming.map(element => element.animate([
+                { opacity: 0 },
+                { opacity: 1 }
+            ], {
+                duration: 120,
+                easing: 'ease-out'
+            }));
+
+        }, 100);
+    }
+
+    function renderResultsNow() {
+        const dropdown = search.querySelector('.reader-search-dropdown');
+        clearTimeout(dropdownHideTimer);
+
+        // 清空关键词时保留原有面板渐隐
+        if (!query) {
+            dropdown.classList.remove('is-visible');
+            dropdown.inert = true;
+
+            dropdownHideTimer = setTimeout(() => {
+                dropdown.hidden = true;
+
+                if (panelHeightAnimation) {
+                    panelHeightAnimation.cancel();
+                }
+            }, 250);
+
+            return;
+        }
+
+        const wasVisible = dropdown.classList.contains('is-visible');
+        const oldHeight = dropdown.getBoundingClientRect().height;
+
+        if (panelHeightAnimation) {
+            panelHeightAnimation.cancel();
+        }
+
+        // 保留红星及翻页箭头的独立显示逻辑
+        status.hidden = hits.length > 0;
+        status.textContent = hits.length > 0 ? '' : '未找到匹配内容';
+
+        dropdown.classList.toggle('has-results', hits.length > 0);
+
+        const totalPages = Math.ceil(hits.length / pageSize);
+
+        pages.hidden = totalPages === 0;
+
+        dropdown.classList.toggle('is-single-page', totalPages <= 1);
+
+        pages.setAttribute(
+            'aria-label',
+            '第 ' + (page+1) + ' 页，共 ' + totalPages + ' 页'
+        );
+
+        prev.disabled = page === 0;
+        next.disabled = page+1 >= totalPages;
+
+        const fragment = document.createDocumentFragment();
+        const nextRows = [];
+
+
+        hits.slice(page*pageSize, (page+1)*pageSize).forEach(hit => {
+            const {block, at, length} = hit;
+            const end = at + length;
+
+            // 复用仍然存在的搜索结果
+            const old = renderedRows.find(row =>
+                row.hit.block === block && row.hit.at === at
+            );
+
+            const button = old
+                ? old.button
+                : document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'reader-search-result';
+
+            // 只在内容实际变化时更新文字
+            if (!old || old.hit.length !== length) {
+                const before = Math.max(0, at-35);
+                const after = Math.min(block.text.length, end+45);
+
+                button.textContent =
+                    (before ? '…' : '') +
+                    block.text.slice(before, at);
+
+                const mark = document.createElement('mark');
+                mark.textContent = block.text.slice(at, end);
+                button.appendChild(mark);
+
+                button.appendChild(document.createTextNode(
+                    block.text.slice(end, after) +
+                    (after < block.text.length ? '…' : '')
+                ));
+            }
+
+            button.onclick = () => jumpToHit(hit);
+
+      
+
+            nextRows.push({hit, button});
+            fragment.appendChild(button);
+        });
+
+        // 同步更新结果，不等待旧内容渐隐
+        results.textContent = '';
+        results.appendChild(fragment);
+
+        renderedRows = nextRows;
+        results.scrollTop = 0;
+
+        dropdown.hidden = false;
+        dropdown.inert = false;
+
+        const newHeight = dropdown.getBoundingClientRect().height;
+
+        dropdown.classList.add('is-visible');
+
+        if (wasVisible && typeof dropdown.animate === 'function') {
+
+
+
+            // 面板高度变化时自然伸缩
+            if (Math.abs(newHeight - oldHeight) > 1) {
+                panelHeightAnimation = dropdown.animate([
+                    { height: oldHeight + 'px' },
+                    { height: newHeight + 'px' }
+                ], {
+                    duration: 120,
+                    easing: 'ease-out'
+                });
+            }
+        }
+    }
+    function jumpToHit(hit) {
+        if (isJumping) return;
+
+        clearTimeout(searchTimer);
+
+        closeIndex(false);
+
+        fadeJump(() => {
+            clearHit();
+
+            const target = highlightHit(hit);
+
+            const rect =
+                target.getClientRects()[0] ||
+                target.getBoundingClientRect();
+
+            instantScroll(
+                window.scrollY +
+                rect.top -
+                window.innerHeight * .28
+            );
+        });
+    }
+    function queueSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120); }
+    input.addEventListener('compositionstart', () => clearTimeout(searchTimer));
+    input.addEventListener('compositionend', queueSearch);
+    input.addEventListener('input', event => { if (!event.isComposing) queueSearch(); });
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); clearTimeout(searchTimer); runSearch(); } });
+    prev.addEventListener('click', () => { if(page > 0) { page--; renderResults(); } });
+    next.addEventListener('click', () => { if((page+1)*pageSize < hits.length) { page++; renderResults(); } });
     updateIndexButton();
 })();
 
-// === 目录淡出淡入跳转，不产生浏览历史记录 ===
-(() => {
-    let isJumping = false;
 
-document.querySelectorAll('.toc-panel a[href^="#"], .index-drawer a[href^="#"]').forEach(link => {
-        link.addEventListener("click", async event => {
-            const targetId = link.getAttribute("href").substring(1);
-            const target = document.getElementById(targetId);
 
-            if (!target) return;
-
-            event.preventDefault();
-
-     // 防止过渡过程中重复点击
-if (isJumping) return;
-
-// 旧版浏览器动画兼容处理
-if (typeof Element.prototype.animate !== "function") {
-    target.scrollIntoView({
-        behavior: "instant",
-        block: "start"
-    });
-    return;
-}
-
-isJumping = true;
-
-            // 创建与网页背景颜色一致的过渡层
-            const fadeLayer = document.createElement("div");
-
-            fadeLayer.setAttribute("aria-hidden", "true");
-
-            fadeLayer.style.cssText = `
-                position: fixed;
-                inset: 0;
-                background-color: #FDFDFD;
-                z-index: 10000;
-                opacity: 0;
-                pointer-events: auto;
-            `;
-
-            document.body.appendChild(fadeLayer);
-
-            try {
-                // 当前画面淡出
-                await fadeLayer.animate(
-                    [
-                        { opacity: 0 },
-                        { opacity: 1 }
-                    ],
-                    {
-                        duration: 150,
-                        easing: "ease-in-out",
-                        fill: "forwards"
-                    }
-                ).finished;
-
-                // 瞬间定位到目标章节
-                target.scrollIntoView({
-                    behavior: "instant",
-                    block: "start"
-                });
-
-                // 目标画面淡入
-                await fadeLayer.animate(
-                    [
-                        { opacity: 1 },
-                        { opacity: 0 }
-                    ],
-                    {
-                        duration: 150,
-                        easing: "ease-in-out",
-                        fill: "forwards"
-                    }
-                ).finished;
-
-            } finally {
-                fadeLayer.remove();
-                isJumping = false;
-            }
-        });
-    });
-})();
-
-// === 自动记忆阅读位置 ===
+// === 超大型著作阅读位置记忆：稳定正文块定位 + 原有像素位置回退 ===
 (() => {
     const storageKey = "reading-position:" + window.location.pathname;
-
+    const anchorKey = "reading-anchor:" + window.location.pathname;
+    const readingLine = 80;
+    // 正文段落、各级标题、表格、引文和文末注释均使用稳定的阅读块。
+    const blocks = Array.from(document.querySelectorAll(
+        ".article-body > .capital-part-heading, .article-body > p, .article-body > blockquote, .article-body .section-block[id] > :not(section):not(.editor-inline-note), .article-footnotes[id] > :not(.editor-inline-note)"
+    ));
+    const keys = blocks.map(element => element.id ||
+        element.parentElement.id + ":" + Array.prototype.indexOf.call(element.parentElement.children, element));
+    const targets = new Map(keys.map((key, index) => [key, blocks[index]]));
     let saveTimer;
     let ready = false;
-
-    // 保存当前阅读位置
     function saveReadingPosition() {
         if (!ready) return;
-
         try {
-            localStorage.setItem(
-                storageKey,
-                String(Math.max(0, window.scrollY))
-            );
+            localStorage.setItem(storageKey, String(Math.max(0, window.scrollY)));
+            if (!blocks.length || blocks[0].getBoundingClientRect().top > readingLine) {
+                localStorage.removeItem(anchorKey);
+                return;
+            }
+            // 二分查找阅读线之前最近的文献块，避免滚动时遍历整卷正文。
+            let low = 0, high = blocks.length - 1;
+            while (low < high) {
+                const mid = Math.ceil((low + high) / 2);
+                if (blocks[mid].getBoundingClientRect().top <= readingLine) low = mid;
+                else high = mid - 1;
+            }
+            const rect = blocks[low].getBoundingClientRect();
+            const offset = readingLine - rect.top;
+            localStorage.setItem(anchorKey, JSON.stringify({
+                key: keys[low], offset, height: rect.height, width: window.innerWidth
+            }));
         } catch (error) {}
     }
-
-    // 页面加载完成后恢复上次阅读位置
     window.addEventListener("pageshow", () => {
         if (ready) return;
-
         try {
             const savedPosition = localStorage.getItem(storageKey);
-
             if (savedPosition !== null && !window.location.hash) {
-                const position = Number(savedPosition);
-
+                let position = Number(savedPosition);
+                try {
+                    const stored = JSON.parse(localStorage.getItem(anchorKey) || "null");
+                    const target = stored && targets.get(stored.key);
+                    if (target && Number.isFinite(stored.offset)) {
+                        const rect = target.getBoundingClientRect();
+                        let offset = stored.offset;
+                        // 设备宽度变化时按块内比例恢复；同宽度保持原来的像素偏移。
+                        if (stored.width !== window.innerWidth && stored.height > 0) {
+                            offset = stored.offset / stored.height * rect.height;
+                        }
+                        position = window.scrollY + rect.top + offset - readingLine;
+                    }
+                } catch (error) {}
                 if (Number.isFinite(position)) {
-                    window.scrollTo({
-                        top: position,
-                        behavior: "instant"
-                    });
+                    window.scrollTo({ top: Math.max(0, position), behavior: "instant" });
                 }
             }
         } catch (error) {}
-
         ready = true;
     });
-
-    // 滚动停止后自动保存
     window.addEventListener("scroll", () => {
         if (!ready) return;
-
         clearTimeout(saveTimer);
         saveTimer = setTimeout(saveReadingPosition, 150);
     }, { passive: true });
-
-    // 离开页面时保存
     window.addEventListener("pagehide", saveReadingPosition);
-
-    // 手机切换应用或浏览器切换标签页时保存
     document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") {
-            saveReadingPosition();
+        if (document.visibilityState === "hidden") saveReadingPosition();
+    });
+})();
+
+// === 目录滚动条自动隐藏 ===
+(() => {
+    const idleDelay = 500;
+
+    document.querySelectorAll(
+  ".capital-toc-scroll, .index-scroll, .reader-search-results"
+    ).forEach(area => {
+const drawer = area.closest(".index-drawer, .reader-search");
+        let timer;
+
+        area.classList.add("scrollbar-auto-hide");
+
+        // 隐藏滚动条
+        function hide() {
+            clearTimeout(timer);
+            area.classList.remove("scrollbar-active");
+        }
+
+        // 显示滚动条并重新计时
+        function show() {
+            // 弹窗关闭或没有可滚动内容时不显示
+            if (
+                (drawer && drawer.getAttribute("aria-hidden") === "true") ||
+                area.scrollHeight <= area.clientHeight + 1
+            ) {
+                hide();
+                return;
+            }
+
+            area.classList.add("scrollbar-active");
+
+            clearTimeout(timer);
+
+            timer = setTimeout(hide, idleDelay);
+        }
+
+        // 滚动时显示
+        area.addEventListener("scroll", show, {
+            passive: true
+        });
+
+        // 使用鼠标滚轮时显示
+        area.addEventListener("wheel", show, {
+            passive: true
+        });
+
+        // 普通点击或触摸时显示；目录折叠按钮交给状态监听处理
+        area.addEventListener("pointerdown", event => {
+            if (event.target.closest(".tree-toggle")) return;
+            show();
+        }, {
+            passive: true
+        });
+
+        // 鼠标靠近滚动条时重新显示
+        area.addEventListener("pointermove", event => {
+            if (
+                area.getBoundingClientRect().right -
+                event.clientX <= 16
+            ) {
+                show();
+            }
+        }, {
+            passive: true
+        });
+
+        // 监听各级目录展开与收起
+        new MutationObserver(show).observe(area, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["hidden"]
+        });
+
+        // 监听红星浮动目录打开与关闭
+        if (drawer) {
+            new MutationObserver(() => {
+                if (drawer.getAttribute("aria-hidden") === "false") {
+                    requestAnimationFrame(show);
+                } else {
+                    hide();
+                }
+            }).observe(drawer, {
+                attributes: true,
+                attributeFilter: ["aria-hidden"]
+            });
         }
     });
 })();
 
-</script>
-
-</body>
+</script></body>
 </html>
