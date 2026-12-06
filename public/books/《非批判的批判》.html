@@ -1,0 +1,3767 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>非批判的批判</title>
+<link href="../red.ico" rel="icon" type="image/x-icon"/>
+
+<!-- 阅读位置恢复时的淡入过渡 -->
+
+
+<noscript><style>.capital-tree .tree-children[hidden]{display:block!important}.tree-controls,.tree-toggle{display:none!important}</style></noscript>
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Helvetica Neue", sans-serif;
+            background-color: #FDFDFD;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+::selection {
+            background-color: #CC0000;
+            color: #FFFFFF;           
+        }
+        ::-moz-selection { 
+            background-color: #CC0000;
+            color: #FFFFFF;
+        }
+
+        /* === 顶部导航栏 === */
+        header {
+       background-color: transparent;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #CC0000;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            transform: scale(1) translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: left center;
+        }
+
+        .logo .star {
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.15) translateZ(0);
+        }
+
+        .logo:hover .star {
+            transform: scale(1.4) rotate(36deg) translateZ(0);
+            color: #FFD700;
+        }
+
+
+ .nav-links a {
+    display: inline-block;
+    color: #CC0000;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+
+    margin-left: 15px;
+    padding: 8px 22px;
+    border: 2px solid #CC0000;
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transform: scale(1) translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+
+    transition:
+        transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* 电脑端：保留原有鼠标悬停动画 */
+@media (hover: hover) and (pointer: fine) {
+    .nav-links a:hover {
+        color: #FFFFFF;
+        background-color: #CC0000;
+        transform: scale(1.1) translateY(-3px) translateZ(0);
+    }
+
+    .nav-links a:active {
+        transform: scale(0.95) translateZ(0);
+    }
+}
+
+/* 手机端：仅在手指按下时显示交互效果 */
+@media (hover: none), (pointer: coarse) {
+    .nav-links a:active {
+        color: #FFFFFF;
+        background-color: #CC0000;
+        transform: scale(1.1) translateY(-3px) translateZ(0);
+    }
+}
+
+        .nav-placeholder {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* === 文章头部 === */
+        .article-header {
+            text-align: center;
+            padding: 80px 30px 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .article-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #DD0000;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+            line-height: 1.4;
+        }
+
+        .article-subtitle {
+            color: #A80000;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .article-author {
+            margin-bottom: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .marx-signature {
+            width: 250px;
+            height: auto;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .article-start-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+
+            width: 100vw;
+            margin: 28px 0 0;
+            margin-left: calc(50% - 50vw);
+
+            color: #CC0000;
+            font-size: 36px;
+            line-height: 1;
+        }
+
+        .article-start-divider::before,
+        .article-start-divider::after {
+            content: "";
+            display: block;
+            flex: 1;
+            height: 3px;
+            background: #CC0000;
+            border-radius: 999px;
+        }
+
+        /* === 主体 === */
+        main {
+            flex: 1;
+            padding: 0px 30px 60px;
+        }
+
+.article-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+/* === 目录索引：中马库式窄目录 === */
+.toc-panel {
+    width: min(760px, 100%);
+    margin: 0 auto 46px;
+    padding: 30px 42px 30px 46px;
+
+    background-color: #FFFFFF;
+
+    border: none;
+    border-left: 7px solid #CC0000;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.045);
+    overflow: hidden;
+}
+
+.toc-main-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* === 电脑端目录双列纵向排列 === */
+@media (min-width: 769px) {
+    .toc-main-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(1, auto);
+        grid-auto-flow: column;
+        align-items: start;
+        justify-items: start;
+        gap: 18px 30px;
+    }
+}
+
+.toc-main-list a {
+    color: #333333;
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.7;
+    letter-spacing: 0;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+
+    transition: color 0.2s ease;
+}
+
+.toc-main-list a:hover {
+    color: #CC0000;
+}
+
+.toc-main-list .toc-meta {
+    color: #555555;
+    font-weight: 400;
+}
+
+.toc-part-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 46px;
+
+    margin-top: 28px;
+}
+
+.toc-part-list a {
+    color: #333333;
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+
+    transition: color 0.2s ease;
+}
+
+.toc-part-list a:hover {
+    color: #CC0000;
+}
+
+        /* === 正文 === */
+        .article-body {
+            font-size: 18px;
+            line-height: 2.0;
+            color: #333333;
+            text-align: justify;
+        }
+
+     .section-block > p {
+    margin-bottom: 0;
+    text-indent: 2em;
+}
+
+.section-block > p.small-meta,
+.section-block > p.quote-line,
+.section-block > p.signature-meta,
+.section-block > p.letter-salutation {
+    text-indent: 0;
+}
+
+        .article-body strong {
+            color: #CC0000;
+        }
+
+.article-body .bold-black {
+    color: #111111;
+    font-weight: 900;
+}
+
+.quote-line .bold-black {
+    color: #111111;
+    font-weight: 900;
+}
+
+
+
+        .section-block {
+            scroll-margin-top: 40px;
+            margin-bottom: 52px;
+        }
+
+        .section-heading {
+            color: #CC0000;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-align: center;
+            margin: 54px 0 28px;
+        }
+
+  .section-subheading {
+    color: #A80000;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 38px 0 18px;
+    text-align: center;
+}
+
+        .small-meta {
+            color: #666666;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+.signature-meta {
+    width: fit-content;
+    margin: 22px 0 0 auto;
+
+    text-indent: 0;
+    text-align: left;
+
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.signature-meta span {
+    display: block;
+    text-align: left;
+}
+
+.letter-salutation {
+    margin-bottom: 0;
+    text-indent: 0;
+}
+
+.quote-line {
+    width: min(860px, 88%);
+    margin: 28px auto 28px;
+    padding: 18px 34px;
+
+    text-indent: 0;
+
+    color: #222222;
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 2;
+    text-align: justify;
+
+    background-color: #FFF7F7;
+
+    border: none;
+    border-left: 7px solid #CC0000;
+    border-radius: 18px;
+
+    box-shadow: none;
+}
+
+.section-block > p.quote-line {
+    margin: 42px auto 42px;
+}
+
+  .article-footnotes .note-number {
+    font-weight: 900;
+    color: #CC0000;
+}
+
+/* 正文内联注释编号：和 speech 页面一样，红色加粗，可点击 */
+.citation-ref {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: inline-block;
+
+    margin: 0 2px;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    color: #CC0000;
+    font: inherit;
+    font-size: 0.72em;
+    font-weight: 900;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+
+    position: relative;
+    top: -0.45em;
+
+    vertical-align: baseline;
+
+    transition: none;
+}
+
+.citation-ref:hover {
+    color: #FF0000;
+    background: transparent;
+}
+
+.citation-ref:focus-visible {
+    outline: none;
+    color: #FF0000;
+    background: transparent;
+}
+
+.section-heading .citation-ref {
+    font-size: 0.62em;
+    top: -0.55em;
+    margin-left: 6px;
+}
+
+/* 注释弹窗 */
+.footnote-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.48);
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.footnote-modal.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.footnote-panel {
+    width: min(680px, 100%);
+    max-height: 82vh;
+
+    background-color: #FFFFFF;
+
+    border: none;
+    border-left: 7px solid #CC0000;
+    border-radius: 18px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.footnote-header {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 32px 32px 0 42px;
+
+    background-color: #FFFFFF;
+    position: relative;
+    z-index: 2;
+}
+
+.footnote-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+
+    margin-right: 12px;
+    padding: 24px 32px 30px 42px;
+
+    scrollbar-gutter: stable;
+}
+
+
+
+.footnote-title {
+    color: #CC0000;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.footnote-text {
+    color: #333333;
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+}
+
+.footnote-text p {
+    margin: 0 0 16px;
+    text-indent: 0;
+}
+
+.footnote-text p:last-child {
+    margin-bottom: 0;
+}
+
+.footnote-close {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin-top: -2px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: transparent;
+    color: #CC0000;
+
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+
+    outline: none;
+    box-shadow: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.footnote-close::selection {
+    background: transparent;
+}
+
+.footnote-close:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.footnote-close:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.footnote-close:active {
+    outline: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+
+
+.footnote-close:hover {
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+        /* === 文献说明 === */
+        .article-source-note {
+            width: fit-content;
+            max-width: min(480px, 100%);
+            overflow-wrap: anywhere;
+            margin: 42px 0 0 auto;
+
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666666;
+
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+
+        /* === 注释区 === */
+        .article-footnotes {
+            margin-top: 58px;
+            color: #333333;
+        }
+
+        .article-footnotes::before {
+            content: "";
+            display: block;
+
+            width: 55%;
+            height: 0;
+
+            border-top: 2px dashed #CC0000;
+
+            margin-bottom: 26px;
+        }
+
+        .article-footnotes h2 {
+            font-size: 18px;
+            font-weight: 900;
+            color: #CC0000;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+.article-footnotes p {
+    margin-bottom: 50px;
+    text-indent: 0;
+
+    font-size: 16px;
+    line-height: 2.1;
+    color: #222222;
+    text-align: justify;
+}
+
+.article-footnotes p:last-child {
+    margin-bottom: 0;
+}
+
+
+        footer {
+            background-color: #CC0000;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer h3 {
+            font-size: 26px;
+            color: #FFFFFF;
+            letter-spacing: 4px;
+        }
+
+/* === 交互元素禁止选中：电脑端 + 手机端 === */
+.logo,
+.logo *,
+.nav-links a,
+.nav-links a *,
+.nav-placeholder,
+.nav-placeholder *,
+.marx-signature,
+.article-start-divider,
+.article-start-divider *,
+.toc-panel,
+.toc-panel *,
+.citation-ref,
+.citation-ref *,
+.footnote-close,
+.footnote-close *,
+footer h3 {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+}
+
+/* 防止拖选时出现蓝底高亮 */
+.logo::selection,
+.logo *::selection,
+.nav-links a::selection,
+.nav-links a *::selection,
+.nav-placeholder::selection,
+.nav-placeholder *::selection,
+.marx-signature::selection,
+.article-start-divider::selection,
+.article-start-divider *::selection,
+.toc-panel::selection,
+.toc-panel *::selection,
+.citation-ref::selection,
+.citation-ref *::selection,
+.footnote-close::selection,
+.footnote-close *::selection,
+footer h3::selection {
+    background: transparent;
+}
+
+
+
+/* === 左侧目录索引牌 === */
+.category-index {
+    background-color: #FFFFFF;
+    border: 1px solid #FFCCCC;
+    border-left: 6px solid #CC0000;
+    border-radius: 12px;
+
+    padding: 28px 22px 24px 24px;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 索引标题 */
+.category-index h2 {
+    color: #CC0000;
+    font-weight: 900;
+    margin-bottom: 22px;
+    line-height: 1.2;
+}
+
+.category-index h2 span {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.category-index h2 em {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #A80000;
+}
+
+/* 每个目录项目 */
+.category-index a {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    color: #A80000;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    padding: 11px 14px;
+    margin-bottom: 14px;
+
+    border-radius: 999px;
+    transform: none;
+
+    transition: color 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.category-index a:last-child {
+    margin-bottom: 0;
+}
+
+.category-index a:hover {
+    color: #FF0000;
+    background-color: #FFF5F5;
+}
+
+/* 目录项目之间的淡红色虚线 */
+.category-index a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -7px;
+    border-bottom: 1px dashed #F1CACA;
+    pointer-events: none;
+}
+
+/* === 左侧红星按钮 === */
+.index-toggle {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    z-index: 220;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 60px;
+
+    padding: 0;
+    border: 2px solid #CC0000;
+    border-left: none;
+    border-radius: 0 18px 18px 0;
+
+    background-color: #FFFFFF;
+    color: #CC0000;
+
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease,
+                background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.index-star {
+    display: block;
+    width: 23px;
+    height: 23px;
+    transform: translateX(-1px) translateY(0.5px);
+    transform-origin: center;
+}
+
+body.index-ready .index-toggle {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.index-toggle:hover {
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+/* === 索引遮罩 === */
+.index-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 230;
+
+    background-color: transparent;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.index-open .index-mask {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 菜单打开时仍然可以点击红星关闭 */
+body.index-open .index-toggle {
+    z-index: 235;
+}
+
+/* === 左侧索引抽屉 === */
+.index-drawer {
+    position: fixed;
+    left: 58px;
+    top: 50%;
+    z-index: 240;
+
+    width: 310px;
+    height: auto;
+
+    padding: 0;
+
+    background-color: transparent;
+    border-right: none;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-50%);
+
+    transition: opacity 0.22s ease;
+}
+
+body.index-open .index-drawer {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%);
+}
+
+/* === 目录索引独立滚动区域 === */
+.index-drawer .category-index {
+    display: flex;
+    flex-direction: column;
+
+    max-height: min(530px, calc(100vh - 40px));
+    max-height: min(530px, calc(100dvh - 40px));
+
+    overflow: hidden;
+}
+
+.index-drawer .category-index h2 {
+    flex-shrink: 0;
+}
+
+.index-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 4px;
+
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: #CC0000 #FFF5F5;
+}
+
+.index-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.index-scroll::-webkit-scrollbar-track {
+    background-color: #FFF5F5;
+    border-radius: 999px;
+}
+
+.index-scroll::-webkit-scrollbar-thumb {
+    background-color: #CC0000;
+    border-radius: 999px;
+}
+
+/* === 手机端目录滚动条圆角修正 === */
+@media (max-width: 600px) {
+    @supports selector(::-webkit-scrollbar) {
+        .index-scroll {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+        }
+        .index-scroll::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+        }
+    }
+}
+
+.index-name {
+    overflow-wrap: anywhere;
+}
+
+/* === 索引交互元素禁止选中 === */
+.index-toggle,
+.index-toggle *,
+.index-drawer,
+.index-drawer * {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+}
+
+.index-toggle::selection,
+.index-toggle *::selection,
+.index-drawer::selection,
+.index-drawer *::selection {
+    background: transparent;
+}
+
+/* === 索引平板端适配 === */
+@media (max-width: 900px) {
+    .index-drawer {
+        left: 54px;
+        width: min(310px, calc(100vw - 72px));
+        padding: 0;
+    }
+
+    .category-index a {
+        display: flex;
+        margin-right: 0;
+        margin-bottom: 14px;
+        padding: 11px 14px;
+    }
+}
+
+/* === 索引手机端适配 === */
+@media (max-width: 600px) {
+    .index-toggle {
+        left: auto;
+        right: 0;
+top: auto;
+bottom: calc(36vh - 26px);
+bottom: calc(36svh - 26px);
+
+        width: 38px;
+        height: 52px;
+        padding: 0;
+
+        border: 2px solid #CC0000;
+        border-right: none;
+        border-radius: 14px 0 0 14px;
+
+     transform: none;
+
+        visibility: visible;
+
+        transition:
+            opacity 0.25s ease,
+            background-color 0.25s ease,
+            color 0.25s ease,
+            visibility 0s;
+    }
+
+    .index-star {
+        width: 21px;
+        height: 21px;
+        transform: translateX(1px) translateY(0.5px);
+    }
+
+    /* 停止操作后自动隐藏红星按钮 */
+    body.index-ready.index-idle:not(.index-open) .index-toggle {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0s linear 0.25s;
+    }
+
+/* 右侧目录索引 */
+.index-drawer {
+    left: auto;
+    right: 48px;
+    top: auto;
+    bottom: 50vh;
+    bottom: 50svh;
+
+    width: calc(100vw - 64px);
+
+    transform: translateY(50%);
+}
+
+body.index-open .index-drawer {
+    transform: translateY(50%);
+}
+
+.index-drawer .category-index {
+    max-height: min(530px, calc(100vh - 106px));
+    max-height: min(530px, calc(100svh - 106px));
+}
+
+
+
+
+  }
+
+
+
+
+
+  /* === 手机端 === */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+       .nav-links {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.nav-links a {
+    margin-left: 0;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 6px 22px;
+}
+
+.footnote-panel {
+    border-radius: 18px;
+    border-left-width: 6px;
+}
+
+
+.footnote-title {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+.footnote-text {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.footnote-header {
+    padding: 30px 22px 0 26px;
+    gap: 18px;
+}
+
+.footnote-scroll {
+    max-height: none;
+
+    margin-right: 8px;
+    padding: 22px 20px 26px 26px;
+}
+
+.footnote-close {
+    margin-top: -4px;
+}
+
+
+.quote-line {
+    width: 100%;
+    margin: 22px auto 22px;
+    padding: 16px 18px 16px 22px;
+
+    font-size: 15px;
+font-weight: 400;
+    line-height: 1.9;
+
+    background-color: #FFF7F7;
+
+    border: none;
+    border-left: 6px solid #CC0000;
+    border-radius: 16px;
+}
+
+.section-block > p.quote-line {
+    margin: 34px auto 34px;
+}
+            .article-header {
+                padding: 50px 20px 30px;
+            }
+
+            .article-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .article-subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .article-author {
+                margin-bottom: 34px;
+            }
+
+            .marx-signature {
+                width: 200px;
+            }
+
+.signature-meta {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+            .article-start-divider {
+                gap: 12px;
+                margin: 22px 0 0;
+                margin-left: calc(50% - 50vw);
+                font-size: 30px;
+            }
+
+            .article-start-divider::before,
+            .article-start-divider::after {
+                height: 3px;
+            }
+
+            main {
+                padding: 0 18px 50px;
+            }
+
+.toc-panel {
+    width: 100%;
+    padding: 24px 22px 24px 26px;
+    margin-bottom: 38px;
+
+    border-left-width: 6px;
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.toc-main-list {
+    gap: 14px;
+}
+
+.toc-main-list a {
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0;
+}
+
+.toc-part-list {
+    gap: 22px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.toc-part-list a {
+    font-size: 15px;
+}
+
+            .article-body {
+                font-size: 16px;
+                line-height: 1.9;
+            }
+
+            .section-heading {
+                font-size: 24px;
+                margin: 42px 0 22px;
+            }
+
+   .section-subheading {
+    font-size: 22px;
+    margin: 30px 0 14px;
+}
+
+            .small-meta {
+                font-size: 14px;
+            }
+
+            .article-source-note {
+                font-size: 14px;
+                line-height: 1.7;
+                margin-top: 30px;
+            }
+
+            .article-footnotes {
+                margin-top: 46px;
+            }
+
+            .article-footnotes::before {
+                width: 62%;
+                height: 0;
+                border-top: 2px dashed #CC0000;
+                margin-bottom: 22px;
+            }
+
+            .article-footnotes h2 {
+                font-size: 16px;
+                margin-bottom: 16px;
+            }
+
+      .article-footnotes p {
+    font-size: 14px;
+    line-height: 1.95;
+    margin-bottom: 36px;
+}
+
+.article-footnotes p:last-child {
+    margin-bottom: 0;
+}
+
+            footer h3 {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+        }
+    
+/* === 多级章节及引文结构 === */
+
+.toc-main-list .toc-chapter { padding-left: 0; }
+.article-edition-note { margin: 0 0 38px; padding: 18px 24px; background: #FFF7F7; border-left: 6px solid #CC0000; border-radius: 12px; color: #555; font-size: 16px; line-height: 1.8; }
+.section-subsubheading {
+    color: #A80000;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 26px 0 14px;
+    text-align: center;
+}
+blockquote.quote-line p { margin: 0 0 12px; text-indent: 2em; }
+blockquote.quote-line p:last-child { margin-bottom: 0; }
+blockquote.quote-line .signature-meta { text-indent: 0; margin: 18px 0 0 auto; }
+.article-footnotes { scroll-margin-top: 40px; }
+.footnote-text .bold-black { color: #111; font-weight: 900; }
+
+@media (max-width: 768px) {
+
+.article-edition-note { padding: 15px 18px; font-size: 14px; }
+.section-subsubheading { font-size: 20px; }
+
+}
+
+
+/* === 编者注仅供弹窗读取，不在正文重复显示 === */
+.editor-inline-note {
+    display: none;
+}
+
+/* === 原文文献介绍 === */
+.article-edition-note p { margin: 0; text-indent: 2em; }
+/* === 版本副标题与书名注释 === */
+.article-title .citation-ref { font-size: 0.35em; letter-spacing: 0; }
+.section-block > .section-subtitle {
+    color: #A80000;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-align: center;
+    text-indent: 0;
+    margin: 0 0 28px;
+}
+@media (max-width: 768px) {
+    .section-block > .section-subtitle { font-size: 20px; letter-spacing: 0; margin-bottom: 22px; }
+}
+
+
+
+/* === 超大型著作：多级折叠目录、公式和统计表格 === */
+.capital-dedication { text-align:center; margin: 0 auto 30px; font-size: 18px; line-height: 2; color:#333; }
+.capital-dedication .bold-black { font-weight:900; }
+
+/* === 献词人物姓名 === */
+.capital-dedication .dedication-name {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    .capital-dedication .dedication-name {
+        font-size: 26px;
+    }
+}
+.capital-edition { max-width: 880px; margin: 0 auto 34px; }
+.capital-part-heading { font-size:34px; color:#CC0000; font-weight:900; text-align:center; margin:64px 0 32px; line-height:1.5; }
+.capital-chapter h2,.capital-chapter h3,.capital-chapter h4,.capital-chapter h5,.capital-chapter h6,.capital-part-heading,.capital-note-heading { scroll-margin-top:70px; }
+.capital-chapter h2 .bold-black,.capital-chapter h3 .bold-black,.capital-chapter h4 .bold-black,.capital-chapter h5 .bold-black,.capital-chapter h6 .bold-black {color:inherit;}
+.capital-chapter h5,.capital-chapter h6 {font-size:22px;letter-spacing:0;}
+.capital-note {margin-bottom:36px; font-size:16px; line-height:1.9; text-align:justify; color:#333;}
+.capital-note .source-table-wrap {margin:16px 0;}
+.capital-note-heading { color:#A80000; font-weight:900; margin: 34px 0 20px; font-size:20px; }
+.capital-chapter > .signature-meta + p {margin-top:22px;}
+.source-intr {margin:18px auto; width:min(860px,100%);}
+.capital-formula,.source-table-wrap { max-width:100%; overflow-x:auto; margin:24px auto; padding:8px 0; text-align:center; }
+.capital-formula > div {display:inline-block; text-align:center; min-width: max-content; white-space:pre-wrap; overflow-wrap:normal; font-size:16px; line-height:1.9;}
+.source-table {border-collapse:collapse; margin:0 auto; max-width:none; font-size:16px; line-height:1.8; text-align:left;}
+.source-table td,.source-table th {padding:6px 10px; vertical-align:middle; white-space:pre-wrap; min-width: 0;}
+.source-table .cell-center {text-align:center;}.source-table .cell-right {text-align:right;}
+.statistical-table td,.statistical-table th {border:1px solid #E9BCBC; min-width:70px;}
+.statistical-table {min-width: min(680px, 100%);}
+.formula-table td {white-space:pre-wrap; min-width:max-content;}
+.capital-toc {width:min(880px,100%);}
+.capital-toc-head {display:flex; align-items:center; justify-content:flex-start; gap:12px; margin-bottom:16px; flex-wrap:wrap;}
+.capital-toc-head h2 {color:#CC0000;font-size:22px;font-weight:900;letter-spacing:2px;margin:0;}
+.tree-controls {display:flex;gap:8px; flex-wrap:wrap; flex-shrink:0; margin-bottom:10px;}
+/* === 目录展开与收起胶囊按钮 === */
+.tree-controls button[data-tree-action="toggle"] {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+
+    min-width: 68px;
+    padding: 5px 16px;
+
+    border: 1px solid #CC0000;
+    border-radius: 999px;
+
+    background: #CC0000;
+    color: #FFFFFF;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* 鼠标悬停时加深红色 */
+.tree-controls button[data-tree-action="toggle"]:hover {
+    background: #A80000;
+    border-color: #A80000;
+}
+
+/* === 按钮文字渐隐渐显 === */
+.tree-controls button[data-tree-action="toggle"] > span {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.tree-controls .tree-expand-label {
+    opacity: 1;
+}
+
+.tree-controls .tree-collapse-label {
+    opacity: 0;
+}
+
+.tree-controls button[data-tree-state="expanded"] .tree-expand-label {
+    opacity: 0;
+}
+
+.tree-controls button[data-tree-state="expanded"] .tree-collapse-label {
+    opacity: 1;
+}
+
+/* 主目录展开与收起按钮：与下方箭头左对齐 */
+.capital-toc .tree-controls {
+    padding-left: 9px;
+}
+
+/* 浮动目录按钮靠左排列 */
+.index-drawer .tree-controls {
+    justify-content: flex-start;
+}
+.capital-toc-scroll {
+    max-height: 600px;
+    max-height: min(600px, 65svh);
+
+    overflow: auto;
+    overscroll-behavior: auto;
+    scrollbar-gutter: stable;
+
+    padding-right: 8px;
+}
+
+/* === 电脑端目录滚动条位置优化 === */
+@media (min-width: 769px) {
+    .capital-toc-scroll {
+        margin-right: -20px;
+        padding-right: 28px;
+    }
+}
+/* === 目录滚动条自动隐藏 === */
+@property --directory-scrollbar-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+.capital-toc-scroll,
+.index-scroll {
+    --directory-scrollbar-opacity: 1;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(204, 0, 0, var(--directory-scrollbar-opacity))
+        rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+
+    transition: --directory-scrollbar-opacity 0.25s ease;
+}
+
+/* 停止操作时隐藏滚动条 */
+.scrollbar-auto-hide:not(.scrollbar-active) {
+    --directory-scrollbar-opacity: 0;
+}
+
+/* 滚动条宽度保持不变 */
+.capital-toc-scroll::-webkit-scrollbar,
+.index-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* 滚动条轨道 */
+.capital-toc-scroll::-webkit-scrollbar-track,
+.index-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+    border-radius: 999px;
+}
+
+/* 滚动条滑块 */
+.capital-toc-scroll::-webkit-scrollbar-thumb,
+.index-scroll::-webkit-scrollbar-thumb {
+    background: rgba(204, 0, 0, var(--directory-scrollbar-opacity));
+    border-radius: 999px;
+}
+
+/* 保留原有圆角滚动条兼容设置 */
+@supports selector(::-webkit-scrollbar) {
+    .capital-toc-scroll,
+    .index-scroll {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+}
+.capital-tree ul {list-style:none; padding:0; margin:0; width:100%; min-width:0;}
+.capital-tree .tree-children {padding-left:13px; margin-left:10px; width:auto;}
+.capital-tree .tree-children[hidden] {display:none !important;}
+.capital-tree .tree-node {min-width:0; margin:0; padding:0;}
+.capital-tree .tree-row {display:flex; align-items:flex-start; gap:3px; padding:4px 0; border-radius:7px;}
+.capital-tree .tree-level-0 > .tree-row,.capital-tree .tree-level-1 > .tree-row {margin-top:4px;}
+.capital-tree .tree-row a {display:inline; position:static; min-width:0; padding:3px 0; margin:0; border-radius:0; font-size:15px; font-weight:700; color:#333; line-height:1.65; letter-spacing:0; overflow-wrap:anywhere; text-decoration:none; background:transparent; cursor:pointer; transition:color .2s;}
+.capital-tree .tree-level-0 > .tree-row a {color:#A80000;font-weight:900;font-size:16px;}
+.capital-tree .tree-row a:hover,.capital-tree .tree-row a[aria-current="location"] {color:#CC0000;background:transparent;}
+.capital-tree .tree-row a::after {display:none !important;}
+.index-drawer .capital-tree .tree-row a[aria-current="location"] {
+    color: #CC0000;
+    font-weight: 900;
+    text-decoration: none;
+}
+.capital-tree .tree-toggle {appearance:none; border:0; background:transparent; color:#CC0000; cursor:pointer; padding:0; width:25px;height:30px;flex:0 0 25px;display:flex;align-items:center;justify-content:center; touch-action:manipulation;}
+.capital-tree .tree-toggle:hover {background:#FFF0F0;border-radius:7px;}
+.capital-tree .tree-spacer {flex:0 0 18px;height:27px;position:relative;}
+.capital-tree .tree-spacer::before {content:"";width:5px;height:5px;border-radius:50%;background:#CC0000;position:absolute;top:13px;left:8px;}
+/* === 目录箭头：采用搜索分页同款箭头 === */
+.tree-chevron {
+    width: 7px;
+    height: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    color: #CC0000;
+
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform .2s ease;
+}
+
+.tree-chevron::before {
+    content: "›";
+
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+
+    transform: translateY(-1px);
+}
+
+/* 展开时向下旋转90度 */
+.tree-toggle[aria-expanded="true"] .tree-chevron {
+    transform: rotate(90deg);
+}
+.tree-toggle:focus-visible,.tree-controls button:focus-visible,.capital-tree a:focus-visible {outline:2px solid #CC0000;outline-offset:2px;}
+.index-drawer .tree-controls {margin-bottom:12px;}
+.index-drawer .capital-tree .tree-children {padding-left:8px;margin-left:7px;}
+.index-drawer .capital-tree .tree-row a {font-size:14px;}
+.index-drawer .capital-tree .tree-level-0 > .tree-row a {font-size:15px;}
+.index-drawer .capital-tree .tree-toggle {flex-basis:20px;width:20px;}
+.index-drawer .category-index h2 {margin-bottom:15px;}
+@media(min-width:769px){.capital-toc .capital-tree {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;}}
+@media(max-width:768px){
+ .capital-toc .capital-tree {display:flex;flex-direction:column;gap:0;align-items:stretch;}
+.capital-toc-scroll {max-height:320px;max-height:min(320px,40svh);}
+ .capital-note {font-size:14px; margin-bottom:28px;} .capital-dedication {font-size:16px;}.capital-part-heading {font-size:26px;margin:46px 0 24px;}
+ .capital-chapter h5,.capital-chapter h6 {font-size:18px;}.capital-chapter > .signature-meta + p {margin-top:18px;}
+ .capital-formula > div,.source-table {font-size:14px;}.source-table td,.source-table th {padding:5px 7px;}
+ .capital-tree .tree-row a {font-size:14px;}.capital-tree .tree-children {padding-left:8px;margin-left:7px;}
+}
+
+/* === 父级目录：箭头与文字合并为一个按钮 === */
+.capital-tree .tree-toggle[data-tree-target] {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: auto;
+    height: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 3px 0;
+    background: transparent;
+    color: #333333;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.capital-tree .tree-toggle[data-tree-target] .tree-chevron {
+    flex: 0 0 7px;
+    margin: calc(0.825em - 3.5px) 12px 0 9px;
+    color: #CC0000;
+    pointer-events: none;
+}
+
+.capital-tree .tree-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.capital-tree .tree-level-0 > .tree-row > .tree-toggle[data-tree-target],
+.capital-tree .tree-row > .tree-toggle[data-tree-target="#chapter-00"] {
+    color: #A80000;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.capital-tree .tree-toggle[data-tree-target]:hover,
+.capital-tree .tree-toggle[data-tree-target][aria-current="location"] {
+    color: #CC0000;
+    background: transparent;
+}
+
+.capital-tree .tree-toggle[data-tree-target][aria-current="location"] .tree-label {
+    color: #CC0000;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.index-drawer .capital-tree .tree-toggle[data-tree-target] {
+    font-size: 14px;
+}
+
+.index-drawer .capital-tree .tree-level-0 > .tree-row > .tree-toggle[data-tree-target],
+.index-drawer .capital-tree .tree-row > .tree-toggle[data-tree-target="#chapter-00"] {
+    font-size: 15px;
+}
+
+.index-drawer .capital-tree .tree-toggle[data-tree-target] .tree-chevron {
+    margin: calc(0.825em - 3.5px) 9px 0 7px;
+}
+
+@media (max-width: 768px) {
+    .capital-tree .tree-toggle[data-tree-target] {
+        font-size: 14px;
+    }
+}
+
+/* === 目录文字颜色：收起黑色，展开红色 === */
+
+/* 普通目录文字统一为黑色 */
+.capital-tree .tree-node > .tree-row > a {
+    color: #333333;
+}
+
+/* 可跳转目录文字悬停时变红 */
+.capital-tree .tree-node > .tree-row > a:hover {
+    color: #CC0000;
+}
+
+/* 父级目录收起时为黑色 */
+.capital-tree .tree-row > .tree-toggle[data-tree-target][aria-expanded="false"] {
+    color: #333333;
+}
+
+/* 父级目录展开或鼠标悬停时为红色 */
+.capital-tree .tree-row > .tree-toggle[data-tree-target][aria-expanded="true"],
+.capital-tree .tree-row > .tree-toggle[data-tree-target]:hover {
+    color: #CC0000;
+}
+
+/* === 多级目录统一字号规范 === */
+.capital-tree {
+    --toc-level-1: 17px;
+    --toc-level-2: 16px;
+    --toc-level-3: 15px;
+}
+
+/* 三级及更深层级 */
+.capital-tree .tree-node > .tree-row > a,
+.capital-tree .tree-node > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-3);
+}
+
+/* 一级目录 */
+.capital-tree .tree-node.tree-level-0 > .tree-row > a,
+.capital-tree .tree-node.tree-level-0 > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-1);
+}
+
+/* 二级目录 */
+.capital-tree .tree-node.tree-level-1 > .tree-row > a,
+.capital-tree .tree-node.tree-level-1 > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-2);
+}
+
+/* 手机端目录字号 */
+@media (max-width: 768px) {
+    .capital-tree {
+        --toc-level-1: 16px;
+        --toc-level-2: 15px;
+        --toc-level-3: 14px;
+    }
+}
+
+/* 浮动目录字号 */
+.index-drawer .capital-tree {
+    --toc-level-1: 16px;
+    --toc-level-2: 15px;
+    --toc-level-3: 14px;
+}
+</style><style>
+        html.reading-restoring,
+        html.reading-restored {
+            background-color: #FDFDFD;
+        }
+
+        html.reading-restoring body {
+            opacity: 0;
+        }
+
+        html.reading-restored body {
+            animation: reading-fade-in 150ms ease-in-out;
+        }
+
+        @keyframes reading-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+
+    </style><style>
+.article-body i,.article-body em,.footnote-text i,.footnote-text em{font-style:normal;}
+.article-body h2 .bold-black,.article-body h3 .bold-black,.article-body h4 .bold-black,.article-subtitle .bold-black{color:inherit;font-weight:inherit;}
+.section-block > .small-meta{text-indent:0;margin:0 auto 24px;}
+.signature-meta,.section-block > .signature-meta,.article-source-note,.section-block > .article-source-note{width:fit-content;max-width:min(480px,100%);margin-left:auto;text-indent:0;text-align:left;overflow-wrap:anywhere;}
+.footnote-entry{font-size:16px;line-height:2.1;color:#222;text-align:justify;margin-bottom:50px;}.footnote-entry>p{display:inline;margin:0;}.footnote-entry>p+p{display:block;margin:12px 0 0;}.footnote-entry:last-child{margin-bottom:0;}
+.article-footnotes .bold-black,.footnote-text .bold-black{color:#111111;font-weight:900;}
+@media(max-width:768px){.footnote-entry{font-size:14px;line-height:1.95;margin-bottom:36px;}.section-block > .small-meta{margin-bottom:18px;}}
+</style><style>
+/* 原文分节符号 */
+.section-block > p.original-section-divider {text-align:center;text-indent:0;margin:34px auto;color:#CC0000;font-weight:900;white-space:pre-wrap;}
+@media(max-width:768px){.section-block > p.original-section-divider{margin:26px auto;}}
+</style><style>
+/* 本书原有图表、引文署名与段落分隔 */
+.article-body,.footnote-text{overflow-wrap:anywhere;}
+.article-subtitle .bold-black{color:inherit;font-weight:inherit;}
+.section-block > blockquote.quote-line{margin:42px auto;}
+.quote-line p.quote-signature-center{text-align:center;text-indent:0;}
+.quote-line p.quote-signature-right{text-align:right;text-indent:0;}
+/* === 原文段落分隔：仅保留留白 === */
+.article-body .manuscript-gap {
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+.source-image{text-align:center;margin:24px auto;}.source-image img{max-width:100%;height:auto;}
+@media (max-width: 768px) {
+    .section-block > blockquote.quote-line {
+        margin: 34px auto;
+    }
+
+    .article-body .manuscript-gap {
+        height: 20px;
+    }
+
+    .source-image {
+        margin: 18px auto;
+    }
+}
+</style><style>
+.article-body .source-centered { text-align:center; margin:24px auto; }
+.footnote-text .source-centered {text-align:center; margin:12px auto;}
+.article-body .source-centered > p { text-indent:0; text-align:center; margin:0; }
+@media(max-width:768px){.article-body .source-centered{margin:18px auto;}}
+</style><style>
+/* 《反杜林论》原文公式、续接段及插图 */
+.article-body .section-block > p.source-continuation {text-indent:0;}
+.article-body .section-block > p.source-caption {text-align:center;text-indent:0;margin:14px auto 28px;font-size:16px;}
+.article-body .source-inline-image {display:inline-block;vertical-align:middle;object-fit:contain;max-width:100%;}
+.article-body .source-image img {max-width:100%;height:auto;}
+@media(max-width:768px){.article-body .section-block > p.source-caption{font-size:14px;margin:12px auto 22px;}}
+</style><style>
+/* 《自然辩证法》手稿层次、原文图示及公式 */
+.article-body .section-block > p.nature-indent {text-indent:0;padding-left:4em;}
+.article-body .nature-table .source-table td {white-space:pre-wrap;vertical-align:middle;line-height:1.8;}
+.article-body .nature-table .source-table td .bold-black {color:#111;}
+.article-body .nature-table .source-table td:has(.source-brace-image) {padding:0;}
+.article-body .source-diagram-image {display:block;max-width:100%;height:auto;margin:12px auto;}
+.article-body .quote-line p:has(.source-diagram-image) {text-indent:0;}
+.article-body .capital-part-heading .bold-black,.article-body .section-subsubheading .bold-black {color:inherit;font-weight:inherit;}
+.article-body .capital-part-heading .citation-ref {font-size:.62em;top:-.55em;}
+@media(max-width:768px){.article-body .section-block > p.nature-indent{padding-left:2em;}}
+</style><style>
+/* === 标题注释不参与居中排列 === */
+.heading-note-tail {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.heading-note-slot {
+    display: inline-block;
+    width: 0;
+    overflow: visible;
+    vertical-align: baseline;
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* === 手机端防止标题末尾注释超出屏幕 === */
+@media (max-width: 768px) {
+    .article-body .heading-with-note {
+        padding-left: 1.2em;
+        padding-right: 1.2em;
+    }
+
+    .article-header .heading-with-note {
+        padding-left: 0.5em;
+        padding-right: 0.5em;
+    }
+}
+</style><noscript><style>.capital-tree .tree-children[hidden]{display:block!important}.tree-controls,.tree-toggle{display:none!important}</style></noscript><style>
+/* 旧书专属正文规则（自动保留，需复核） */
+.source-image img,.diagram-table img{max-width:100%;height:auto;}
+.source-centered{text-align:center;text-indent:0!important;margin:12px auto!important;}
+.source-table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
+.source-table caption{white-space:normal;text-align:center;margin-bottom:12px;font-weight:900;color:#111;}
+.source-table .cell-left{text-align:left;}
+.source-table .bold-black{color:#111;}
+.source-table p{font-size:inherit;line-height:inherit;text-indent:0;margin:0;}
+.source-table.statistical-table td,.source-table.statistical-table th{border:1px solid #E9BCBC;}
+.source-table.diagram-table{width:100%;table-layout:fixed;}
+.source-data-block{width:min(860px,100%);margin:24px auto;font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;}
+.footnote-entry .source-table-wrap{margin:16px auto;}
+.footnote-entry .source-table-wrap+p{display:block;}
+.footnote-text .source-table-wrap{margin:12px 0;}
+.footnote-text .source-table{font-size:14px;}
+.footnote-text .source-table p{margin:0;}
+@media (max-width:768px){.source-table{font-size:14px;}}
+@media (max-width:768px){.source-data-block,.footnote-entry{font-size:14px;}}
+@media (max-width:768px){.source-image{margin:18px auto;}}</style><style>
+/* MF upgrade: 明确语义的统一排版 */
+.article-header .article-subtitle,.article-body .section-subtitle {color:#A80000;font-weight:900;text-align:center;}
+.article-body .section-heading,.article-body .section-subheading,.article-body .section-subsubheading,.article-body .capital-part-heading {font-weight:900;text-align:center;}
+.article-body .section-heading :is(b,strong,font,span):not(.citation-ref):not(.heading-note-slot), .article-body .section-subheading :is(b,strong,font,span):not(.citation-ref), .article-body .section-subsubheading :is(b,strong,font,span):not(.citation-ref), .article-body .section-subtitle :is(b,strong,font,span):not(.citation-ref), .article-header .article-subtitle :is(b,strong,font,span):not(.citation-ref), .article-header .article-title :is(b,strong,font,span):not(.citation-ref) {color:inherit;font-weight:inherit;}
+.article-body i,.article-body em,.footnote-text i,.footnote-text em {font-style:normal;}
+.article-body .bold-black,.footnote-text .bold-black {color:#111111;font-weight:900;}
+.article-body .editor-inline-note {display:none;}
+.footnote-text .editor-inline-note {display:block;font-size:inherit;}
+.footnote-text .editor-inline-note *:not(.citation-ref) {font-size:inherit;}
+</style><script>
+        // === 阅读位置恢复前隐藏页面 ===
+        (() => {
+            const root = document.documentElement;
+            const storageKey = "reading-position:" + window.location.pathname;
+
+            try {
+                const savedPosition = localStorage.getItem(storageKey);
+
+                if (
+                    savedPosition !== null &&
+                    Number.isFinite(Number(savedPosition)) &&
+                    Number(savedPosition) > 0 &&
+                    !window.location.hash
+                ) {
+                    root.classList.add("reading-restoring");
+
+                    // 等待原有阅读位置恢复代码执行完成
+                    window.addEventListener("pageshow", () => {
+                        requestAnimationFrame(() => {
+                            root.classList.replace(
+                                "reading-restoring",
+                                "reading-restored"
+                            );
+                        });
+                    }, { once: true });
+                }
+            } catch (error) {}
+        })();
+    </script><meta content="2026-12-03.v1" name="mf-upgrade-version"/></head>
+<body id="top">
+<!-- 左侧目录索引按钮 -->
+
+<!-- 索引菜单遮罩 -->
+
+<!-- 左侧目录索引菜单 -->
+
+<button aria-controls="articleIndexDrawer" aria-expanded="false" aria-label="打开目录索引" class="index-toggle" disabled="" type="button">
+<svg aria-hidden="true" class="index-star" viewbox="-50 -50 100 100">
+<polygon fill="currentColor" points="0,-47 11,-14.5 45,-14.5 17.8,6 28.5,38.5 0,18.5 -28.5,38.5 -17.8,6 -45,-14.5 -11,-14.5" stroke="currentColor" stroke-linejoin="round" stroke-width="5"></polygon>
+</svg>
+</button><div aria-hidden="true" class="index-mask"></div><aside aria-hidden="true" aria-label="目录索引" class="index-drawer" id="articleIndexDrawer" inert="">
+<div class="category-index">
+<h2>
+<span>目录索引</span>
+<em>CONTENTS INDEX</em>
+</h2>
+<div class="index-scroll"><div class="capital-tree"><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#sec-015-1">一</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#sec-015-2">二</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#sec-015-3">三</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#notes">注释</a></div></li></ul></div></div>
+</div>
+</aside><header>
+<a class="logo" href="../classics.html"><span class="star">★</span> 马列毛主义万岁！</a>
+<div class="nav-links">
+<a download="" href="《非批判的批判》.pdf">下载</a>
+</div>
+</header>
+<div class="article-header">
+<h1 class="article-title heading-with-note">非批判的批<span class="heading-note-tail">判<span class="heading-note-slot"><button aria-label="查看注释[103]" class="citation-ref" data-note="103" type="button">[103]</button></span></span></h1>
+<div class="article-subtitle">（评1899年《科学评论》<button aria-label="查看注释[104]" class="citation-ref" data-note="104" type="button">[104]</button>第12期帕·斯克沃尔佐夫先生的论文<br/>《商品拜物教》）<br/>（1900年1—3月）</div>
+<div aria-label="列宁" class="article-author">
+<img alt="列宁签名" class="marx-signature" draggable="false" src="../Unterschrift_Lenins.svg"/>
+</div>
+<div aria-hidden="true" class="article-start-divider">★</div>
+</div>
+<main>
+<div class="article-shell">
+<nav aria-label="目录" class="toc-panel capital-toc"><div class="capital-toc-scroll"><div class="capital-tree"><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#sec-015-1">一</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#sec-015-2">二</a></div></li></ul><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#sec-015-3">三</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#notes">注释</a></div></li></ul></div></div></nav>
+<article class="article-body"><section class="section-block capital-chapter" id="source-015"><p>“丘必特发怒了”<button aria-label="查看注释[105]" class="citation-ref" data-note="105" type="button">[105]</button>……大家早就知道，这种景象是很可笑的，威严的雷神的暴怒实际上只能引人发笑。帕·斯克沃尔佐夫先生再一次证实了这个旧真理，他用了一大堆精选过的“愤怒”词句来攻击我那本论述俄国资本主义国内市场形成过程的书。</p><h2 class="section-heading" id="sec-015-1">一</h2><p>斯克沃尔佐夫先生庄严地教训我说：“要叙述整个过程，就必须说明自己对资本主义生产方式的理解，仅仅求证实现论，是完全不必要的。”为什么在一本专门分析国内市场资料的书中，求证国内市场的理论竟是“不必要的”，这始终是我们这位威严的丘必特先生的秘密，他所谓“说明自己的理解”，“是指”……从《资本论》中摘引一些多半与事情不相干的话。“可以责难作者陷入了<strong class="bold-black">辩证的</strong>〈这是斯克沃尔佐夫先生机智的范例！〉矛盾，即他立意要考察一个问题〈俄国资本主义的<strong class="bold-black">国内</strong>市场是怎样形成的〉，但在<strong class="bold-black">求证</strong>理论之后，却得出这个问题完全不存在的结论。”斯克沃尔佐夫先生非常满意他的这种责难，三番五次地加以重复，看不见或不愿看见这种责难是建立在重大的错误上面的。我在第一章末尾说过：“国内市场问题，<strong class="bold-black">作为同资本主义发展程度问题无关的个别的独立问题</strong>，是完全不存在的。”（第29页）<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-2" type="button">［注］</button>怎么，批判家不同意这一点吗？不，他是同意的，因为他在前一页说我的说法是“对的”。既然如此，那么他为什么要大叫大嚷，力图抛弃我的结论中最重要的部分呢？这也始终是一个秘密。在本书论述理论问题的开头一章末尾，我直截了当地指出了我感兴趣的题目：“关于俄国资本主义国内市场如何形成的问题，就归结为下面的问题：俄国国民经济的各个方面如何发展，并朝什么方向发展？这些方面之间的联系和相互依存关系如何？”（第29页）<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-1" type="button">［注］</button>批判家是否认为这些问题不值得研究呢？不，他宁愿回避我给自己提出的那个题目，而指出了<strong class="bold-black">其他一些题目</strong>，这些题目丘必特命令我必须进行研究。在他看来，必须“叙述农业和工业中用资本主义方式生产的那一部分产品的再生产和流通，也必须叙述农民独立生产者所生产的那一部分产品的再生产和流通……指出它们之间的关系，即指出上述每一个社会劳动部门中不变资本、可变资本和剩余价值的大小”（第2278页）。要知道这不过是一句响亮而毫无内容的空话！在叙述农业中用资本主义方式生产的产品的再生产和流通以前，必须首先弄清楚农业究竟<strong class="bold-black">如何</strong>变为资本主义农业并变到<strong class="bold-black">什么程度</strong>，是在农民那里还是在地主那里，是在这一区域还是在那一区域等等。不弄清楚这一点（我在自己的书中也就要弄清这一点），斯克沃尔佐夫先生所鼓吹的叙述就仍然是些陈词滥调。在谈论工业中用资本主义方式生产的那一部分产品之前，必须首先弄清俄国究竟是什么样的工业在变为资本主义工业并变到什么程度。我整理手工工业一类的资料，也就是想弄清这一点；威严的批判家对这一切庄严地闭口不谈，而极其郑重地要我踏步不前，要我空谈关于资本主义工业的毫无内容的老调！俄国究竟什么样的农民算是“独立生产者”的问题，也需要切实加以研究，我在自己的书中也正是打算进行这种研究。如果斯克沃尔佐夫先生思考一下这个问题，他就不会这样胡说八道，说什么可以毫不犹豫地把不变资本、可变资本和剩余价值这些范畴搬到“农民独立生产者”经济上面去。一句话，只有<strong class="bold-black">在</strong>弄清了我指出的问题<strong class="bold-black">以后</strong>，研究斯克沃尔佐夫先生所提出的题目才有可能。在修正我的问题提法的幌子下，威严的批判家后退了，从分析具体的和有历史特点的现实，后退到简单地抄录马克思的话。</p><p>此外，决不能对帕·斯克沃尔佐夫先生以下的攻击不置一词，这个攻击最能说明我们这位批判家的手法。桑巴特教授指出（帕·斯克沃尔佐夫先生说），德国的输出落后于德国工业的发展。帕·斯克沃尔佐夫先生解释道：“这些资料恰好证实了我对市场的理解。”这岂不是很妙吗？斯克沃尔佐夫先生的议论证明了一句名言：风马牛不相及。人们争论实现论，而资本主义却和农奴制一样靠剩余劳动生存！如果这种举世无双的攻击再加上一些威严的吆喝，我们就会看到斯克沃尔佐夫先生“批判”的全貌了。</p><p>但是，让读者自己去判断吧：在第2279页和第2280页中，帕·斯克沃尔佐夫先生为了说明我的“不理解”，从第1章的几个地方摘录了一些话，抓住个别词句中的个别字眼，大叫大嚷说：“<strong class="bold-black">找到，交换，国内市场的</strong>理论，<strong class="bold-black">找到替换物</strong>，最后是<strong class="bold-black">补偿</strong>！我不认为这种定义的确切性会证明伊林先生对马克思‘出色的’实现论有清楚的理解！？”其实这种批判和车尔尼雪夫斯基曾经嘲笑过的“批判”一模一样；有人拿起一本《乞乞科夫奇遇记》，开始“批判”道：“嚏—嚏—科夫，啊嚏，啊嚏……啊，真可笑！找到，交换……我不认为这是清楚的……”<button aria-label="查看注释[106]" class="citation-ref" data-note="106" type="button">[106]</button>啊，这是多么毁灭性的批判！</p><p>我在本书第14页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-4" type="button">［注］</button>中说过：按实物形式划分产品，在分析单个资本的生产时，并不必要，但是在分析社会资本的再生产时，是绝对必要的，因为在后一种场合（也只有在后一种场合）所谈的正是产品实物形式的补偿。斯克沃尔佐夫先生硬说我“不理解”马克思，对我的“自由翻译”作了严厉的判决，认为“必须详细地引证《资本论》”（其实引文中所讲的正是我说明过的），猛烈攻击我的这样几句话：“现在”，即在分析社会资本而不是单个资本的再生产时，“问题正在于：工人和资本家从哪里获得自己的消费品？资本家从哪里获得生产资料？生产出来的产品怎样满足这些需求和怎样使扩大生产成为可能？”斯克沃尔佐夫先生把这段话用黑体标出，然后写道：“在我用了黑体的地方，实际上是伊林先生的实现论，而不是马克思的实现论，这种理论和马克思的任何理论都毫无共同之处。”（第2282页）话说得好厉害！但是我们看看论据是什么。论据当然就是从马克思那里引证来的话，其中有这样几句：“他直接摆出〈原文如此！〉<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-3" type="button">［注］</button>的问题是这样的：在生产中消耗的资本怎样按其价值由每年的产品来代替，这种代替的运动怎样同资本家对剩余价值的消费和工人对工资的消费交织在一起？”结论是：“我认为这已充分表明，伊林先生拿来冒充马克思理论的实现论和马克思的分析毫无共同之处”等等。我只想再问一句：这岂不是很妙吗？我所说的和马克思的引文中所说的，究竟有什么差别呢？这始终是威严的批判家的秘密。只有一点是清楚的：我的致命罪过在于“自由翻译”，或者也许象斯克沃尔佐夫先生在该文另一个地方所说的（第2287页），在于我用“自己的话”叙述马克思。只要稍微想一想吧！用“自己的话”叙述马克思！“真正的”马克思主义在于背诵和引证《资本论》，不管恰当不恰当……就象尼古拉·—逊先生所干的那样。</p><p>这里有一个例子可以证实我的后一种意见。我说过，资本主义“只是广泛发展了的商品流通的结果”，在另一地方又说过，“资本主义是商品生产发展的一个阶段，在这个阶段劳动力也变成了商品”。威严的丘必特大发雷霆说，“在什么条件下才出现资本主义……这是每一个稍微识几个字的读者都知道的”（原文如此！），此外，他还说了“伊林先生的资产阶级眼界”以及其他一些使发怒的斯克沃尔佐夫先生的论战增色的妙语。接着就从马克思那里引证了两段话：第一段讲的正是我所讲过的（劳动力的买卖是资本主义生产的基本条件）；第二段讲的是流通方式产生于生产的社会性质，而不是相反（《资本论》第2卷第93页）<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-6" type="button">［注］</button>。斯克沃尔佐夫先生以为他用这最后一段话彻底驳倒了他的论敌。事实上，他用别的问题偷换了我提出的问题，从而证明了他引证不当的本领。我在被指责的地方讲的是什么呢？讲的是资本主义是商品流通的结果，也就是资本主义生产和商品流通的历史相互关系。而从《资本论》第2卷（专门论述资本流通问题的一卷）引证的一段话讲的是什么呢？是资本主义生产和资本主义流通的关系；马克思在这个地方（第2卷第93页）<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-5" type="button">［注］</button>反对经济学家们把自然经济、货币经济和信用经济作为社会生产运动的三种典型的经济形式对立起来；马克思说，这是不对的，因为货币经济和信用经济只表现了资本主义生产不同发展阶段所固有的流通方式，马克思并在最后批评了<strong class="bold-black">这些经济学家</strong>的“资产阶级眼界”。斯克沃尔佐夫先生认为，“真正的”马克思主义就是要抓住马克思的最后一句话，反复重述，即使是反对一个没有想谈自然经济、货币经济和信用经济相互关系的论敌，也要这样做。我们让读者自己判断一下：这里究竟是谁“不理解”，哪一种书刊才会有这类攻击。在一阵威严的吆喝声中，斯克沃尔佐夫先生不仅使出了“偷换的一手”，而且完全回避了资本主义生产和商品流通的相互关系问题。这是一个很重要的问题，我在我的书中反复讲过很多次，着重指出了商业资本的历史作用，认为它是资本主义生产的先行者。斯克沃尔佐夫先生对于这一点似乎一点也不反对（从他对这一点避而不谈来判断）。既然如此，那么他针对我的资本主义是商品流通的结果这种说法发出的叫嚣，究竟有什么意思呢？难道商业资本不是表现商业的发展，即没有资本主义生产的商品流通的发展吗？这些问题又始终是发怒的丘必特的秘密。</p><p>为了结束斯克沃尔佐夫先生对我那本书的理论部分的“批判”，我还要考察几处《商品拜物教》一文中满篇都是的威严吆喝和重大错误。</p><p>我在书中说：“资本主义国家必须有国外市场，取决于……资本主义只是超出国家界限的广阔发展的商品<strong class="bold-black">流通</strong>的结果。因此，没有对外贸易的资本主义国家是不能设想的，而且也没有这样的国家。正如读者所看到的，这个原因是有历史特性的。”（第26页）<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-7" type="button">［注］</button>威严的丘必特“批判”说：“我这个读者并没有看出这个原因有历史特性。这种言论完全没有根据”（第2284页）等等。既然商品流通是资本主义的必然的历史的先行者，那么“这个原因有历史特性”难道还需要说明吗？</p><p>对抽象的资本主义理论来说，只存在发达的和完全形成了的资本主义，而资本主义起源的问题是略去不提的。</p><p>“伊林先生……为了在资本主义社会中实现产品……而求助于国外市场。”（第2286页）对于读过我的《评论集》和《俄国资本主义的发展》的读者，我就用不着说明这又是用上述手法玩弄的把戏了。这里从马克思那里引证的话是：“……对外贸易仅仅是以使用形式或实物形式不同的物品来替换本国的物品……”<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-8" type="button">［注］</button>结论是：“每一个识字的人，除了那些批判地思维的人，都会懂得：马克思所讲的和伊林先生的理论正好是相反的，在国外市场上用不着找到‘销售的那部分产品的等价物’，即‘能够替换销售部分产品的另一部分资本主义产品’。”（第2284页）啊，高明的斯克沃尔佐夫先生！</p><p>“伊林先生撇开资本主义社会的重大特点不谈，因而把它变为有计划的生产（各个生产部门发展的比例性无疑就是生产的计划性），最后在国内顺利地实现了同一数量的产品。”（第2286页）“批判家”的这种新手法，就是把似乎资本主义能保证经常的比例性这个思想硬加在我的头上。经常的、自觉保持的比例性也许确实是计划性，但这不是“只是从一系列经常波动中得出的平均数”的那种比例性了（我在斯克沃尔佐夫先生引证的地方所说的正是这一点）。我坦率地说：比例性（或适应）是理论上“<strong class="bold-black">假定</strong>”的，事实上它“<strong class="bold-black">经常遭到破坏</strong>”，要使一种资本分配由另一种资本分配代替而造成比例性，就“<strong class="bold-black">必须经过危机</strong>”（所有用了黑体的字，都在斯克沃尔佐夫先生引证的第26页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-9" type="button">［注］</button>上）。批判家引证论敌说资本主义<strong class="bold-black">必须经过危机</strong>来建立<strong class="bold-black">经常遭到破坏的</strong>比例性的那一页和那一节，却硬说这个论敌把资本主义变为有计划的生产，试问，对于这样的批判家，该作何感想呢？？</p><h2 class="section-heading" id="sec-015-2">二</h2><p>现在我们谈谈斯克沃尔佐夫先生文章的第二部分，这一部分是专门批判我那本书中引证和分析的实际资料的。在这里，在斯克沃尔佐夫先生专门研究的问题范围内，我们是否能够遇到一些稍微严肃的批判呢？</p><p>社会分工是商品经济的基础和国内市场建立的基本过程，——斯克沃尔佐夫先生引证我的话说，“而单纯的‘分工’，大概不是社会分工，是工场手工业的基础……”批判家这样“滥用讽刺”，暴露了自己连社会分工和作坊内分工的起码差别都不懂：第一种分工造成（在商品经济情况下，——这是我直截了当地指出的条件，所以斯克沃尔佐夫先生提到印度公社的分工，是和这位作者从马克思那里引证毫不相干的词句的可悲缺点有关）单独的商品生产者，他们独立地和互不依赖地生产各种用以交换的产品。第二种分工并不改变生产者和社会的关系，只改变他们在作坊中的地位。根据这个原因，就我的判断，马克思也有时讲“社会分工”<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-10" type="button">［注］</button>，有时只讲分工。如果斯克沃尔佐夫先生有不同的看法，那他应该阐述和说明自己的意见，但不应该发出威严而无谓的责难。</p><blockquote class="quote-line"><p>“分工决不是工场手工业的显著标志，因为工厂中也存在着分工。”</p></blockquote><p>很好，斯克沃尔佐夫先生！但是难道我只拿这个标志来区分工厂和工场手工业吗？如果批判家愿意稍微认真地分析一下我对“工场手工业的显著标志”（这个问题很有意义，决不象乍一看去那样简单）的理解是否正确，那么他能够闭口不谈我在同一节中所说的一段话吗？在那里我直截了当地说：“马克思所认为的工场手工业这一概念的基本标志，我们在其他地方已经（《评论集》第179页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-12" type="button">［注］</button>）列举过了。”（第297页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-11" type="button">［注］</button>脚注1）在《评论集》中，分工只是作为许多标志中的一个标志提到的。因此，读了斯克沃尔佐夫先生的文章，对于我的观点，只能得到完全歪曲的概念，而对于批判家自己的观点，却根本得不到任何概念。</p><p>其次。我在那本书中把许多所谓“手工”业列入俄国资本主义工场手工业阶段，如果我没有弄错的话，<strong class="bold-black">还是一个创举</strong>；我自然决不认为这个问题已经完全解决了（特别是因为我是从某种专门的观点去研究它的）。因此，我预先就期待别人对我的观点提出批评，我有更充分的理由和更大的兴趣这样做，因为俄国的某些马克思主义者已经发表了一些不同的见解（见《俄国资本主义的发展》第437页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-13" type="button">［注］</button>脚注）。帕·斯克沃尔佐夫先生是怎样对待这个问题的呢？他的“批判”就其简短而威严来说，完全可以说是一种高明的教训：不能限于“机械地开列某一生产部门在某些年度的雇佣工人数目和生产总额”（第2278页）。如果这个教训不是指我书中专门论述工厂统计问题的那一部分（斯克沃尔佐夫先生对这一点只字未提），那么它一定是指论工场手工业的那一章，因为这一章多半都是实际资料。怎样才能做到不用这些资料也能解决问题，这个秘密威严的批判家并没有揭示出来，因此我要继续坚持下列意见：宁肯被人指责叙述枯燥，也不愿使读者认为我的观点是根据对《资本论》的“引证”，而不是根据对俄国资料的研究。既然斯克沃尔佐夫先生认为我的计算是“机械地”开列，那是不是说，他认为我在第6章后半部根据这些资料所作的并且在第7章第12节重复过的结论是错误的？是不是说，他不同意这些资料表明了以（1）技术、（2）经济和（3）文化的特殊结构为特征的特殊的手工业结构？威严的丘必特在他的“批判”中对这一点没有说出只言片语，这个“批判”除去恶狠狠的吆喝，毫无内容可言。这未免不足吧，可敬的斯克沃尔佐夫先生！</p><p>现在我们谈谈农民的赋税在商品经济发展中的作用问题。我说过：赋税过去是交换发展的一个重要因素，但是现在商品经济已经站稳了脚根，赋税的这种意义就“远远地退居次要地位”。斯克沃尔佐夫先生对于这一点大肆攻击，使用了一大堆可怜又可怕的词句，如“商品拜物教”、把一切结合起来、“万能”、商品生产的威力等等，但是，唉！有力的词句只不过掩饰威严的批判家无力推翻我所作出的结论。斯克沃尔佐夫先生写道：“甚至伊林先生在许多方面与之相似的考茨基先生”……（不幸的“考茨基先生”竟和“商品拜物主义者”“相似”，这就表明他完全不懂《资本论》并且同被“资产阶级眼界”压服的伊林先生相似了！他挨了“真正的”马克思主义者的一拳能不能恢复过来呢？）……“他也说：农民的实物税变为货币税，提高了农民对货币的需要。”（第2288页）好极了，威严的批判家先生，但这同<strong class="bold-black">在农民的货币支出中</strong>，赋税同其他各种需要的支出比较起来起了什么作用这个问题毫不相干。<strong class="bold-black">这个</strong>问题考茨基并<strong class="bold-black">没有触及</strong>，斯克沃尔佐夫先生再次显露出引证不当的卓越才能。斯克沃尔佐夫先生提出的第二个反驳是：“这个甚至根据家庭收支资料都不能解释的基本问题可以归结为：无马户从哪里拿25个卢布去交税”（斯克沃尔佐夫先生把货币支出的25％，即100个卢布中的25个卢布，干脆改为25个卢布！），“有马户又从哪里拿10个卢布去交税？——决不能归结为：在农民全部货币支出中，赋税占收入〈？〉多大比重”。（第2290页）我劝斯克沃尔佐夫先生去领取优秀发明的专利证吧，因为他发明了一个根本消灭论敌的最新最容易的“科学批判”方法。您的论敌在一本数百页的书里的一页上顺便提出了赋税支出在全部货币支出中所占的比重问题；您只要把这个地方引一下，把<strong class="bold-black">别的</strong>问题悄悄加在论敌头上，您就能够辉煌地证明论敌是“商品拜物主义者”，这个无赖竟没有想到没有马的贫苦农民从哪里去拿25个卢布！其次，您对该书谈赋税同收入的比例、收入的构成和来源的其他几页可以撇开不谈，这样还证明了论敌的“资产阶级眼界”。真的，去领个专利证吧，斯克沃尔佐夫先生！</p><p>下面还有斯克沃尔佐夫先生怎样利用这种发明的一个例子。我要请读者注意：这种“科学批判”的法宝是独一无二的。</p><p>问题还是发生在谈关于农民赋税问题的家庭收支资料的第101页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-16" type="button">［注］</button>上。我指出了赋税在农民的货币支出中的作用之后继续说：“如果我们谈的不是赋税在交换发展中的作用，而是赋税同收入的比例，那么我们可以看到，这种比例是极高的。改革前时代的传统如何沉重地压在现在的农民身上，这可以从现存的赋税吞掉了小农甚至有份地的雇农总支出的1/7这一点极明显地看出来。除此以外，赋税在村社内部的分配也是极不均衡的：农民愈富裕，则赋税在其总支出中所占的比例就愈小。无马户所纳的税同自己的收入比较起来，几乎是多马户的3倍（见上面的支出分配表）……”每一个读者，只要稍微留心一下他所读的书，自然就会产生下列问题：既然家庭收支表包括的不仅是不同村社的农户，而且甚至是不同县份的农户，那我为什么要说村社内部的赋税分配呢？也许这里分配的不均衡是偶然的，也许这种不均衡是由于不同县份或不同村社（这些县份或村社的农户被用来编制典型的家庭收支表）的每俄亩份地的课税不同？为了消除这种不可避免的不同意见，我在上面那段话后面，紧接着就解释说：“……<strong class="bold-black">我们所以说村社内部的赋税分配，是因为如果按每俄亩份地计算各种赋税额，那么它们差不多是均衡的</strong>……”如果批判家想核实这几句话，那他只要把第96页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-15" type="button">［注］</button>的表（每一农户的各种赋税额）与第102页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-14" type="button">［注］</button>的表（每一农户的份地数量）对照一下，就会很容易地相信：的确，根据家庭收支资料看来，虽然这些有家庭收支表的农户属于不同村社甚至不同县份，但每一俄亩份地的各种赋税额<strong class="bold-black">差不多</strong>是均衡的。</p><p>现在大家来欣赏一下批判家先生是<strong class="bold-black">用什么手法</strong>来消灭自己论敌的。他抓住我用了黑体的关于计算每一俄亩份地的税额的几句话；<strong class="bold-black">没有注意到</strong>（原文如此！）这几句话<strong class="bold-black">仅仅同家庭收支资料</strong>有关；硬说这几句话的意思是每俄亩份地的税额在全体俄国农民中差不多是均衡的，他根据这个“结论”得意洋洋地谴责我不熟悉地方自治局的统计出版物，并且举出两个表来证明一个（众人皆知的）事实，即在不同的村社、乡、县份内，每俄亩份地的税额是远远不均衡的。耍完这套把戏之后，批判家还补充道：“实际上，在一个得到同样面积份地的村社内部，税额不是差不多均衡，而是完全均衡。全部问题在于：伊林先生不知道他自己谈的是什么样的村社。为了结束伊林先生滥用地方自治局统计资料的情况”等等……（第2292页）我非常想知道，在科学书刊中能不能找到这类批评的另一个例子。</p><p>了解了斯克沃尔佐夫先生用来“证明”我引用的家庭收支资料完全“无用”的手法之后，看来我们可以不提批判家用来对使用家庭收支资料本身表示不满的那些有力的（和无力的）词句了。斯克沃尔佐夫先生要求提供<strong class="bold-black">大量的</strong>家庭收支资料，他大概又要说一些不相干的话，因为我使用的记述<strong class="bold-black">具体</strong>农户的材料，从来<strong class="bold-black">不是而且也不可能是</strong>大量的。有关具体农户家庭收支情况的文献，我在被批判的那一节一开头就已指出，如果批判家能够补充或修正我所指出的东西，那我自然只有感谢他。但是斯克沃尔佐夫先生善于“批判”，而不涉及问题的本质！我曾经打算根据家庭收支资料和“大量资料”，把没有马的和有一匹马的农户的家庭人口、播种面积、租地数量和牲畜头数的平均数作一比较，来证明家庭收支表的典型性（我的书第102页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-17" type="button">［注］</button>），而威严的批判家把这种打算简单地称为“怪事”。什么原因，不知道。也许和一位“批判家”认为乞乞科夫这几个字很可笑的原因是一样的吧？家庭收支表“不是典型的，因为粮食的秋卖春买在沃罗涅日省很少见到，至于在整个俄国”，这种出卖粮食似乎已被尼古·—逊先生证明了。（第2291页）无怪乎伟大的灵魂是互相了解的这句话说得对：“真正的”马克思主义者帕维尔·斯克沃尔佐夫先生，在看到“真正的”马克思主义者尼古拉·—逊先生的论断同地方自治局统计资料之间有矛盾的时候，解决问题毫不含糊，一口咬定是资料不典型，而不是尼古·—逊先生的话不对或太一般。其次，粮食的秋卖春买问题，和我在分析这个问题时完全没有使用过的家庭收支表是否典型的争论，究竟有什么关系呢？</p><h2 class="section-heading" id="sec-015-3">三</h2><p>在对偷换手法作了一番费力不讨好的说明以后，终于令人愉快地见到了一个切实的反驳，尽管这个反驳也是用斯克沃尔佐夫先生显然认为极有说服力的威严吆喝（“拜物教”，“完全不理解”）表述的，尽管关于批判家自己的观点，我们很少看到直接的叙述，而更多要靠推测。斯克沃尔佐夫先生说得非常对，我的观点“象一根红线贯穿着全部著作”。</p><p>为了更鲜明地刻画出我们的意见分歧，我要把表达两个对立观点的极端说法对比一下。斯克沃尔佐夫先生大概认为（这至少可以从他的反驳中看出），农民在解放时得到的土地愈少，为此而付出的钱愈多，俄国资本主义的发展就愈迅速。我认为正相反，<strong class="bold-black">农民在解放时得到的土地愈多，为此而付出的钱愈少，俄国资本主义的发展就愈迅速、愈广泛、愈自由</strong>，人民的生活水平也就愈高，国内市场就愈大，生产中采用机器就愈迅速，总之，俄国的经济发展就会同美国的经济发展愈相似。我只指出两个我认为可以证明上述意见是正确的情况：（1）由于地少税重，在我国很大一部分地区，地主经济中的工役制度有所发展，这是农奴制的直接残余<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-18" type="button">［注］</button>，而根本不是资本主义；（2）在我国边疆地区，农奴制根本不存在或者最薄弱，农民受地少、服工役和税重的痛苦最少，那里的农业资本主义也最发达。为了分析“从一种社会形态转到另一种社会形态”的条件，就必须作这样的对比，而斯克沃尔佐夫先生却如此威严而又毫无根据地指责我忽视了这些条件。</p><p>斯克沃尔佐夫先生对我国农民经济中发生的经济过程的陈腐透顶的观点，在他关于移民和关于资本主义破坏了中世纪壁垒的言论中也暴露了出来。我把帕维尔·斯克沃尔佐夫先生同尼古拉·—逊先生作了对照，难道不对吗？他们两人都用一些反对“重视”移民观点的极其简单和一味否定的指责来“解决”移民问题。但是要知道，这种结论只对那些满足于完全抽象的……陈词滥调的最原始的……即“真正的”马克思主义才是适用的。“重视”移民是什么意思呢？如果从本来意义上理解这几个字，那么一个头脑健全、神志清醒的经济学家难道会<strong class="bold-black">不重视</strong>每年的移民吗？如果从<strong class="bold-black">资本主义</strong>这个特殊意义上理解这几个字，那么第一，斯克沃尔佐夫先生曲解了我的意思，因为在他所引证的地方我讲的正好相反。第二，一个认为自己的任务是研究俄国的经济结构和经济发展的特点（而不仅是详细引证并且往往是胡乱引证马克思的话）的经济学家，一定要提出这样的问题：移民在俄国究竟发生什么影响？我没有专门研究这个问题，但我在斯克沃尔佐夫先生指出的地方说过，我关于农民分化问题的结论是和古尔维奇先生的结论完全一致的。<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-20" type="button">［注］</button>此外，我在该书其他地方也不止一次地谈到过移民问题。也许我这个观点不对，但是斯克沃尔佐夫先生根本没有提出任何修改或补充，完全用威严的吆喝掩盖问题的本质。其次，我的话使斯克沃尔佐夫先生据以断定，“商品拜物主义者现在相信自己物神的创造奇迹的力量了”（原文如此！！）。这真是可以说“消灭了”！然而，最尊贵的批判家先生，您是不是否定我的看法呢？为什么不把您们的<strong class="bold-black">真正</strong>看法告诉人们，不去分析<strong class="bold-black">哪怕一</strong>个县的资料呢？要知道这对于专门研究地方自治局统计资料的人是理所当然的！我还要保留这个意见，不管斯克沃尔佐夫先生使用怎样骗人的字眼（拜物教，创造奇迹的力量），而这些字眼是能把所有的人都吓住的，这一点谁会怀疑呢？<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-19" type="button">［注］</button></p><p>最后一个问题，这是可以同斯克沃尔佐夫先生谈谈事情的本质的一个问题，也就是关于农民的地方自治局统计资料的分类问题。斯克沃尔佐夫先生专门研究过地方自治局的统计，如果我们没有弄错的话，现在也还在研究，因此，我们可以期待他发表一些以事实为根据的意见来阐明这个争论不休和极有价值的问题。我说过：“我们一开始就驳斥了按份地的分类法，而一律采用按殷实程度（按役畜；按播种面积）的分类法”；其次，我还指出：在我国地方自治局统计中极为通用的按份地分类法是完全不中用的，因为实际生活破坏了（村社内部）份地的平均占有，这只要回想一下出租份地、抛弃份地、购买和租种土地、工商企业和雇佣劳动同农业结合这样一些人所共知的不容争辩的事实就够了。“经济统计必须把<strong class="bold-black">经营的规模和类型</strong>作为分类的根据。”（第60页）<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-21" type="button">［注］</button>斯克沃尔佐夫先生的“批判”如下：“伊林先生不满意农民统计资料的按份地分类法。统计资料的分类法有两种〈原文如此！〉。一种是历史的分类法，这种分类法把每个纳税人拥有同一数量份地的村社〈！〉汇总为一个整体；另一种是事实的分类法，这种分类法把具有同一数量份地的农户汇总为一个整体，不管这些农户属于什么样的村社。历史的分类法所以重要，是因为它清楚地表明了农民是在什么样的条件下完成了从农奴制社会到资本主义社会的过渡……”表明了上面也探讨过的这个题目的其他论点……“伊林先生提出的分类法完全搞乱了对我国农民从一种社会形态向另一种社会形态过渡的条件的历史理解。伊林先生的提议倒适用于手工业调查〈原文如此！〉，象德国所做的那样。”（第2289页）这就是斯克沃尔佐夫先生对他的专业对象和想“引证”马克思而又无法引证的问题进行的典型的批判。试问：这些关于<strong class="bold-black">村社</strong>的“历史”分类法的议论，同我说的<strong class="bold-black">按户</strong>资料分类法有什么相干呢？现代按户资料分类法用什么奇妙的手段可以“完全搞乱”早已查明的关于村社的历史资料呢？要知道，斯克沃尔佐夫先生只是就他<strong class="bold-black">背弃历史</strong>来说，才有权在这个问题上使用“历史的”这个字眼，因为如果按每个纳税人份地数量进行的村社分类法是属于40年前的历史，那么在我们眼前日益迅速发生的事情也都是历史了。其次，完全不能解释的是，既然任何人都知道<strong class="bold-black">有许多分类法</strong>，有按播种面积、按役畜、按劳力、按雇工、按房产以及其他等等的分类法，那么一位研究地方自治局统计并总是以预言家口吻谈一切事物的人，又怎么能写出“分类法有两种”（按份地的村社分类法和按份地的农户分类法）呢？既然争论的问题正在于<strong class="bold-black">按份地的分类法是不是事实的分类法</strong>，斯克沃尔佐夫先生怎么能这样武断和<strong class="bold-black">毫无理由地</strong>宣称只有按份地的分类法才是“事实的”分类法呢？我根据许多县份的情况指出：各农户之间的份地分配直到现在比较起来还是十分“平均”的（在不同县份或各类县份，20％的富裕户，占人口26—30％，占份地29—36％），而产业、役畜、播种面积、改良农具等等<strong class="bold-black">事实的</strong>经济指标的分配，各地毫无例外地都<strong class="bold-black">非常不</strong>平均。斯克沃尔佐夫先生只是想方设法来批判甚至摧毁我的论点，但一句话也没有触及问题的本质。</p><p>当然，我不是一个统计学专家，一点也不妄想去解决分类问题。但是我认为，对于地方自治局统计的基本问题（而按户调查资料的分类方法问题，象我在斯克沃尔佐夫先生引证的地方指出的，正是一个基本问题），有权利甚至有义务讲话的，决不只是一些地方自治局的统计学家，而且还有一切经济学家。不能设想，一个研究俄国实际经济情况的经济学家能够不使用地方自治局的统计资料，因此，如果地方自治局的统计和经济学家的工作各走各的路，那么它们两者都不能获得满意的结果。按份地的分类法<strong class="bold-black">不是</strong>令人满意的事实的分类法，这一点地方自治局的统计学家们自己也部分地承认了，他们提供了一些按役畜和按播种面积的分类法，这些方法我在自己的书里也采用了。正是在现在，当几乎所有的马克思主义者都特别强调问题的重要性而其他派别的经济学家们也都不否认的时候，重新探讨这个问题就特别必要了。然而斯克沃尔佐夫先生不是去进行批判，而是发表下面那种冠冕堂皇但是毫无内容的言论：“需要汇总对农民经济的生产和再生产进行详细计算的地方自治局汇编，以便每个想要的人都可以拿到这么一本汇编，来检查伊林先生、波斯特尼柯夫和古尔维奇的‘结论’。”（第2292页）是的，当然“需要汇总”，但是要使这些话不流于空谈，要使汇总真正能够回答现代俄国经济制度和这个制度的演进所提出的主要问题，就必须提出和全面讨论关于汇总方法的基本问题，而且这种讨论一定要在整个著作界进行，而不能仅仅在地方自治局的统计学家们中间进行，尤其是不能在某个地方自治机关统计局的四壁之内进行。这个问题我在自己书里已经提出来了，并且试图加以解决。至于解决得是否正确，当然不由我来判断，不过我有权利作出如下结论：不管斯克沃尔佐夫先生怎样威严，但是他对这个问题什么话也没有说出来，而是毫无理由地维护常规惯例，维护1885年就已经陈腐了的观点（见《俄国资本主义的发展》第58页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-22" type="button">［注］</button>脚注2，在那里，我引证了瓦·沃·先生《新型的地方统计出版物》一文，他在文中承认：“必须使数字资料不是同村或村社这种形形色色农民经济类别的聚合体联系起来，而是同这些类别本身联系起来”，我并且提出了一个问题：为什么瓦·沃·先生一次也没有使用过关于这些形形色色类别的资料呢？）。</p><p>最后简单谈一谈“正统思想”，这样做不会是多余的，因为帕·斯克沃尔佐夫先生扮演了“真正的”马克思主义者的角色，这样，尽可能准确地明确我自己的立场（如果可以这样说的话）就成为迫不及待的事情了。我一点也不想把波·阿维洛夫先生同斯克沃尔佐夫先生相提并论，不过我觉得有必要谈谈前者在同一期《科学评论》上发表的一篇文章中的一个地方。波·阿维洛夫先生在附言的末尾说道：“伊林先生拥护‘正统思想’。不过我觉得对于正统思想，<strong class="bold-black">也就是单纯地解释马克思</strong>，还有许多地方……”（第2308页）我认为我用了黑体的那几个字大概是笔误，因为我完全肯定地说过，我所说的<strong class="bold-black">正统思想决不是指单纯地解释马克思</strong>。正是在波·阿维洛夫先生所谈的那篇文章里，在“算了吧，还是让我们留‘在正统思想的标志下面’吧！”这句话之后，紧接着就说：“我们决不相信：正统思想容许把任何东西奉为信仰，正统思想排斥批判的改造和进一步的发展，正统思想容许用抽象公式掩盖历史问题。如果有正统派的学生犯了这种确实严重的错误，那么责任完全是在这些学生身上，而绝不能归罪于性质正好与此相反的正统思想。”（1899年《科学评论》第8期第1579页<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-26" type="button">［注］</button>）可见我直截了当地说过：把某种东西奉为信仰，排斥批判的改造和发展，是严重的错误，然而要改造和发展，“单纯地解释”显然是不够的。拥护所谓“新的批判潮流”的马克思主义者和拥护所谓“正统思想”的马克思主义者之间的意见分歧在于：两者是想在<strong class="bold-black">不同的方向</strong>上改造和发展马克思主义。一派想始终做彻底的马克思主义者，根据改变了的条件和各国当地的特点来发展马克思主义的基本原理，进一步研究马克思的辩证唯物主义和政治经济学理论；另一派想抛弃马克思学说中若干相当重要的方面，例如，在哲学上不是站在辩证唯物主义方面，而是站在新康德主义<button aria-label="查看注释[107]" class="citation-ref" data-note="107" type="button">[107]</button>方面，在政治经济学上是站在那些硬说马克思的某些学说“有片面性”的人们方面，等等。第一种人因此指责第二种人是折中主义，在我看来，这种指责是完全有根据的。第二种人称第一种人为“正统派”，使用这个用语时决不能忘记，这个用语是论敌在论战中提出来的，“正统派”并不拒绝一般批判，而只是拒绝折中主义者的“批判”（这些人所以有权利称为“批判”的拥护者，只是因为在哲学史上康德及其信徒的学说都被称为“批判主义”、“批判哲学”）。在同一篇文章中，我还提到了一些著作家（第1569页脚注和第1570页脚注<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-25" type="button">［注］</button>）。在我看来，他们是彻底地完整地而不是折中主义地发展马克思主义的代表人物，他们对这种发展的贡献，不论在哲学方面，在政治经济学方面或者在历史和政治方面，都比桑巴特或施塔姆勒<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-24" type="button">［注］</button>要大得不可比拟，但是许多人现在认为简单地重复这两个人的折中主义观点是一大进步。我未必用得着再来说明：折中主义派的代表人物目前已经集结在爱·伯恩施坦周围。关于我自己的“正统思想”问题，我只简短地谈这几点意见，一则因为这和我论文的主题没有直接关系，二则因为我没有可能详尽地发挥第一种人的观点，只能请有兴趣的人去查看德国书刊。在这个问题上，俄国人的争论不过是德国人的争论的反应，不知道德国人的争论，就不能对争论的本质获得十分确切的认识。<button aria-label="查看注释［注］" class="citation-ref" data-note="inline-23" type="button">［注］</button></p><p class="article-source-note">载于1900年5月和6月《科学评论》杂志第5期和第6期<br/>译自《列宁全集》俄文第5版第3卷第611—636页<br/></p></section><section class="article-footnotes" id="notes"><h2>注释：</h2><div class="footnote-entry" data-note-key="103" id="note-103"><span class="note-number">[103]</span> <p>《非批判的批判》一文是列宁对合法马克思主义者帕·尼·斯克沃尔佐夫恶意攻击《俄国资本主义的发展》一书所作的答复。列宁于1900年1月他的流放期将满的时候在舒申斯克村开始写这篇文章，而于1900年3月从流放地返回后写完。文章刊登在1900年5月和6月《科学评论》杂志上。它是列宁出国以前在俄国合法刊物上发表的最后一篇文章。——563。</p></div><div class="footnote-entry" data-note-key="104" id="note-104"><span class="note-number">[104]</span> <p>《科学评论》杂志（《Научное　Обозрение》）是俄国科学杂志（1903年起是一般文学杂志）。1894—1904年在彼得堡出版。开始为周刊，后改为月刊。杂志刊登各派政论家和科学家的文章，1900年曾把列宁列入撰稿人名单。它曾发表过列宁的《市场理论问题述评》（1898年）、《再论实现论问题》（1899年）、《非批判的批判》（1900年）等著作。——563。</p></div><div class="footnote-entry" data-note-key="105" id="note-105"><span class="note-number">[105]</span> <p>丘必特是罗马神话中最高的天神和司风雨雷电之神，相当于希腊神话中的宙斯。在俄语中，丘必特这个词也用来比喻自高自大、目空一切的人。——563。</p></div><div class="footnote-entry" data-note-key="106" id="note-106"><span class="note-number">[106]</span> <p>这里是套用尼·加·车尔尼雪夫斯基《俄国文学果戈理时期概观》中的话。车尔尼雪夫斯基抨击当时所谓机智的批评家说，他们的“全部技能往往只是：抓住所评论的书的不正确的文句，然后重述它几遍；如果书的标题不完全恰当，那就连带嘲笑标题；如果可能，就挑选跟标题或作者姓氏音近或义近的词，重述几遍，同时掺和一起……总之，用这个十分简单的药方，对于《死魂灵》的机智的评论可以写成下面的样子。抄下书的标题《乞乞科夫奇遇记或死魂灵》之后，就干脆这么开始：‘嚏！嚏！科夫的发冷（在俄语中“发冷”与“奇遇”谐音），——读者，您不要以为我在打喷嚏，我不过是把果戈理先生新长诗的标题念给您听，这位先生如此写作，只有黑格尔一个人懂得他。……’”——566。</p></div><div class="footnote-entry" data-note-key="107" id="note-107"><span class="note-number">[107]</span> <p>新康德主义是资产阶级哲学的一个流派，19世纪60年代产生于德国，19世纪90年代至20世纪20年代特别流行。创始人是奥·李普曼和弗·阿·朗格等人。1865年李普曼首次提出“回到康德那里去”的口号，新康德主义因此而得名。新康德主义者从右边批判伊·康德，屏弃康德哲学中的唯物主义因素，而进一步发展它的认识论中的主观唯心主义和不可知论的观点。他们宣称自然科学已证明物质可以归结为抽象的数学公式，因此科学所研究的并不是现实世界，而是数学和逻辑这种“思维结构”，康德的“自在之物”只是人的思维的“极限概念”。他们认为，自然界是“纯粹思维”的产物，在自然界和社会中都不存在客观规律性。新康德主义者攻击科学社会主义，认为社会主义的理论基础不应是辩证唯物主义和历史唯物主义，而应是康德的伦理学。他们鼓吹所谓“伦理社会主义”，宣布社会主义是人类竭力追求但又无法达到的一种共同生活的“道德理想”。新康德主义曾被爱·伯恩施坦、康·施米特等人利用来“修正”马克思主义。俄国合法马克思主义者彼·伯·司徒卢威、谢·尼·布尔加柯夫是新康德主义的信徒。恩格斯的《路德维希·费尔巴哈和德国古典哲学的终结》和列宁的《马克思主义和修正主义》、《唯物主义和经验批判主义》等著作对新康德主义作了批判（见《马克思恩格斯全集》第21卷第301—353页和《列宁全集》第2版第17、18卷）。——584。</p></div><div class="footnote-entry" data-note-key="108" id="note-108"><span class="note-number">[108]</span> <p>这里指列宁自己在《民粹主义的经济内容及其在司徒卢威先生的书中受到的批评（马克思主义在资产阶级著作中的反映）》这篇著作（见《列宁全集》第2版第1卷）中对司徒卢威主义即合法马克思主义所作的批判。——585。</p></div><div class="footnote-entry" data-note-key="109" id="note-109"><span class="note-number">[109]</span> <p>列宁在《唯物主义和经验批判主义》一书中对这一思潮作了系统的分析。列宁这部重要哲学著作于1908年写成，1909年在莫斯科出版。——585。
+</p></div></section><div class="editor-inline-note" data-note-key="inline-1"><span class="note-number">[inline-1]</span>［注：见本卷第52页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-2"><span class="note-number">[inline-2]</span>［注：见本卷第52页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-3"><span class="note-number">[inline-3]</span>［注：顺便谈一下译文。斯克沃尔佐夫先生从我的书中引证了以下一句话：“……好象只有社会的绝对消费能力才是它们〈生产力〉发展的界限”（第19页（见本卷第41页。——编者注）），于是就严厉地训斥我说：“伊林先生……并没有注意译文的不当，而原文却很简单很明白：‘als　ob　nur　die　absolute　Konsumptionsf?higkeit　der　Gesellschaft　ihre　Grenze　bilde’。”（第2286页）这个（完全正确的）译文有什么不好，批判家没有说明。而要说明他的严格精神，只要把<strong class="bold-black">他的</strong>译文举出两三行就够了。第2284页：“如果每年正常的再生产表现为已知的数量，那么这也表现为……”（原文为：ist　damit　auch　unterstellt）；第2285页：“问题首先是关于简单再生产。其次将表现为〈原文为：Ferner　wird　unterstellt〉不仅是产品按其价值来交换”等等。总之，毫无疑问，善良的斯克沃尔佐夫先生坚信：unterstellen意思是表现，wird　unterstellt是将来时。<br/>
+　　至于威严的批判家的文笔，我就不谈了，他甚至用这样的句子来款待读者：“现在资本主义的生产方式等于农业性工业。”（第2293页）］</div><div class="editor-inline-note" data-note-key="inline-4"><span class="note-number">[inline-4]</span>［注：见本卷第33—34页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-5"><span class="note-number">[inline-5]</span>［注：同上，第132页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-6"><span class="note-number">[inline-6]</span>［注：参看《马克思恩格斯全集》第24卷第133页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-7"><span class="note-number">[inline-7]</span>［注：见本卷第48—49页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-8"><span class="note-number">[inline-8]</span>［注：见《马克思恩格斯全集》第24卷第528页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-9"><span class="note-number">[inline-9]</span>［注：见本卷第49页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-10"><span class="note-number">[inline-10]</span>［注：在《资本论》专门论述工场手工业问题的第1卷第12章中单独有一节，标题为：《工场手工业内部的分工和社会内部的分工》，在这一节的开头马克思说道：“现在我们简单地叙述一下工场手工业分工和构成一切商品生产的一般基础的社会分工之间的关系。”（《资本论》第2版第1卷第362页（见《马克思恩格斯全集》第23卷第389页。——编者注））把这句话同我们发怒的丘必特的攻击对照一下，不是很有教益吗？］</div><div class="editor-inline-note" data-note-key="inline-11"><span class="note-number">[inline-11]</span>［注：见本卷第347页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-12"><span class="note-number">[inline-12]</span>［注：见《列宁全集》第2版第2卷第309页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-13"><span class="note-number">[inline-13]</span>［注：同上，第505—506页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-14"><span class="note-number">[inline-14]</span>［注：同上，第132页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-15"><span class="note-number">[inline-15]</span>［注：见本卷第126页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-16"><span class="note-number">[inline-16]</span>［注：见本卷第130—131页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-17"><span class="note-number">[inline-17]</span>［注：参看本卷第132页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-18"><span class="note-number">[inline-18]</span>［注：顺便谈谈。这个论点（工役制是农奴制的残余）是我在自己书里直接提出的。斯克沃尔佐夫先生没有谈到这一点，却抓住我说的工役制实质上是从《罗斯法典》起就保存下来的这句话，大发雷霆：又是从克柳切夫斯基那里来的引文，又是12世纪的国内市场，又是商品拜物教，又断言我认为“商品生产从《罗斯法典》起〈原文如此！〉就是历史上创造奇迹和阐明一切的基础”（原文如此！！）。这显然还是“啊嚏——啊嚏”之类的批判，这种批判我似乎在文章开头谈得已经太多了。］</div><div class="editor-inline-note" data-note-key="inline-19"><span class="note-number">[inline-19]</span>［注：我说过：“在资本主义以前，农业在俄国对一些人来说是老爷的事情，是贵族的消遣，而对另一些人来说是义务，是租赋”（见本卷第279页。——编者注），斯克沃尔佐夫先生认为从我的这句话看出，“原来整个社会形态，即农奴生产方式，不过是贵族的消遣”。不，斯克沃尔佐夫先生，这还决不是“原来”，因为我在别的地方指出，“农奴制经济乃是某种程度合理的和完美的制度”（第129页（见本卷第161页。——编者注）），我在这里只是说明了这种制度的标志中的一个标志。在地主经济中有“贵族的消遣”的因素，凡是记得“农奴制乡村或盘剥性乡村的奥勃洛摩夫们”（第152页（见本卷第189页。——编者注））这类著名典型的人，都会很容易地看到这一点；地方自治局的统计也指出了这一点，“贵族的消遣”这种说法就是统计中提出的（第148页（见本卷第185页。——编者注））；甚至俄国农业机器制造业发展中某一时期的资料也证明了这一点：地主竟想从国外雇请工人和订购机器（第130页和第153页（见本卷第162页和第191页。——编者注）），这无非是“贵族的消遣”。“何时何地资本主义把世袭领主〈斯克沃尔佐夫先生毫无道理地认为这个范畴只适用于“农奴制形成以前的”时代；它也适用于农奴制时代〉和依附农民转变为从事工业者，可惜伊林先生没有讲到。”（第2293页）关于这一点，我在本书的第2章、第3章，特别是第4章都谈到了，那里谈的正是农业转变为<strong class="bold-black">工商</strong>企业。很可能，我对这一过程的意见需要补充和修正；我不怀疑一切严肃和内行的批评家都能给予补充和修正，然而可惜斯克沃尔佐夫先生却用简单的威严的吆喝完全掩盖了问题的本质。这未免不足吧！］</div><div class="editor-inline-note" data-note-key="inline-20"><span class="note-number">[inline-20]</span>［注：顺便谈谈古尔维奇先生。这位著作家因著有两部书和为杂志撰稿而闻名于马克思主义著作界，斯克沃尔佐夫先生以蛮横无理和蔑视一切的态度对待这位著作家的“结论”，只不过暴露了他自命不凡而已。］</div><div class="editor-inline-note" data-note-key="inline-21"><span class="note-number">[inline-21]</span>［注：见本卷第85页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-22"><span class="note-number">[inline-22]</span>［注：见本卷第83—84页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-23"><span class="note-number">[inline-23]</span>［注：在我看来，最近在我国书刊“开始表现出来”的那种“新的”“批判的”思潮正可归结为这种折中主义（参看司徒卢威发表在《生活》1899年第10期和1900年第2期上的论文；杜·-巴拉诺夫斯基发表在《科学评论》1899年第5期和1900年第3期上的论文）。前者5年多以前在其《评述》中就开始“表现了”他对折中主义的爱好，而在这一著作发表之后，我们立即着手（承蒙司徒卢威记得住）使公众“睁开眼睛”看看在他的见解中怎样把马克思主义和资产阶级科学混淆起来<button aria-label="查看注释[108]" class="citation-ref" data-note="108" type="button">[108]</button>。所以，奇怪的是听到了司徒卢威这样的话：“干脆闭起眼睛不看对马克思学说进行的所谓〈也许不是<strong class="bold-black">所谓</strong>吧？——<strong class="bold-black">弗·伊·</strong>注〉‘资产阶级的’批判，而重复和转述马克思学说，现在这不仅是无益的，甚至是有害的。”（《生活》第2期第305页）不仅“干脆闭起眼睛”不看资产阶级科学，甚至不看包括极端反动的学说在内的最荒谬的学说，当然是绝对有害的。这是老生常谈。但是，不是闭起眼睛不看资产阶级科学，而是注意它，利用它，<strong class="bold-black">批判地</strong>对待它，不放弃自己完整的明确的世界观，这是一回事；匍匐在资产阶级科学面前，重复马克思“有片面性”等等这类具有十分明确意思和意义的词句，这是另一回事。其次，如果说到“重复和转述”，那么重复和转述柏姆-巴维克和维泽尔、桑巴特和施塔姆勒本身，难道先天地比重复和转述马克思更值得注意吗？司徒卢威竟然能够（请注意，在俄国书刊中）发现重复马克思的“害处”（原文如此！），难道过去和现在就没有看出非批判地重复时髦的资产阶级“科学”的时髦修正的害处吗？得出这样的观点和这样不可宽恕地“闭起眼睛不看”现代的“思想动摇”，离开马克思主义是多么遥远啊！司徒卢威在他的文章末尾表示了一个特别的愿望，要我对所谓的“批判”所提出的问题发表意见。我的答复是：目前我特别关心的是哲学中和政治经济学中现代折中主义的思潮问题，我还没有失去将来对这一思潮提出系统分析<button aria-label="查看注释[109]" class="citation-ref" data-note="109" type="button">[109]</button>的希望；而追赶折中主义的每一条“基本错误”和“基本矛盾”……我（请尊贵的“批判家”宽恕我！）实在没有兴趣。因此，我暂时只能表示一个相反的愿望：让新的“批判思潮”完全明确地表现出来，不要只作暗示。这一点进行得愈快愈好，因为这样思想混乱就愈少，公众就会愈清楚地认识到马克思主义和对马克思进行资产阶级批判的新“思潮”之间的差别。］</div><div class="editor-inline-note" data-note-key="inline-24"><span class="note-number">[inline-24]</span>［注：参看亨·库诺先生（他的论文有一部分译载于1899年的《科学评论》）对施塔姆勒提出的公正评论、Б．李沃夫的《社会规律》（同上）和《科学评论》答应在1900年译载的萨迪·贡特尔先生那篇文章。］</div><div class="editor-inline-note" data-note-key="inline-25"><span class="note-number">[inline-25]</span>［注：参看《列宁全集》第2版第4卷第58—59页。——编者注］</div><div class="editor-inline-note" data-note-key="inline-26"><span class="note-number">[inline-26]</span>［注：见《列宁全集》第2版第4卷第69—70页。——编者注］</div></article>
+</div>
+</main>
+<footer>
+<h3>全世界无产者，联合起来！</h3>
+</footer>
+
+
+<div aria-hidden="true" class="footnote-modal is-hidden" id="footnoteModal">
+<div aria-labelledby="footnoteTitle" aria-modal="true" class="footnote-panel" role="dialog">
+<div class="footnote-header">
+<h2 class="footnote-title" id="footnoteTitle">注释</h2>
+<button aria-label="关闭注释" class="footnote-close" id="footnoteClose" type="button">×</button>
+</div>
+<div class="footnote-scroll">
+<div class="footnote-text" id="footnoteText"></div>
+</div>
+</div>
+</div><script>
+ const footnoteModal = document.getElementById("footnoteModal");
+const footnoteScroll = document.querySelector(".footnote-scroll");
+const footnoteTitle = document.getElementById("footnoteTitle");
+const footnoteText = document.getElementById("footnoteText");
+const footnoteClose = document.getElementById("footnoteClose");
+
+    const footnoteDetails = {};
+
+    document.querySelectorAll(".article-footnotes .footnote-entry, .article-footnotes .capital-note, .article-footnotes p, .editor-inline-note").forEach(noteParagraph => {
+        if (noteParagraph.parentElement.closest('.footnote-entry,.capital-note,.editor-inline-note')) return;
+        const noteNumberElement = noteParagraph.querySelector(".note-number");
+
+        if (!noteNumberElement) return;
+
+        const noteNumber = noteNumberElement.textContent
+            .replace("[", "")
+            .replace("]", "")
+            .trim();
+
+        const clonedParagraph = noteParagraph.cloneNode(true);
+        const clonedNumber = clonedParagraph.querySelector(".note-number");
+
+        if (clonedNumber) {
+            clonedNumber.remove();
+        }
+
+footnoteDetails[noteParagraph.dataset.noteKey || noteNumber] = clonedParagraph.innerHTML;
+    });
+
+    function escapeHTML(text) {
+        return text
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+function openFootnote(noteNumber, displayNumber = `[${noteNumber}]`) {
+    const paragraphs = footnoteDetails[noteNumber];
+
+    if (!paragraphs || paragraphs.length === 0) return;
+
+    footnoteTitle.textContent = `注释 ${displayNumber}`;
+    footnoteText.innerHTML = paragraphs;
+footnoteScroll.scrollTop = 0;
+
+footnoteModal.classList.remove("is-hidden");
+footnoteModal.setAttribute("aria-hidden", "false");
+}
+
+function closeFootnote() {
+    footnoteModal.classList.add("is-hidden");
+    footnoteModal.setAttribute("aria-hidden", "true");
+}
+
+    document.addEventListener("click", event => {
+        const button = event.target.closest(".citation-ref");
+        if (button) openFootnote(button.dataset.note, button.textContent.trim());
+    });
+
+    footnoteClose.addEventListener("click", closeFootnote);
+
+    footnoteModal.addEventListener("click", event => {
+        if (event.target === footnoteModal) {
+            closeFootnote();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !footnoteModal.classList.contains("is-hidden")) {
+            closeFootnote();
+        }
+    });
+
+// === 超大型著作：分级目录交互 ===
+(() => {
+function setExpanded(button, expanded) {
+    const child = document.getElementById(button.getAttribute("aria-controls"));
+    if (!child) return;
+    button.setAttribute("aria-expanded", String(expanded));
+    child.hidden = !expanded;
+}
+    document.querySelectorAll(".capital-tree .tree-toggle").forEach(button => {
+        const link = button.nextElementSibling;
+
+        if (link && link.matches('a[href^="#"]')) {
+            button.dataset.treeTarget = link.getAttribute("href");
+
+            const label = document.createElement("span");
+            label.className = "tree-label";
+            label.textContent = link.textContent;
+
+            button.appendChild(label);
+            button.removeAttribute("aria-label");
+
+                    // === 为含有开篇正文的父级目录添加跳转入口 ===
+            const openingTargets = [];
+
+            const child = document.getElementById(
+                button.getAttribute("aria-controls")
+            );
+
+            if (openingTargets.includes(button.dataset.treeTarget) && child) {
+                const item = document.createElement("li");
+                item.className = child.firstElementChild.className;
+
+                const row = document.createElement("div");
+                row.className = "tree-row";
+
+                const spacer = document.createElement("span");
+                spacer.className = "tree-spacer";
+                spacer.setAttribute("aria-hidden", "true");
+
+                           const openingLabels = {};
+                if (openingLabels[button.dataset.treeTarget]) {
+                    link.textContent = openingLabels[button.dataset.treeTarget];
+                } else if (button.dataset.treeTarget.startsWith("#part-")) {
+                    link.textContent = "本篇开头";
+                } else if (button.dataset.treeTarget.startsWith("#chapter-")) {
+                    link.textContent = "本章开头";
+                } else {
+                    link.textContent = "本节开头";
+                }
+
+                row.appendChild(spacer);
+                row.appendChild(link);
+                item.appendChild(row);
+
+                child.insertBefore(item, child.firstChild);
+            } else {
+                link.remove();
+            }
+        }
+
+button.addEventListener("click", () => {
+    setExpanded(
+        button,
+        button.getAttribute("aria-expanded") !== "true"
+    );
+});
+    });
+    // === 目录展开与收起按钮自动切换 ===
+    document.querySelectorAll('[data-tree-action="toggle"]').forEach(button => {
+        const panel = button.closest(".capital-toc, .category-index");
+        if (!panel) return;
+
+        const toggles = Array.from(panel.querySelectorAll(".tree-toggle"));
+
+        // 判断当前是否存在可见的展开目录
+        function hasExpanded() {
+            return toggles.some(toggle =>
+                toggle.getAttribute("aria-expanded") === "true" &&
+                !toggle.closest(".tree-children[hidden]")
+            );
+        }
+
+        // 自动同步按钮文字及显示状态
+        function syncButton() {
+            const expanded = hasExpanded();
+
+            button.dataset.treeState = expanded
+                ? "expanded"
+                : "collapsed";
+
+            button.setAttribute(
+                "aria-label",
+                expanded ? "收起全部目录" : "展开全部目录"
+            );
+        }
+
+        // 点击按钮：全部展开或全部收起
+        button.addEventListener("click", () => {
+            const expand = !hasExpanded();
+
+            toggles.forEach(toggle => {
+                setExpanded(toggle, expand);
+            });
+
+            syncButton();
+        });
+
+        // 监听目录展开状态变化
+        const observer = new MutationObserver(syncButton);
+
+        observer.observe(panel, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["aria-expanded", "hidden"]
+        });
+
+        // 初始化按钮状态
+        syncButton();
+    });
+    const drawer = document.querySelector(".index-scroll");
+    const links = Array.from(drawer.querySelectorAll('a[href^="#"], .tree-toggle[data-tree-target]'));
+
+    const targets = links.map(link => ({
+        link,
+        target: document.getElementById(
+            (link.dataset.treeTarget || link.getAttribute("href")).slice(1)
+        )
+    })).filter(x => x.target);
+    window.revealCapitalCurrent = () => {
+        // Choose the closest heading at or above the reading line, using document order.
+        let current = targets[0]; let best = -Infinity;
+        for (const item of targets) {
+            const y = item.target.getBoundingClientRect().top;
+            if (y <= 105 && y >= best) {best=y; current=item;}
+        }
+        if (!current) return;
+        links.forEach(link => link.removeAttribute("aria-current"));
+        current.link.setAttribute("aria-current","location");
+        let branch = current.link.closest(".tree-children");
+        while (branch) {
+            const toggle = branch.parentElement.querySelector(".tree-toggle");
+            if (toggle) setExpanded(toggle,true);
+            branch = branch.parentElement.parentElement.closest(".tree-children");
+        }
+        requestAnimationFrame(() => {
+            const delta = current.link.getBoundingClientRect().top - drawer.getBoundingClientRect().top;
+            drawer.scrollTop += delta - drawer.clientHeight/2;
+        });
+    };
+})();
+
+// === 阅读工具栏：目录 / 返回顶部 / 全文搜索 ===
+(() => {
+    const body = document.body;
+    const tocPanel = document.querySelector('.toc-panel');
+    const indexToggle = document.querySelector('.index-toggle');
+    const indexDrawer = document.querySelector('.index-drawer');
+    const indexMask = document.querySelector('.index-mask');
+    if (!tocPanel || !indexToggle || !indexDrawer || !indexMask) return;
+
+    // 原来的书签及目录结构不变，新增工具栏及搜索窗口。
+    const style = document.createElement('style');
+    style.textContent = `
+    .index-toggle {
+        transition: opacity .25s ease, transform .25s ease,
+                    background-color .25s ease, color .25s ease,
+                    visibility .25s ease;
+    }
+    body.index-open .index-toggle {
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transform: translate(-12px, -50%);
+    }
+    .reader-tools {
+        position: fixed; z-index: 235;
+        left: 8px; top: 50%; width: 46px;
+        padding: 3px; display: flex; flex-direction: column;
+        background: #FFF; border: 1px solid #E5E5E5;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.07);
+        transform: translate(-12px, -50%);
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+        user-select: none; -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body.index-open .reader-tools {
+        transform: translate(0,-50%);
+        opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .reader-tools button {
+        appearance: none; -webkit-appearance: none;
+        width: 100%; height: 46px;
+        display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 7px; background: transparent;
+        color: #CC0000; cursor: pointer; padding: 0;
+        transition: background-color .2s ease;
+        touch-action: manipulation;
+    }
+/* === 普通工具栏按钮悬停效果 === */
+.reader-tools button:not(.reader-top):hover,
+.reader-tools button:not(.reader-top)[aria-pressed="true"] {
+    background: #FFF0F0;
+}
+
+/* === 中间红星独立悬停效果 === */
+.reader-tools .reader-top {
+    background: transparent;
+    color: #CC0000;
+    transition: color 0.25s ease;
+}
+
+.reader-tools .reader-top:hover {
+    background: transparent;
+    color: #FF0000;
+}
+    .reader-tools button:focus-visible, .reader-search button:focus-visible,
+    .reader-search input:focus-visible { outline: 2px solid #CC0000; outline-offset: 2px; }
+    .reader-tools svg { display: block; width: 21px; height: 21px; }
+    .reader-tools .reader-top .index-star { width: 30px; height: 30px; transform: none; }
+    .reader-tool-divider { height: 1px; background: transparent; margin: 0 7px; }
+    /* 原目录只在点击目录图标之后显示。 */
+    body.index-open:not(.index-toc-open) .index-drawer {
+        opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .index-drawer { left: 66px; width: min(310px, calc(100vw - 78px)); visibility: hidden;
+        transition: opacity .22s ease, visibility .22s ease; }
+    body.index-open.index-toc-open .index-drawer { visibility: visible; }
+    .reader-search {
+        position: fixed; z-index: 240; left: 66px; top: 50%;
+        width: min(360px, calc(100vw - 78px));
+        transform: translateY(-50%); opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .22s ease, visibility .22s ease;
+    }
+    body.index-open.index-search-open .reader-search { opacity: 1; visibility: visible; pointer-events: auto; }
+    .reader-search .category-index {
+        display: flex; flex-direction: column; gap: 12px;
+        padding: 22px 16px 18px 18px; max-height: min(530px, calc(100vh - 40px));
+        max-height: min(530px, calc(100dvh - 40px));
+        box-shadow: 0 4px 16px rgba(0,0,0,.06); overflow: hidden;
+    }
+    .reader-search .category-index h2 { margin: 0; flex: 0 0 auto; }
+    .reader-search input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #E7B7B7;
+        border-radius: 7px; background: #FFF; color: #333; font: inherit; font-size: 16px;
+        user-select: text; -webkit-user-select: text; }
+    .reader-search-status { color: #777; font-size: 13px; line-height: 1.5; }
+    .reader-search-results { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+        scrollbar-color: #CC0000 #FFF5F5; }
+    .reader-search-result { display: block; width: 100%; text-align: left; padding: 10px 5px;
+        border: 0; border-bottom: 1px dashed #EBCACA; background: #FFF; color: #333;
+        font: inherit; font-size: 14px; line-height: 1.65; cursor: pointer; overflow-wrap: anywhere; }
+    .reader-search-result:hover { background: #FFF5F5; }
+    .reader-search-result mark { color: #CC0000; background: #FFE7E7; font-weight: 900; }
+    .reader-search-pages { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .reader-search-pages button { color: #CC0000; background: white; border: 1px solid #CC0000; border-radius: 999px;
+        padding: 4px 10px; font: inherit; cursor: pointer; }
+    .reader-search-pages button:disabled { opacity: .35; cursor: default; }
+    .reader-search-pages[hidden] { display: none; }
+    ::highlight(reader-search-hit) { background: #FFDEDE; color: #A80000; }
+    .reader-search-hit { outline: 2px solid #E9A0A0; outline-offset: 3px; }
+    @media (max-width: 600px) {
+        body.index-open .index-toggle { transform: translateX(12px); }
+        .reader-tools { left: auto; right: 8px; top: auto; bottom: 36vh; bottom: 36svh;
+            transform: translate(12px,50%); }
+        body.index-open .reader-tools { transform: translate(0,50%); }
+        .reader-tools .reader-top .index-star { width: 28px; height: 28px; }
+        .index-drawer, .reader-search { left: auto; right: 64px; top: auto;
+            bottom: 50vh; bottom: 50svh; width: calc(100vw - 76px); transform: translateY(50%); }
+        .reader-search .category-index { max-height: min(530px, calc(100vh - 106px));
+            max-height: min(530px, calc(100svh - 106px)); }
+    }
+    `;
+    // === 阅读工具栏尺寸优化 ===
+    style.textContent += `
+    .reader-tools {
+        width: 60px;
+        padding: 6px;
+        border-radius: 14px;
+    }
+
+    .reader-tools button {
+        height: 64px;
+        border-radius: 10px;
+    }
+
+    .reader-tools svg {
+        width: 27px;
+        height: 27px;
+    }
+
+.reader-tools .reader-top .index-star {
+        width: 30px;
+        height: 30px;
+    }
+
+    .reader-tool-divider {
+        margin: 0 9px;
+    }
+
+    /* 目录与搜索窗口同步向右移动 */
+    .index-drawer {
+        left: 80px;
+        width: min(310px, calc(100vw - 92px));
+    }
+
+    .reader-search {
+        left: 80px;
+        width: min(360px, calc(100vw - 92px));
+    }
+
+    /* 手机端工具栏尺寸 */
+    @media (max-width: 600px) {
+        .reader-tools {
+            width: 56px;
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .reader-tools button {
+            height: 58px;
+        }
+
+        .reader-tools svg {
+            width: 25px;
+            height: 25px;
+        }
+
+.reader-tools .reader-top .index-star {
+            width: 28px;
+            height: 28px;
+        }
+
+        .index-drawer,
+        .reader-search {
+            left: auto;
+            right: 74px;
+            width: calc(100vw - 86px);
+        }
+    }
+    `;
+
+    // === 全文搜索：全屏白幕与大尺寸搜索区域 ===
+    style.textContent += `
+    .reader-search {
+        position: fixed;
+        z-index: 250;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+
+        height: 100vh;
+        height: 100dvh;
+
+        padding: clamp(24px, 9vh, 80px) 24px 24px;
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+
+        overflow: hidden;
+        overscroll-behavior: contain;
+
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        transform: none;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s;
+    }
+
+    body.index-open.index-search-open .reader-search {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+
+        transition: opacity .25s ease;
+    }
+
+/* === 固定滚动条预留空间，防止页面偏移 === */
+html {
+    scrollbar-gutter: stable;
+}
+
+body.index-search-open {
+    overflow-y: hidden;
+}
+
+    /* === 搜索区域整体尺寸 === */
+    .reader-search-shell {
+   width: min(650px, 90vw, 100%);
+        height: 100%;
+        min-height: 0;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .reader-search-field {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    /* === 经典文库同款搜索框 === */
+    .reader-search input {
+        display: block;
+        width: 100%;
+
+padding: 20px 60px 20px 30px;
+line-height: normal;
+
+font-family: inherit;
+font-size: 20px;
+font-weight: 700;
+
+        color: #CC0000;
+        background: #FFFFFF;
+
+        border: 2px solid #CC0000;
+        border-radius: 40px;
+
+        outline: none;
+        box-shadow: none;
+
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    .reader-search input:focus,
+    .reader-search input:focus-visible {
+        outline: none;
+        box-shadow: none;
+        border-color: #CC0000;
+    }
+
+    .reader-search input::placeholder {
+        color: #FFCCCC;
+        font-weight: 400;
+    }
+
+    /* === 移除浏览器默认清除按钮 === */
+    .reader-search input::-webkit-search-cancel-button {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    .reader-search input::-ms-clear {
+        display: none;
+    }
+
+    /* === 注释弹窗同款圆形交互按钮 === */
+.reader-search-pages button {
+        appearance: none;
+        -webkit-appearance: none;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+        padding: 0;
+
+        border: none;
+        border-radius: 50%;
+
+        background: transparent;
+        color: #CC0000;
+
+        font: inherit;
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1;
+
+        cursor: pointer;
+
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+
+        touch-action: manipulation;
+
+        transition:
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    /* === 搜索框清除按钮渐显渐隐 === */
+    .reader-search-clear {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    .reader-search input:not(:placeholder-shown)
+    + .reader-search-clear {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            opacity .25s ease,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+/* 清除按钮保留红底白× */
+.reader-search-clear:hover {
+    background: #CC0000;
+    color: #FFFFFF;
+}
+
+/* 电脑端：保留翻页箭头悬停效果 */
+@media (hover: hover) and (pointer: fine) {
+    .reader-search-pages button:not(:disabled):hover {
+        background: #FFF0F0;
+        color: #CC0000;
+    }
+}
+
+/* 手机端：仅在按下箭头时显示粉色背景 */
+@media (hover: none), (pointer: coarse) {
+    .reader-search-pages button:not(:disabled):active {
+        background: #FFF0F0;
+        color: #CC0000;
+    }
+}
+
+    /* === 大尺寸搜索结果面板 === */
+    .reader-search-dropdown {
+        display: flex;
+        flex-direction: column;
+
+        flex: 0 1 auto;
+        min-height: 0;
+max-height: 65vh;
+max-height: 65dvh;
+
+margin-top: 15px;
+
+        background: #FFFFFF;
+        border: 1px solid #FFEEEE;
+        border-radius: 20px;
+
+        box-shadow: 0 15px 40px rgba(0,0,0,.08);
+
+        overflow: hidden;
+    }
+
+    .reader-search-dropdown[hidden] {
+        display: none;
+    }
+
+    .reader-search-status {
+        padding: 16px 30px;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    .reader-search-results {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .reader-search-result {
+padding: 16px 24px;
+
+font-size: 16px;
+line-height: 1.8;
+
+        border-bottom: 1px solid #FFF0F0;
+
+        transition: background-color .2s ease;
+    }
+
+    .reader-search-result:last-child {
+        border-bottom: none;
+    }
+
+    /* === 搜索关键词只使用红色粗体 === */
+    .reader-search-result mark {
+        color: #CC0000;
+        font-weight: 900;
+        background: transparent;
+    }
+
+    /* === 底部左右翻页箭头 === */
+    .reader-search-pages {
+        padding: 12px 24px;
+        flex-shrink: 0;
+
+        border-top: 1px solid #FFF0F0;
+
+        font-size: 14px;
+        color: #A80000;
+    }
+
+    .reader-search-pages button {
+        width: 40px;
+        height: 40px;
+    }
+
+/* 隐藏原有 SVG 箭头 */
+.reader-search-pages button svg {
+    display: none;
+}
+
+.reader-search-pages button::before {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+}
+
+.reader-search-pages .reader-prev::before {
+    content: "‹";
+    transform: translateX(-1px) translateY(-2px);
+}
+
+.reader-search-pages .reader-next::before {
+    content: "›";
+    transform: translateX(1px) translateY(-2px);
+}
+
+    .reader-search-pages button:disabled {
+        opacity: .3;
+        cursor: default;
+    }
+
+    /* === 正文关键词临时强调 === */
+    .reader-search-word {
+        color: #CC0000;
+        font-weight: 900;
+        background: transparent;
+
+        transition:
+            color .65s ease,
+            font-weight .65s ease;
+    }
+
+    /* === 手机端搜索界面 === */
+    @media (max-width: 600px) {
+        .reader-search {
+            padding: 24px 12px 14px;
+        }
+
+        .reader-search input {
+padding: 20px 52px 20px 30px;
+font-size: 20px;
+        }
+
+        .reader-search-clear {
+            right: 10px;
+        }
+
+        .reader-search-dropdown {
+            margin-top: 14px;
+            border-radius: 16px;
+        }
+
+        .reader-search-result {
+            padding: 16px 20px;
+            font-size: 16px;
+        }
+
+        .reader-search-status {
+            padding: 12px 20px;
+        }
+
+        .reader-search-pages {
+            padding: 8px 16px;
+        }
+    }
+    `;
+
+   
+    // === 搜索结果滚动条与圆角悬停 ===
+    style.textContent += `
+    .reader-search-results {
+        --directory-scrollbar-opacity: 1;
+
+        margin: 0 14px;
+        padding-right: 8px;
+
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        scrollbar-color:
+            rgba(204, 0, 0, var(--directory-scrollbar-opacity))
+            rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+
+        transition: --directory-scrollbar-opacity .25s ease;
+    }
+
+    /* === 滚动条宽度 === */
+    .reader-search-results::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    /* === 删除滚动条上下箭头 === */
+    .reader-search-results::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    /* === 滚动条轨道 === */
+    .reader-search-results::-webkit-scrollbar-track {
+        background: rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+        border-radius: 999px;
+    }
+
+    /* === 红色圆角滑块 === */
+    .reader-search-results::-webkit-scrollbar-thumb {
+        background: rgba(204, 0, 0, var(--directory-scrollbar-opacity));
+        border-radius: 999px;
+    }
+
+    /* === 保留目录滚动条兼容机制 === */
+    @supports selector(::-webkit-scrollbar) {
+        .reader-search-results {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+        }
+    }
+
+/* === 搜索结果四周圆角 === */
+.reader-search-result {
+    border-radius: 12px;
+    padding: 16px 10px;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+    /* === 手机端滚动条位置 === */
+    @media (max-width: 600px) {
+        .reader-search-results {
+            margin: 0 10px;
+            padding-right: 6px;
+        }
+    }
+    `;
+
+    // === 搜索结果过渡与清除按钮优化 ===
+    style.textContent += `
+
+    /* 去掉底部分页区域的分隔线 */
+    .reader-search-pages {
+        border-top: none;
+    }
+
+    /* 搜索结果面板渐隐 */
+    .reader-search-dropdown {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s;
+    }
+
+    /* 搜索结果面板渐显 */
+    .reader-search-dropdown.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s;
+    }
+
+    /* 搜索清除按钮直接复用注释关闭按钮 */
+    .reader-search .reader-search-clear {
+        margin: 0;
+    }
+
+    `;
+
+    // === 搜索结果与翻页箭头独立过渡 ===
+    style.textContent += `
+
+    /* 无匹配内容时保留原来的居中留白 */
+    .reader-search-dropdown.is-single-page:not(.has-results) {
+        padding-bottom: 30px;
+    }
+
+    /* 翻页箭头渐显渐隐 */
+    .reader-search-pages button {
+        visibility: visible;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    /* 单页时仅隐藏左右箭头，保留红星位置 */
+    .reader-search-dropdown.is-single-page .reader-search-pages button {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+
+
+    @media (max-width: 600px) {
+        .reader-search-dropdown.is-single-page:not(.has-results) {
+            padding-bottom: 24px;
+        }
+    }
+
+    `;
+
+    // === 搜索结果提示优化 ===
+    style.textContent += `
+    .reader-search-status[hidden] {
+        display: none;
+    }
+
+    /* 有匹配内容时保留顶部留白 */
+    .reader-search-dropdown.has-results {
+        padding-top: 0px;
+    }
+
+    /* 未找到匹配内容时的提示样式 */
+    .reader-search-status {
+        padding: 30px 20px 0;
+        color: #A80000;
+        font-size: 18px;
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+.reader-search-dropdown.has-results {
+    padding-top: 0px;
+}
+
+        .reader-search-status {
+            padding: 24px 16px 0;
+            font-size: 17px;
+        }
+    }
+    `;
+
+    // === 搜索分页红星与滚动条顶部留白 ===
+    style.textContent += `
+    .reader-search-pages > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #CC0000;
+        pointer-events: none;
+    }
+
+.reader-search-pages {
+    justify-content: center;
+    gap: 120px;
+}
+
+.reader-search-pages .index-star {
+    width: 30px;
+    height: 30px;
+    transform: none;
+}
+
+    /* 滚动条底部避开面板圆角 */
+    .reader-search-results::-webkit-scrollbar-track {
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+.reader-search-pages {
+    gap: 56px;
+}
+
+.reader-search-pages .index-star {
+    width: 28px;
+    height: 28px;
+}
+
+        .reader-search-results::-webkit-scrollbar-track {
+            margin-bottom: 16px;
+        }
+    }
+    `;
+
+    document.head.appendChild(style);
+
+    const tools = document.createElement('div');
+    tools.className = 'reader-tools';
+    tools.id = 'articleReaderTools';
+    tools.setAttribute('role', 'group');
+    tools.setAttribute('aria-label', '阅读工具栏');
+    tools.setAttribute('aria-hidden', 'true');
+    tools.inert = true;
+    tools.innerHTML = `
+        <button type="button" class="reader-toc"  aria-label="目录" aria-controls="articleIndexDrawer" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M9 5h12M9 12h12M9 19h12"/><circle cx="3.5" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="19" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+        </button>
+        <div class="reader-tool-divider" aria-hidden="true"></div>
+        <button type="button" class="reader-top"  aria-label="返回顶部"></button>
+        <div class="reader-tool-divider" aria-hidden="true"></div>
+        <button type="button" class="reader-find"  aria-label="全文搜索" aria-controls="articleReaderSearch" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        </button>`;
+    // 直接复制本站原有红星，形状及描边完全相同。
+    tools.querySelector('.reader-top').appendChild(indexToggle.querySelector('.index-star').cloneNode(true));
+    indexToggle.after(tools);
+    indexToggle.setAttribute('aria-controls', tools.id);
+    indexToggle.setAttribute('aria-label', '打开阅读工具栏');
+    const search = document.createElement('aside');
+    search.id = 'articleReaderSearch';
+    search.className = 'reader-search';
+    search.setAttribute('aria-label', '全文搜索');
+    search.setAttribute('aria-hidden', 'true');
+    search.inert = true;
+    search.innerHTML = `
+        <div class="reader-search-shell">
+
+            <div class="reader-search-field">
+                <input type="search" aria-label="搜索当前著作" placeholder="输入关键词..." maxlength="200" autocomplete="off">
+
+<button type="button" class="footnote-close reader-search-clear" aria-label="清空搜索">×</button>
+            </div>
+
+            <div class="reader-search-dropdown" hidden>
+                <div class="reader-search-status" role="status"></div>
+
+                <div class="reader-search-results"></div>
+
+                <div class="reader-search-pages" hidden>
+
+                    <button type="button" class="reader-prev" aria-label="上一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 5l-7 7 7 7"/>
+                        </svg>
+                    </button>
+
+                    <span></span>
+
+                    <button type="button" class="reader-next" aria-label="下一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+
+                </div>
+            </div>
+        </div>`;
+
+    // === 将搜索分页区域移动至结果顶部 ===
+    search.querySelector('.reader-search-pages').after(
+        search.querySelector('.reader-search-results')
+    );
+
+    indexDrawer.after(search);
+
+    const pageStar = search.querySelector('.reader-search-pages > span');
+
+    pageStar.setAttribute('aria-hidden', 'true');
+
+    pageStar.appendChild(
+        indexToggle.querySelector('.index-star').cloneNode(true)
+    );
+
+    search.querySelector('.reader-search-pages').setAttribute('role', 'group');
+
+    // === 清除关键词 ===
+    search.querySelector('.reader-search-clear').addEventListener('click', () => {
+        input.value = '';
+        clearTimeout(searchTimer);
+        runSearch();
+        input.focus({preventScroll:true});
+    });
+
+    // === 点击搜索区域外部关闭 ===
+    search.addEventListener('click', event => {
+        if (
+            event.target === search ||
+            event.target === search.querySelector('.reader-search-shell')
+        ) {
+            closeIndex();
+        }
+    });
+    const tocButton = tools.querySelector('.reader-toc');
+    const findButton = tools.querySelector('.reader-find');
+    const input = search.querySelector('input');
+    const status = search.querySelector('.reader-search-status');
+    const results = search.querySelector('.reader-search-results');
+    const pages = search.querySelector('.reader-search-pages');
+    const prev = pages.querySelector('.reader-prev');
+    const next = pages.querySelector('.reader-next');
+    const mobile = window.matchMedia('(max-width: 600px)');
+    let idleTimer, touching = false, mode = '', isJumping = false;
+
+    function refreshMobileIndex() {
+        clearTimeout(idleTimer);
+        body.classList.remove('index-idle');
+        if (!mobile.matches || !body.classList.contains('index-ready') ||
+            body.classList.contains('index-open') || touching) return;
+        idleTimer = setTimeout(() => {
+            if (mobile.matches && body.classList.contains('index-ready') &&
+                !body.classList.contains('index-open') && !touching) body.classList.add('index-idle');
+        }, 2000);
+    }
+    function setPanel(panel) {
+        mode = panel;
+        body.classList.toggle('index-toc-open', panel === 'toc');
+        body.classList.toggle('index-search-open', panel === 'search');
+        indexDrawer.inert = panel !== 'toc';
+        search.inert = panel !== 'search';
+        indexDrawer.setAttribute('aria-hidden', String(panel !== 'toc'));
+        search.setAttribute('aria-hidden', String(panel !== 'search'));
+        tocButton.setAttribute('aria-pressed', String(panel === 'toc'));
+        findButton.setAttribute('aria-pressed', String(panel === 'search'));
+        if (panel === 'toc' && typeof window.revealCapitalCurrent === 'function') window.revealCapitalCurrent();
+        if (panel === 'search') input.focus({preventScroll:true});
+    }
+    function openIndex() {
+        if (!body.classList.contains('index-ready')) return;
+        body.classList.add('index-open');
+        tools.inert = false;
+        tools.setAttribute('aria-hidden', 'false');
+        indexToggle.setAttribute('aria-expanded', 'true');
+        tocButton.focus({preventScroll:true});
+        indexToggle.disabled = true;
+        refreshMobileIndex();
+    }
+    function closeIndex(restoreFocus = true) {
+        if (!body.classList.contains('index-open')) return;
+        if (tools.contains(document.activeElement) || search.contains(document.activeElement) || indexDrawer.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+        setPanel('');
+        body.classList.remove('index-open');
+        tools.inert = true;
+        tools.setAttribute('aria-hidden', 'true');
+        indexToggle.setAttribute('aria-expanded', 'false');
+        indexToggle.disabled = !body.classList.contains('index-ready');
+        if (restoreFocus && !indexToggle.disabled) indexToggle.focus({preventScroll:true});
+        refreshMobileIndex();
+    }
+    function updateIndexButton() {
+        const ready = tocPanel.getBoundingClientRect().bottom <= 0;
+        if (!ready) {
+            closeIndex(false);
+            body.classList.remove('index-ready','index-idle');
+            clearTimeout(idleTimer);
+            indexToggle.disabled = true;
+        } else {
+            body.classList.add('index-ready');
+            indexToggle.disabled = body.classList.contains('index-open');
+            refreshMobileIndex();
+        }
+    }
+    indexToggle.addEventListener('click', openIndex);
+    indexMask.addEventListener('click', () => closeIndex());
+    tocButton.addEventListener('click', () => setPanel(mode === 'toc' ? '' : 'toc'));
+    findButton.addEventListener('click', () => setPanel(mode === 'search' ? '' : 'search'));
+    window.addEventListener('scroll', updateIndexButton, {passive:true});
+    window.addEventListener('resize', updateIndexButton);
+    window.addEventListener('pageshow', () => requestAnimationFrame(updateIndexButton));
+    document.addEventListener('touchstart', () => { touching = true; refreshMobileIndex(); }, {passive:true,capture:true});
+    function finishTouch(event) { touching = event.touches.length > 0; refreshMobileIndex(); }
+    document.addEventListener('touchend', finishTouch, {passive:true,capture:true});
+    document.addEventListener('touchcancel', finishTouch, {passive:true,capture:true});
+    document.addEventListener('click', refreshMobileIndex, {capture:true});
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && body.classList.contains('index-open')) closeIndex();
+    });
+
+    // 目录、顶部、搜索共用原有的 150ms 淡出 / 150ms 淡入跳转。
+    async function fadeJump(action) {
+        if (isJumping) return;
+        isJumping = true;
+        let layer;
+        try {
+            if (typeof Element.prototype.animate !== 'function') { action(); return; }
+            layer = document.createElement('div');
+            layer.setAttribute('aria-hidden','true');
+            layer.style.cssText = 'position:fixed;inset:0;background:#FDFDFD;z-index:10000;opacity:0;pointer-events:auto;';
+            body.appendChild(layer);
+            await layer.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-in-out',fill:'forwards'}).finished;
+            action();
+            await layer.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in-out',fill:'forwards'}).finished;
+        } finally {
+            if (layer) layer.remove();
+            isJumping = false;
+        }
+    }
+    function instantScroll(y) {
+        const root = document.documentElement;
+        const original = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+
+        try {
+            window.scrollTo({
+                left: 0,
+                top: Math.max(0, y),
+                behavior: 'instant'
+            });
+        } catch (error) {
+            window.scrollTo(0, Math.max(0, y));
+        } finally {
+            root.style.scrollBehavior = original;
+        }
+    }
+    // === 正文搜索关键词临时强调与恢复 ===
+    let highlightedParts = [];
+    let hitHoldTimer, hitRestoreTimer;
+
+    function clearHit() {
+        clearTimeout(hitHoldTimer);
+        clearTimeout(hitRestoreTimer);
+
+        highlightedParts.forEach(({node, inserted}) => {
+            const first = inserted[0];
+
+            if (!first.parentNode) return;
+
+            first.parentNode.insertBefore(node, first);
+
+            inserted.forEach(part => part.remove());
+        });
+
+        highlightedParts = [];
+    }
+
+    function highlightHit(hit) {
+        const {block, at, length} = hit;
+        const end = at + length;
+
+        block.parts.forEach(({node, start, end: partEnd}) => {
+
+            if (
+                partEnd <= at ||
+                start >= end ||
+                !node.parentNode
+            ) return;
+
+            const from = Math.max(0, at - start);
+            const to = Math.min(node.length, end - start);
+
+            const text = node.nodeValue;
+
+            // 保存关键词原有的颜色及字重
+            const computed = getComputedStyle(node.parentElement);
+            const originalColor = computed.color;
+            const originalWeight = computed.fontWeight;
+
+            const span = document.createElement('span');
+
+            span.className = 'reader-search-word';
+            span.textContent = text.slice(from, to);
+
+            const inserted = [];
+
+            if (from > 0) {
+                inserted.push(
+                    document.createTextNode(text.slice(0, from))
+                );
+            }
+
+            inserted.push(span);
+
+            if (to < text.length) {
+                inserted.push(
+                    document.createTextNode(text.slice(to))
+                );
+            }
+
+            const fragment = document.createDocumentFragment();
+
+            inserted.forEach(part => fragment.appendChild(part));
+
+            node.parentNode.replaceChild(fragment, node);
+
+            highlightedParts.push({
+                node,
+                inserted,
+                span,
+                originalColor,
+                originalWeight
+            });
+        });
+
+        // 保持红色粗体3秒
+        hitHoldTimer = setTimeout(() => {
+
+            highlightedParts.forEach(({
+                span,
+                originalColor,
+                originalWeight
+            }) => {
+                span.style.color = originalColor;
+                span.style.fontWeight = originalWeight;
+            });
+
+            // 渐变结束后恢复原始文字节点
+            hitRestoreTimer = setTimeout(clearHit, 700);
+
+        }, 3000);
+
+        return highlightedParts.length
+            ? highlightedParts[0].span
+            : block.el;
+    }
+    tools.querySelector('.reader-top').addEventListener('click', () => {
+        if (isJumping) return;
+        closeIndex(false); clearHit();
+        fadeJump(() => instantScroll(0));
+    });
+    document.querySelectorAll('.toc-panel a[href^="#"], .index-drawer a[href^="#"]').forEach(link => {
+        link.addEventListener('click', event => {
+            const target = document.getElementById(link.getAttribute('href').slice(1));
+            if (!target) return;
+            event.preventDefault();
+            if (isJumping) return;
+            closeIndex(false); clearHit();
+            fadeJump(() => target.scrollIntoView({behavior:'instant',block:'start'}));
+        });
+    });
+
+    // 全文搜索：只读取正文、标题、表格和可见文末注释，不修改原文 HTML。
+    let bookBlocks = null, hits = [], page = 0, query = '', searchTimer;
+    const pageSize = 50;
+    function getBookBlocks() {
+        if (bookBlocks) return bookBlocks;
+        const selector = '.article-header .article-title,.article-header .article-subtitle,.article-body p,.article-body h2,.article-body h3,.article-body h4,.article-body h5,.article-body h6,.article-body td,.article-body th,.article-body .footnote-entry,.article-body .capital-note,.article-body .capital-formula > div';
+        bookBlocks = Array.from(document.querySelectorAll(selector)).filter(el => {
+            if (el.closest('.editor-inline-note,[hidden]')) return false;
+            const note = el.closest('.footnote-entry,.capital-note');
+            if (note && note !== el) return false;
+            if (el.matches('td,th') && el.querySelector('p')) return false;
+            return true;
+        }).map(el => {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    return node.parentElement.closest('.citation-ref,.note-number,.editor-inline-note,[hidden]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                }
+            });
+            let text = '', node;
+            const parts = [];
+            while ((node = walker.nextNode())) {
+                parts.push({node,start:text.length,end:text.length + node.length});
+                text += node.nodeValue;
+            }
+            return {el,text,parts};
+        }).filter(block => block.text.trim());
+        return bookBlocks;
+    }
+    function runSearch() {
+        query = input.value.trim(); hits = []; page = 0; clearHit();
+        if (query) {
+            getBookBlocks().forEach(block => {
+                let start = 0, at;
+                while ((at = block.text.indexOf(query,start)) !== -1) {
+                    hits.push({block,at,length:query.length});
+                    start = at + query.length;
+                }
+            });
+        }
+        renderResults();
+    }
+    let dropdownHideTimer, panelHeightAnimation;
+    let renderedRows = [];
+    let stateTimer;
+    let stateAnimations = [];
+
+    // 取消尚未完成的状态切换动画
+    function cancelStateTransition() {
+        clearTimeout(stateTimer);
+
+        stateAnimations.forEach(animation => animation.cancel());
+
+        stateAnimations = [];
+    }
+
+    function renderResults() {
+        const dropdown = search.querySelector('.reader-search-dropdown');
+
+        cancelStateTransition();
+
+        const hasResults = hits.length > 0;
+        const hadResults = dropdown.classList.contains('has-results');
+
+        const stateChanged = query &&
+            dropdown.classList.contains('is-visible') &&
+            hasResults !== hadResults;
+
+        // 普通搜索直接更新，不播放结果动画
+        if (!stateChanged || typeof dropdown.animate !== 'function') {
+            renderResultsNow();
+            return;
+        }
+
+        const outgoing = hadResults ? [pages, results] : [status];
+
+        dropdown.inert = true;
+
+        // 仅在有匹配和无匹配之间切换时淡出旧状态
+        stateAnimations = outgoing.map(element => element.animate([
+            { opacity: 1 },
+            { opacity: 0 }
+        ], {
+            duration: 100,
+            easing: 'ease-in',
+            fill: 'forwards'
+        }));
+
+        stateTimer = setTimeout(() => {
+            cancelStateTransition();
+
+            // 连续输入时，不显示已经过期的结果
+            if (input.value.trim() !== query) {
+                dropdown.inert = false;
+                return;
+            }
+
+            renderResultsNow();
+
+            const incoming = hasResults ? [pages, results] : [status];
+
+            stateAnimations = incoming.map(element => element.animate([
+                { opacity: 0 },
+                { opacity: 1 }
+            ], {
+                duration: 120,
+                easing: 'ease-out'
+            }));
+
+        }, 100);
+    }
+
+    function renderResultsNow() {
+        const dropdown = search.querySelector('.reader-search-dropdown');
+        clearTimeout(dropdownHideTimer);
+
+        // 清空关键词时保留原有面板渐隐
+        if (!query) {
+            dropdown.classList.remove('is-visible');
+            dropdown.inert = true;
+
+            dropdownHideTimer = setTimeout(() => {
+                dropdown.hidden = true;
+
+                if (panelHeightAnimation) {
+                    panelHeightAnimation.cancel();
+                }
+            }, 250);
+
+            return;
+        }
+
+        const wasVisible = dropdown.classList.contains('is-visible');
+        const oldHeight = dropdown.getBoundingClientRect().height;
+
+        if (panelHeightAnimation) {
+            panelHeightAnimation.cancel();
+        }
+
+        // 保留红星及翻页箭头的独立显示逻辑
+        status.hidden = hits.length > 0;
+        status.textContent = hits.length > 0 ? '' : '未找到匹配内容';
+
+        dropdown.classList.toggle('has-results', hits.length > 0);
+
+        const totalPages = Math.ceil(hits.length / pageSize);
+
+        pages.hidden = totalPages === 0;
+
+        dropdown.classList.toggle('is-single-page', totalPages <= 1);
+
+        pages.setAttribute(
+            'aria-label',
+            '第 ' + (page+1) + ' 页，共 ' + totalPages + ' 页'
+        );
+
+        prev.disabled = page === 0;
+        next.disabled = page+1 >= totalPages;
+
+        const fragment = document.createDocumentFragment();
+        const nextRows = [];
+
+
+        hits.slice(page*pageSize, (page+1)*pageSize).forEach(hit => {
+            const {block, at, length} = hit;
+            const end = at + length;
+
+            // 复用仍然存在的搜索结果
+            const old = renderedRows.find(row =>
+                row.hit.block === block && row.hit.at === at
+            );
+
+            const button = old
+                ? old.button
+                : document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'reader-search-result';
+
+            // 只在内容实际变化时更新文字
+            if (!old || old.hit.length !== length) {
+                const before = Math.max(0, at-35);
+                const after = Math.min(block.text.length, end+45);
+
+                button.textContent =
+                    (before ? '…' : '') +
+                    block.text.slice(before, at);
+
+                const mark = document.createElement('mark');
+                mark.textContent = block.text.slice(at, end);
+                button.appendChild(mark);
+
+                button.appendChild(document.createTextNode(
+                    block.text.slice(end, after) +
+                    (after < block.text.length ? '…' : '')
+                ));
+            }
+
+            button.onclick = () => jumpToHit(hit);
+
+      
+
+            nextRows.push({hit, button});
+            fragment.appendChild(button);
+        });
+
+        // 同步更新结果，不等待旧内容渐隐
+        results.textContent = '';
+        results.appendChild(fragment);
+
+        renderedRows = nextRows;
+        results.scrollTop = 0;
+
+        dropdown.hidden = false;
+        dropdown.inert = false;
+
+        const newHeight = dropdown.getBoundingClientRect().height;
+
+        dropdown.classList.add('is-visible');
+
+        if (wasVisible && typeof dropdown.animate === 'function') {
+
+
+
+            // 面板高度变化时自然伸缩
+            if (Math.abs(newHeight - oldHeight) > 1) {
+                panelHeightAnimation = dropdown.animate([
+                    { height: oldHeight + 'px' },
+                    { height: newHeight + 'px' }
+                ], {
+                    duration: 120,
+                    easing: 'ease-out'
+                });
+            }
+        }
+    }
+    function jumpToHit(hit) {
+        if (isJumping) return;
+
+        clearTimeout(searchTimer);
+
+        closeIndex(false);
+
+        fadeJump(() => {
+            clearHit();
+
+            const target = highlightHit(hit);
+
+            const rect =
+                target.getClientRects()[0] ||
+                target.getBoundingClientRect();
+
+            instantScroll(
+                window.scrollY +
+                rect.top -
+                window.innerHeight * .28
+            );
+        });
+    }
+    function queueSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120); }
+    input.addEventListener('compositionstart', () => clearTimeout(searchTimer));
+    input.addEventListener('compositionend', queueSearch);
+    input.addEventListener('input', event => { if (!event.isComposing) queueSearch(); });
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); clearTimeout(searchTimer); runSearch(); } });
+    prev.addEventListener('click', () => { if(page > 0) { page--; renderResults(); } });
+    next.addEventListener('click', () => { if((page+1)*pageSize < hits.length) { page++; renderResults(); } });
+    updateIndexButton();
+})();
+
+
+
+// === 超大型著作阅读位置记忆：稳定正文块定位 + 原有像素位置回退 ===
+(() => {
+    const storageKey = "reading-position:" + window.location.pathname;
+    const anchorKey = "reading-anchor:" + window.location.pathname;
+    const readingLine = 80;
+    // 正文段落、各级标题、表格、引文和文末注释均使用稳定的阅读块。
+    const blocks = Array.from(document.querySelectorAll(
+        ".article-body > .capital-part-heading, .article-body > p, .article-body > blockquote, .article-body .section-block[id] > :not(section):not(.editor-inline-note), .article-footnotes[id] > :not(.editor-inline-note)"
+    ));
+    const keys = blocks.map(element => element.id ||
+        element.parentElement.id + ":" + Array.prototype.indexOf.call(element.parentElement.children, element));
+    const targets = new Map(keys.map((key, index) => [key, blocks[index]]));
+    let saveTimer;
+    let ready = false;
+    function saveReadingPosition() {
+        if (!ready) return;
+        try {
+            localStorage.setItem(storageKey, String(Math.max(0, window.scrollY)));
+            if (!blocks.length || blocks[0].getBoundingClientRect().top > readingLine) {
+                localStorage.removeItem(anchorKey);
+                return;
+            }
+            // 二分查找阅读线之前最近的文献块，避免滚动时遍历整卷正文。
+            let low = 0, high = blocks.length - 1;
+            while (low < high) {
+                const mid = Math.ceil((low + high) / 2);
+                if (blocks[mid].getBoundingClientRect().top <= readingLine) low = mid;
+                else high = mid - 1;
+            }
+            const rect = blocks[low].getBoundingClientRect();
+            const offset = readingLine - rect.top;
+            localStorage.setItem(anchorKey, JSON.stringify({
+                key: keys[low], offset, height: rect.height, width: window.innerWidth
+            }));
+        } catch (error) {}
+    }
+    window.addEventListener("pageshow", () => {
+        if (ready) return;
+        try {
+            const savedPosition = localStorage.getItem(storageKey);
+            if (savedPosition !== null && !window.location.hash) {
+                let position = Number(savedPosition);
+                try {
+                    const stored = JSON.parse(localStorage.getItem(anchorKey) || "null");
+                    const target = stored && targets.get(stored.key);
+                    if (target && Number.isFinite(stored.offset)) {
+                        const rect = target.getBoundingClientRect();
+                        let offset = stored.offset;
+                        // 设备宽度变化时按块内比例恢复；同宽度保持原来的像素偏移。
+                        if (stored.width !== window.innerWidth && stored.height > 0) {
+                            offset = stored.offset / stored.height * rect.height;
+                        }
+                        position = window.scrollY + rect.top + offset - readingLine;
+                    }
+                } catch (error) {}
+                if (Number.isFinite(position)) {
+                    window.scrollTo({ top: Math.max(0, position), behavior: "instant" });
+                }
+            }
+        } catch (error) {}
+        ready = true;
+    });
+    window.addEventListener("scroll", () => {
+        if (!ready) return;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveReadingPosition, 150);
+    }, { passive: true });
+    window.addEventListener("pagehide", saveReadingPosition);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") saveReadingPosition();
+    });
+})();
+
+// === 目录滚动条自动隐藏 ===
+(() => {
+    const idleDelay = 500;
+
+    document.querySelectorAll(
+  ".capital-toc-scroll, .index-scroll, .reader-search-results"
+    ).forEach(area => {
+const drawer = area.closest(".index-drawer, .reader-search");
+        let timer;
+
+        area.classList.add("scrollbar-auto-hide");
+
+        // 隐藏滚动条
+        function hide() {
+            clearTimeout(timer);
+            area.classList.remove("scrollbar-active");
+        }
+
+        // 显示滚动条并重新计时
+        function show() {
+            // 弹窗关闭或没有可滚动内容时不显示
+            if (
+                (drawer && drawer.getAttribute("aria-hidden") === "true") ||
+                area.scrollHeight <= area.clientHeight + 1
+            ) {
+                hide();
+                return;
+            }
+
+            area.classList.add("scrollbar-active");
+
+            clearTimeout(timer);
+
+            timer = setTimeout(hide, idleDelay);
+        }
+
+        // 滚动时显示
+        area.addEventListener("scroll", show, {
+            passive: true
+        });
+
+        // 使用鼠标滚轮时显示
+        area.addEventListener("wheel", show, {
+            passive: true
+        });
+
+        // 普通点击或触摸时显示；目录折叠按钮交给状态监听处理
+        area.addEventListener("pointerdown", event => {
+            if (event.target.closest(".tree-toggle")) return;
+            show();
+        }, {
+            passive: true
+        });
+
+        // 鼠标靠近滚动条时重新显示
+        area.addEventListener("pointermove", event => {
+            if (
+                area.getBoundingClientRect().right -
+                event.clientX <= 16
+            ) {
+                show();
+            }
+        }, {
+            passive: true
+        });
+
+        // 监听各级目录展开与收起
+        new MutationObserver(show).observe(area, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["hidden"]
+        });
+
+        // 监听红星浮动目录打开与关闭
+        if (drawer) {
+            new MutationObserver(() => {
+                if (drawer.getAttribute("aria-hidden") === "false") {
+                    requestAnimationFrame(show);
+                } else {
+                    hide();
+                }
+            }).observe(drawer, {
+                attributes: true,
+                attributeFilter: ["aria-hidden"]
+            });
+        }
+    });
+})();
+
+</script></body>
+</html>

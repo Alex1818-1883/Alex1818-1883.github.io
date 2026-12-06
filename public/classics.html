@@ -66,38 +66,219 @@
 
 
    
-  /* 🚀 常态装甲：保持白底、红字、红色实体边框，稳固阵地 */
-        .nav-links a {
-            display: inline-block;
-            color: #CC0000; 
-            text-decoration: none; 
-            font-size: 18px;
-            font-weight: bold; 
-            
-            /* 🚀 坐标修复：把 30px 改回与 index.html 绝对一致的 15px */
-            margin-left: 15px; 
-            
-            padding: 8px 22px; 
-            border: 2px solid #CC0000; 
-            border-radius: 30px; 
-            transform: scale(1) translateZ(0);
-            will-change: transform;
-            backface-visibility: hidden;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-                        background-color 0.3s ease, 
-                        color 0.3s ease;
-        }
+/* === 理论工具：顶部按钮 === */
+.nav-links {
+    position: relative;
+}
 
-        /* 🌟 爆发装甲：悬停时红底白字，并完全对齐 quotes.html 的强力弹射动画！ */
-        .nav-links a:hover {
-            color: #FFFFFF; 
-            background-color: #CC0000; 
-            /* 🚀 核心火力升级：将缩放倍数提升至 1.1 倍，Y轴升空 -3px，恢复强烈的视觉冲击力！ */
-            transform: scale(1.1) translateY(-3px) translateZ(0);
-            box-shadow:  none; 
-        }
-.nav-links a:active {
-    transform: scale(0.95) translateZ(0);
+.nav-tool-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-block;
+    position: relative;
+    z-index: 235;
+
+    margin-left: 15px;
+    padding: 8px 22px;
+
+    border: 2px solid #CC0000;
+    border-radius: 30px;
+    background-color: transparent;
+    color: #CC0000;
+
+    font: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* 电脑端仅保留颜色变化 */
+@media (hover: hover) and (pointer: fine) {
+    .nav-tool-btn:hover {
+        background-color: #CC0000;
+        color: #FFFFFF;
+    }
+}
+
+/* 手机端按下反馈 */
+.nav-tool-btn:active {
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+/* === 首页九宫格同款索引菜单 === */
+.site-index-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 230;
+
+    background: transparent;
+    pointer-events: none;
+}
+
+body.site-index-open .site-index-mask {
+    pointer-events: auto;
+}
+
+/* 菜单渐显渐隐 */
+.site-index-drawer {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    z-index: 240;
+
+    width: 310px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.22s ease,
+        visibility 0s linear 0.22s;
+}
+
+body.site-index-open .site-index-drawer {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.22s ease,
+        visibility 0s;
+}
+
+/* 白底红边索引牌 */
+.site-index-panel {
+    background-color: #FFFFFF;
+
+    border: 1px solid #FFCCCC;
+    border-left: 6px solid #CC0000;
+    border-radius: 12px;
+
+    padding: 28px 22px 24px 24px;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 中文标题与英文小标题 */
+.site-index-panel h2 {
+    color: #CC0000;
+    font-weight: 900;
+    margin-bottom: 22px;
+    line-height: 1.2;
+}
+
+.site-index-panel h2 span {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.site-index-panel h2 em {
+    display: block;
+    margin-top: 6px;
+
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #A80000;
+}
+
+/* 理论工具菜单入口 */
+.site-index-panel a,
+.site-index-panel button {
+    appearance: none;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    border: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.6;
+    letter-spacing: 1px;
+
+    text-align: left;
+    text-decoration: none;
+    color: #A80000;
+
+    padding: 11px 14px;
+    margin-bottom: 14px;
+
+    border-radius: 999px;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.site-index-panel a:last-child,
+.site-index-panel button:last-child {
+    margin-bottom: 0;
+}
+
+/* 与首页菜单一致的浅粉色悬停反馈 */
+@media (hover: hover) and (pointer: fine) {
+    .site-index-panel a:hover,
+    .site-index-panel button:hover {
+        color: #FF0000;
+        background-color: #FFF5F5;
+    }
+}
+
+.site-index-panel a:active,
+.site-index-panel button:active {
+    color: #FF0000;
+    background-color: #FFF5F5;
+}
+
+/* 菜单入口之间的淡红虚线 */
+.site-index-panel a:not(:last-child)::after,
+.site-index-panel button:not(:last-child)::after {
+    content: "";
+    position: absolute;
+
+    left: 14px;
+    right: 14px;
+    bottom: -7px;
+
+    border-bottom: 1px dashed #F1CACA;
+    pointer-events: none;
+}
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+    .site-index-drawer {
+        position: fixed;
+
+        top: 122px;
+        right: 16px;
+        left: auto;
+
+        width: min(310px, calc(100vw - 32px));
+    }
+
+    .site-index-panel a,
+    .site-index-panel button {
+        font-weight: 900;
+    }
 }
 
 
@@ -298,7 +479,7 @@ animation: signature-fade 1.2s ease-out 0.8s forwards;
         opacity 0.25s ease;
 }
 
-/* 搜索框居中容器 */
+/* 搜索框居中容器：仅渐显渐隐 */
 .search-box-wrapper {
     position: absolute;
     top: 20%;
@@ -308,21 +489,17 @@ animation: signature-fade 1.2s ease-out 0.8s forwards;
     max-width: 650px;
 
     opacity: 0;
-    transform: translate(-50%, -14px);
+    transform: translateX(-50%);
 
-    transition:
-        opacity 0.28s ease,
-        transform 0.28s ease;
+    transition: opacity 0.25s ease;
 }
 
 .search-modal.is-visible .search-box-wrapper {
     opacity: 1;
-    transform: translate(-50%, 0);
 }
 
 .search-modal.is-closing .search-box-wrapper {
     opacity: 0;
-    transform: translate(-50%, -10px);
 }
 
         .search-input {
@@ -359,16 +536,21 @@ animation: signature-fade 1.2s ease-out 0.8s forwards;
         }
 
         /* 每一条搜索结果的样式 */
-        .search-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 25px;
-            text-decoration: none;
-            color: #333;
-            border-bottom: 1px solid #FFF0F0;
-            transition: background-color 0.2s;
-        }
+.search-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 25px;
+    text-decoration: none;
+    color: #333;
+
+    border-bottom: 1px solid #FFF0F0;
+
+    border-radius: 14px;
+
+    transition: background-color 0.2s;
+}
         .search-item:last-child { border-bottom: none; }
         .search-item:hover { background-color: #FFF5F5; }
         .search-item-title { font-weight: bold; color: #CC0000; font-size: 18px; }
@@ -663,21 +845,24 @@ pointer-events: none;
             flex-direction: column;
             flex: 1;
         }
-.book-title { 
-            font-size: 22px; 
-            color: #CC0000; 
-            font-weight: bold; 
-            margin-bottom: 8px; 
-       
-            margin-left: -10px; 
-        }
+.book-title {
+    font-size: 22px;
+    color: #CC0000;
+    font-weight: bold;
+    margin-bottom: 8px;
 
+    margin-left: -10px;
+}
+
+/* 长标题字号 */
 .book-title-long {
     font-size: 20px;
 }
 
-.book-title-france-class {
-    font-size: 18.5px;
+/* 仅对以书名号开头的标题设置悬挂缩进 */
+.book-title.book-title-hanging {
+    padding-left: 1em;
+    text-indent: -1em;
 }
 
 .book-author {
@@ -982,7 +1167,7 @@ footer h3::selection {
         width: 100%;
     }
 
-    .nav-links a {
+.nav-tool-btn {
         margin-left: 0;
         font-size: 16px;
         padding: 6px 22px;
@@ -1313,8 +1498,46 @@ width: 64px; height: 64px;
     <header>
         <a href="index.html" class="logo"><span class="star">★</span> 马列毛主义万岁！</a>
 <div class="nav-links">
-        <a onclick="toggleSearchChoiceModal(true)" style="cursor: pointer;">理论工具</a>
-   </div>
+
+    <button type="button"
+            class="nav-tool-btn"
+            id="theoryToolsBtn"
+            aria-expanded="false"
+            aria-controls="searchChoiceModal">
+        理论工具
+    </button>
+
+    <div class="site-index-mask" aria-hidden="true"></div>
+
+    <aside class="site-index-drawer"
+           id="searchChoiceModal"
+           aria-hidden="true"
+           inert>
+
+        <div class="site-index-panel">
+
+            <h2>
+                <span>革命万岁</span>
+                <em>Viva Revolution</em>
+            </h2>
+
+            <button type="button"
+                    onclick="openLiteratureSearch()">
+                文献检索
+            </button>
+
+            <a href="search.html"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="toggleSearchChoiceModal(false)">
+                马列辞典
+            </a>
+
+        </div>
+
+    </aside>
+
+</div>
     </header>
 
     <div class="library-header">
@@ -1353,8 +1576,8 @@ width: 64px; height: 64px;
                 <div class="book-info">
                     <div class="book-title">《共产党宣言》</div>
                     <div class="book-author">马克思 / 恩格斯</div>
-           <div class="book-quote">“代替那存在着阶级和阶级对立的资产阶级旧社会的，将是这样一个联合体，在那里，每个人的自由发展是一切人的自由发展的条件。”</div>
-                    <a href="books/《共产党宣言》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+           <div class="book-quote">“整个社会日益分裂为两大敌对的阵营，分裂为两大相互直接对立的阶级：资产阶级和无产阶级。”</div>
+                    <a href="books/《共产党宣言》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1364,7 +1587,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《神圣家族》</div>
                     <div class="book-author">马克思 / 恩格斯</div>
            <div class="book-quote">“在德国，对真正的人道主义说来，没有比唯灵论即思辨唯心主义更危险的敌人了。”</div>
-               <a href="books/《神圣家族》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+               <a href="books/《神圣家族》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1374,7 +1597,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《黑格尔法哲学批判》导言</div>
                     <div class="book-author">卡尔·马克思</div>
     <div class="book-quote">“宗教是被压迫生灵的叹息，是无情世界的感情，正像它是没有精神的制度的精神一样。宗教是人民的鸦片。”</div>
-                    <a href="books/《黑格尔法哲学批判导言》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《黑格尔法哲学批判导言》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1384,7 +1607,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《政治经济学批判》序言</div>
                     <div class="book-author">卡尔·马克思</div>
     <div class="book-quote">“无论哪一个社会形态，在它所能容纳的全部生产力发挥出来以前，是决不会灭亡的。”</div>
-                    <a href="books/《政治经济学批判序言》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《政治经济学批判序言》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1395,7 +1618,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《资本论》第一卷</div>
                     <div class="book-author">卡尔·马克思</div>
     <div class="book-quote">“本书的最终目的就是揭示现代社会的经济运动规律。”</div>
-        <a href="books/《资本论第一卷》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+        <a href="books/《资本论第一卷》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1405,17 +1628,27 @@ width: 64px; height: 64px;
                     <div class="book-title">《资本论》第二卷</div>
                     <div class="book-author">卡尔·马克思</div>
                  <div class="book-quote">“资本的循环，不是当作孤立的行为，而是当作周期性的过程时，叫做资本的周转。”</div>
-                    <a href="books/《资本论第二卷》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《资本论第二卷》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
           <div class="book-card" data-mentor="marx">
                 <div class="book-cover">资本论</div>
                 <div class="book-info">
-                    <div class="book-title">《资本论》第三卷</div>
+                    <div class="book-title">《资本论》第三卷（上）</div>
                     <div class="book-author">卡尔·马克思</div>
                 <div class="book-quote">“资本主义生产过程，就整体来看，是生产过程和流通过程的统一。”</div>
-                    <a href="books/《资本论第三卷》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《资本论第三卷》（上）.html" target="_blank" class="btn-read btn-single">阅读</a>
+                </div>
+            </div>
+
+      <div class="book-card" data-mentor="marx">
+                <div class="book-cover">资本论</div>
+                <div class="book-info">
+                    <div class="book-title">《资本论》第三卷（下）</div>
+                    <div class="book-author">卡尔·马克思</div>
+                <div class="book-quote">“高利贷资本作为生息资本的具有特征的形式，是同小生产，自耕农和小手工业主占优势的情况相适应的。”</div>
+                    <a href="books/《资本论第三卷》（下）.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1424,7 +1657,7 @@ width: 64px; height: 64px;
     <div class="book-info">
         <div class="book-title">《哥达纲领批判》</div>
         <div class="book-author">卡尔·马克思</div>
-        <div class="book-quote">“一步实际运动比一打纲领更重要。”</div>
+        <div class="book-quote">“在资本主义社会和共产主义社会之间，有一个从前者变为后者的革命转变时期。”</div>
         <a href="Article ge da pipan.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
@@ -1456,7 +1689,7 @@ width: 64px; height: 64px;
         <div class="book-title">《哲学的贫困》</div>
         <div class="book-author">卡尔·马克思</div>
         <div class="book-quote">“经济范畴只不过是生产的社会关系的理论表现，即其抽象。”</div>
-          <a href="books/《哲学的贫困》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+          <a href="books/《哲学的贫困》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -1496,17 +1729,17 @@ width: 64px; height: 64px;
         <div class="book-title">《雇佣劳动与资本》</div>
         <div class="book-author">卡尔·马克思</div>
  <div class="book-quote">“纺纱机是纺棉花的机器。只有在一定的关系下，它才成为资本。”</div>
-        <a href="books/《雇佣劳动与资本》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+        <a href="books/《雇佣劳动与资本》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
 <div class="book-card" data-mentor="marx">
 <div class="book-cover">法兰西阶级斗争</div>
     <div class="book-info">
-<div class="book-title book-title-france-class">《1848年至1850年的法兰西阶级斗争》</div>
+<div class="book-title book-title-long">《1848年至1850年的法兰西阶级斗争》</div>
         <div class="book-author">卡尔·马克思</div>
         <div class="book-quote">“革命是历史的火车头。”</div>
-         <a href="books/《法兰西阶级斗争》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+         <a href="books/《1848年至1850年的法兰西阶级斗争》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -1520,13 +1753,63 @@ width: 64px; height: 64px;
     </div>
 </div>
 
+<div class="book-card" data-mentor="marx">
+   <div class="book-cover long-title">评普鲁士最近的书报<br>检查令</div>
+    <div class="book-info">
+   <div class="book-title">《评普鲁士最近的书报检查令》</div>
+        <div class="book-author">卡尔·马克思</div>
+        <div class="book-quote">“真理像光一样，它很难谦逊；而且要它对谁谦逊呢？”</div>
+        <a href="books/《评普鲁士最近的书报检查令》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
+<div class="book-card" data-mentor="marx">
+   <div class="book-cover long-title">《国家制度和无政府<br>状态》一书摘要</div>
+    <div class="book-info">
+    <div class="book-title book-title-long">巴枯宁《国家制度和无政府状态》一书摘要</div>
+        <div class="book-author">卡尔·马克思</div>
+        <div class="book-quote">“如果巴枯宁先生哪怕是对工人合作工厂的管理者的地位有所了解，他关于统治权的一切狂想就彻底破灭了。”</div>
+        <a href="books/《巴枯宁“国家制度和无政府状态”一书摘要》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
+<div class="book-card" data-mentor="marx">
+ <div class="book-cover">工厂工人状况</div>
+    <div class="book-info">
+   <div class="book-title">《工厂工人状况》</div>
+        <div class="book-author">卡尔·马克思</div>
+        <div class="book-quote">“工厂视察员的报告无庸争辩地证明了：英国工厂制度中的卑劣现象正随着这个制度的增长而增长。”</div>
+        <a href="books/《工厂工人状况》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
+<div class="book-card" data-mentor="marx">
+ <div class="book-cover">关于自由贸易的演说</div>
+    <div class="book-info">
+   <div class="book-title">《关于自由贸易的演说》</div>
+        <div class="book-author">卡尔·马克思</div>
+        <div class="book-quote">“工人的工资和利润比较起来难道不是越来越低吗？工人的社会地位和资本家的地位比较起来是每况愈下，难道这还不清楚吗？”</div>
+        <a href="books/《关于自由贸易的演说》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
+<div class="book-card" data-mentor="marx">
+ <div class="book-cover">关于费尔巴哈的提纲</div>
+    <div class="book-info">
+   <div class="book-title">《关于费尔巴哈的提纲》</div>
+        <div class="book-author">卡尔·马克思</div>
+        <div class="book-quote">“费尔巴哈是从宗教上的自我异化，从世界被二重化为宗教世界和世俗世界这一事实出发的。”</div>
+        <a href="books/《关于费尔巴哈的提纲》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
 <div class="book-card" data-mentor="engels">
    <div class="book-cover long-title">社会主义从空想到科学<br>的发展</div>
     <div class="book-info">
 <div class="book-title">《社会主义从空想到科学的发展》</div>
         <div class="book-author">弗里德里希·恩格斯</div>
 <div class="book-quote">“现代社会主义，就其内容来说，首先是对现代社会中普遍存在的阶级对立以及生产中普遍存在的无政府状态这两个方面进行考察的结果。”</div>
-        <a href="books/《社会主义从空想到科学的发展》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+        <a href="books/《社会主义从空想到科学的发展》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -1536,7 +1819,7 @@ width: 64px; height: 64px;
       <div class="book-title book-title-long">《费尔巴哈和德国古典哲学的终结》</div>
         <div class="book-author">弗里德里希·恩格斯</div>
 <div class="book-quote">“全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。”</div>
-        <a href="books/《路德维希·费尔巴哈和德国古典哲学的终结》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+        <a href="books/《路德维希·费尔巴哈和德国古典哲学的终结》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -1546,7 +1829,7 @@ width: 64px; height: 64px;
         <div class="book-title">《家庭、私有制和国家的起源》</div>
         <div class="book-author">弗里德里希·恩格斯</div>
         <div class="book-quote">“国家是社会在一定发展阶段上的产物。”</div>
-        <a href="books/《家庭、私有制和国家的起源》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+        <a href="books/《家庭、私有制和国家的起源》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -1556,7 +1839,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《国民经济学批判大纲》</div>
                     <div class="book-author">弗里德里希·恩格斯</div>
                     <div class="book-quote">“自由主义经济学达到的唯一肯定的进步，就是阐述了私有制的各种规律。”</div>
-               <a href="books/《国民经济学批判大纲》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+               <a href="books/《国民经济学批判大纲》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1577,7 +1860,17 @@ width: 64px; height: 64px;
                     <div class="book-title">《反杜林论》</div>
                     <div class="book-author">弗里德里希·恩格斯</div>
                     <div class="book-quote">“一切社会变迁和政治变革的终极原因，应当到生产方式和交换方式的变更中去寻找。”</div>
-                    <a href="books/《反杜林论》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《反杜林论》.html" target="_blank" class="btn-read btn-single">阅读</a>
+                </div>
+            </div>
+
+ <div class="book-card" data-mentor="engels">
+                <div class="book-cover">威廉·沃尔弗</div>
+                <div class="book-info">
+                    <div class="book-title">《威廉·沃尔弗》</div>
+                    <div class="book-author">弗里德里希·恩格斯</div>
+                    <div class="book-quote">“马克思和我失去了一位最忠实的朋友，德国革命失去了一位价值无比的人。”</div>
+                    <a href="books/《威廉·沃尔弗》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1587,7 +1880,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《自然辩证法》</div>
                     <div class="book-author">弗里德里希·恩格斯</div>
                     <div class="book-quote">“生命是蛋白体的存在方式，这种存在方式的基本因素在于和它周围的外部自然界不断地新陈代谢。”</div>
-                   <a href="books/《自然辩证法》.pdf"  target="_blank" class="btn-read btn-single">阅读</a>
+                   <a href="books/《自然辩证法》.html"  target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1601,13 +1894,23 @@ width: 64px; height: 64px;
                 </div>
             </div>
 
+ <div class="book-card" data-mentor="engels">
+                <div class="book-cover">德国农民战争</div>
+                <div class="book-info">
+                    <div class="book-title">《德国农民战争》</div>
+                    <div class="book-author">弗里德里希·恩格斯</div>
+                    <div class="book-quote">“凡是中等地产和大地产占统治地位的地方，农业工人是农村中人数最多的阶级。”</div>
+                    <a href="books/《德国农民战争》.html" target="_blank" class="btn-read btn-single">阅读</a>
+                </div>
+            </div>
+
       <div class="book-card" data-mentor="engels">
                 <div class="book-cover">英国工人阶级状况</div>
                 <div class="book-info">
                     <div class="book-title">《英国工人阶级状况》</div>
                     <div class="book-author">弗里德里希·恩格斯</div>
                     <div class="book-quote">“工人一旦表明要摆脱现状，资产者就立刻成为他们的公开敌人。”</div>
-                   <a href="books/《英国工人阶级状况》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                   <a href="books/《英国工人阶级状况》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1617,7 +1920,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《在马克思墓前的讲话》</div>
                     <div class="book-author">弗里德里希·恩格斯</div>
                     <div class="book-quote">“他的英名和事业将永垂不朽！”</div>
-                    <a href="marx-speech.html" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《在马克思墓前的讲话》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1662,7 +1965,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《国家与革命》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“国家是阶级矛盾不可调和的产物和表现。”</div>
-                    <a href="books/《国家与革命》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《国家与革命》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1672,7 +1975,7 @@ width: 64px; height: 64px;
                     <div class="book-title book-title-long">《共产主义运动中的“左派”幼稚病》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“无产阶级专政是新阶级对更强大的敌人，对资产阶级进行的最奋勇和最无情的战争。”</div>
-                    <a href="books/《共产主义运动中的“左派”幼稚病》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《共产主义运动中的“左派”幼稚病》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1682,7 +1985,7 @@ width: 64px; height: 64px;
                    <div class="book-title">《怎么办？》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“只有以先进理论为指南的党，才能实现先进战士的作用。”</div>
-                   <a href="books/《怎么办？》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                   <a href="books/《怎么办？》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1692,17 +1995,17 @@ width: 64px; height: 64px;
                      <div class="book-title">《哲学笔记》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“可以把辩证法简要地规定为关于对立面的统一的学说。这样就会抓住辩证法的核心，可是这需要说明和发挥。”</div>
-                   <a href="books/《哲学笔记》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                   <a href="books/《哲学笔记》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
 <div class="book-card" data-mentor="lenin">
                <div class="book-cover long-title">社会民主党在民主革命中的两种策略</div>
                 <div class="book-info">
-             <div class="book-title book-title-france-class">《社会民主党在民主革命中的两种策略》</div>
+             <div class="book-title book-title-long">《社会民主党在民主革命中的两种策略》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“革命的结局将取决于工人阶级是成为在攻击专制制度方面强大有力但在政治上软弱无力的资产阶级助手，还是成为人民革命的领导者。”</div>
-                   <a href="books/《社会民主党在民主革命中的两种策略》.pdf"  target="_blank" class="btn-read btn-single">阅读</a>
+                   <a href="books/《社会民主党在民主革命中的两种策略》.html"  target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1727,6 +2030,16 @@ width: 64px; height: 64px;
             </div>
 
 <div class="book-card" data-mentor="lenin">
+                <div class="book-cover">非批判的批判</div>
+                <div class="book-info">
+                      <div class="book-title">《非批判的批判》</div>
+                    <div class="book-author">弗拉基米尔·列宁</div>
+                    <div class="book-quote">“很好，斯克沃尔佐夫先生！但是难道我只拿这个标志来区分工厂和工场手工业吗？”</div>
+                    <a href="books/《非批判的批判》.html" target="_blank" class="btn-read btn-single">阅读</a>
+                </div>
+            </div>
+
+<div class="book-card" data-mentor="lenin">
                   <div class="book-cover long-title">马克思主义和修正主义</div>
                 <div class="book-info">
                       <div class="book-title">《马克思主义和修正主义》</div>
@@ -1742,7 +2055,7 @@ width: 64px; height: 64px;
                       <div class="book-title">《俄国资本主义的发展》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“资本主义生产方式由于它的本性，使农业人口同非农业人口比起来不断减少。”</div>
-                         <a href="books/《俄国资本主义的发展》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                         <a href="books/《俄国资本主义的发展》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1762,7 +2075,7 @@ width: 64px; height: 64px;
                          <div class="book-title">《四月提纲》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“全部国家政权归工人代表苏维埃。”</div>
-                    <a href="books/《四月提纲》.html" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《论无产阶级在这次革命中的任务》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1773,6 +2086,16 @@ width: 64px; height: 64px;
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“如果忘记任何战争都不过是政治通过另一种手段的继续，那在理论上是完全错误的。”</div>
                     <a href="books/《无产阶级革命的军事纲领》.html" target="_blank" class="btn-read btn-single">阅读</a>
+                </div>
+            </div>
+
+<div class="book-card" data-mentor="lenin">
+               <div class="book-cover long-title">论无产阶级在这次革命中的任务</div>
+                <div class="book-info">
+                     <div class="book-title book-title-long">《论无产阶级在这次革命中的任务》</div>
+                    <div class="book-author">弗拉基米尔·列宁</div>
+                    <div class="book-quote">“拥护革命护国主义的广大阶层的群众无疑是真心诚意的，他们认为只是出于不得已才进行战争”</div>
+                    <a href="books/《论无产阶级在这次革命中的任务》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1822,7 +2145,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《唯物主义和经验批判主义》</div>
                     <div class="book-author">弗拉基米尔·列宁</div>
                     <div class="book-quote">“人的思维是否具有客观的真理性，这并不是一个理论的问题，而是一个实践的问题。”</div>
-                           <a href="books/《唯物主义和经验批判主义》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                           <a href="books/《唯物主义和经验批判主义》.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1911,10 +2234,10 @@ width: 64px; height: 64px;
         <div class="book-quote">“星星之火，可以燎原。”</div>
 
         <div class="download-group">
-              <a href="books/《毛泽东选集第一卷》.pdf" target="_blank" class="btn-read">第一卷</a>
-              <a href="books/《毛泽东选集第二卷》.pdf" target="_blank" class="btn-read">第二卷</a>
-              <a href="books/《毛泽东选集第三卷》.pdf" target="_blank" class="btn-read">第三卷</a>
-              <a href="books/《毛泽东选集第四卷》.pdf" target="_blank" class="btn-read">第四卷</a>
+              <a href="books/《毛泽东选集》第一卷.html" target="_blank" class="btn-read">第一卷</a>
+              <a href="books/《毛泽东选集》第二卷.html" target="_blank" class="btn-read">第二卷</a>
+              <a href="books/《毛泽东选集》第三卷.html" target="_blank" class="btn-read">第三卷</a>
+              <a href="books/《毛泽东选集》第四卷.html" target="_blank" class="btn-read">第四卷</a>
         </div>
     </div>
 </div>
@@ -1925,7 +2248,7 @@ width: 64px; height: 64px;
                     <div class="book-title">《毛泽东选集》第五卷</div>
                     <div class="book-author">毛泽东</div>
                     <div class="book-quote">“我们对问题要作全面的分析，才能解决得妥当。进还是退，上马还是下马，都要按照辩证法。”</div>
-                    <a href="books/毛泽东选集第五卷.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+                    <a href="books/《毛泽东选集》第五卷.html" target="_blank" class="btn-read btn-single">阅读</a>
                 </div>
             </div>
 
@@ -1956,7 +2279,7 @@ width: 64px; height: 64px;
         <div class="book-title">《反对本本主义》</div>
         <div class="book-author">毛泽东</div>
 <div class="book-quote">“瞎说一顿之不能解决问题是大家明了的，那末，停止你的发言权有什么不公道呢？”</div>
-        <a href="books/《反对本本主义》.pdf" target="_blank" class="btn-read btn-single">阅读</a>
+        <a href="books/《反对本本主义》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -1982,24 +2305,13 @@ width: 64px; height: 64px;
     </div>
 </div>
 
-
 <div class="book-card" data-mentor="mao">
-    <div class="book-cover">毛泽东年谱</div>
+       <div class="book-cover long-title">人的正确思想是从<br>哪里来的？</div>
     <div class="book-info">
-        <div class="book-title">《毛泽东年谱》</div>
-        <div class="book-author">中共中央文献研究室</div>
-        <div class="book-quote">“把马克思列宁主义的普遍真理同中国革命的具体实际结合起来。”</div>
-        <button type="button" class="btn-read btn-single" onclick="toggleNianpuModal(true)" style="width: 100%; border: none; cursor: pointer; font-family: inherit;">阅读</button>
-    </div>
-</div>
-
-<div class="book-card" data-mentor="mao">
-    <div class="book-cover">毛泽东文集</div>
-    <div class="book-info">
-        <div class="book-title">《毛泽东文集》</div>
+        <div class="book-title">《人的正确思想是从哪里来的？》</div>
         <div class="book-author">毛泽东</div>
-        <div class="book-quote">“没有调查，没有发言权。”</div>
-        <button type="button" class="btn-read btn-single" onclick="toggleWenjiModal(true)" style="width: 100%; border: none; cursor: pointer; font-family: inherit;">阅读</button>
+<div class="book-quote">“人的正确思想，只能从社会实践中来，只能从社会的生产斗争、阶级斗争和科学实验这三项实践中来。”</div>
+        <a href="books/《人的正确思想是从哪里来的？》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
 
@@ -2032,6 +2344,49 @@ width: 64px; height: 64px;
         <a href="books/《新民主主义论》.html" target="_blank" class="btn-read btn-single">阅读</a>
     </div>
 </div>
+
+<div class="book-card" data-mentor="mao">
+      <div class="book-cover long-title">《政治经济学教科书》<br>谈话</div>
+    <div class="book-info">
+        <div class="book-title book-title-long">读苏联《政治经济学教科书》的谈话（节选）</div>
+        <div class="book-author">毛泽东</div>
+<div class="book-quote">“存在是第一性的，思维是第二性的，只要肯定了这一条，我们就同唯心主义划清界限了。”</div>
+        <a href="books/《读苏联〈政治经济学教科书〉的谈话（节选）》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
+<div class="book-card" data-mentor="mao">
+      <div class="book-cover long-title">吸取历史教训，反对大国沙文主义</div>
+    <div class="book-info">
+         <div class="book-title book-title-long">《吸取历史教训，反对大国沙文主义》</div>
+        <div class="book-author">毛泽东</div>
+<div class="book-quote">“我们社会主义国家必须想些办法。当然，没有集中和统一是不行的，要保持一致。”</div>
+        <a href="books/《吸取历史教训，反对大国沙文主义》.html" target="_blank" class="btn-read btn-single">阅读</a>
+    </div>
+</div>
+
+
+<div class="book-card" data-mentor="mao">
+    <div class="book-cover">毛泽东年谱</div>
+    <div class="book-info">
+        <div class="book-title">《毛泽东年谱》</div>
+        <div class="book-author">中共中央文献研究室</div>
+        <div class="book-quote">“把马克思列宁主义的普遍真理同中国革命的具体实际结合起来。”</div>
+        <button type="button" class="btn-read btn-single" onclick="toggleNianpuModal(true)" style="width: 100%; border: none; cursor: pointer; font-family: inherit;">阅读</button>
+    </div>
+</div>
+
+<div class="book-card" data-mentor="mao">
+    <div class="book-cover">毛泽东文集</div>
+    <div class="book-info">
+        <div class="book-title">《毛泽东文集》</div>
+        <div class="book-author">毛泽东</div>
+        <div class="book-quote">“没有调查，没有发言权。”</div>
+        <button type="button" class="btn-read btn-single" onclick="toggleWenjiModal(true)" style="width: 100%; border: none; cursor: pointer; font-family: inherit;">阅读</button>
+    </div>
+</div>
+
+
 
 <div class="book-card" data-mentor="mao">
    <div class="book-cover long-title">读社会主义政治经济学<br>批注和谈话</div>
@@ -2249,20 +2604,7 @@ width: 64px; height: 64px;
         </div>
     </main>
 
-<div class="library-modal is-hidden" id="searchChoiceModal" aria-hidden="true">
-        <div class="library-panel" role="dialog" aria-modal="true" aria-labelledby="searchChoiceModalTitle">
-            <button type="button" class="library-close-btn" onclick="toggleSearchChoiceModal(false)" aria-label="关闭选择窗口">×</button>
 
-  <h2 class="library-title library-star-title" id="searchChoiceModalTitle">
-                <img src="liandao.svg" alt="镰刀" aria-hidden="true" draggable="false">
-            </h2>
-
-            <div class="library-choice-box">
-                <button class="library-choice-btn" onclick="openLiteratureSearch()">文献检索</button>
-      <a href="search.html" class="library-choice-btn" target="_blank" onclick="toggleSearchChoiceModal(false)">马列辞典</a>
-            </div>
-        </div>
-    </div>
 
 <div id="searchModal" class="search-modal" onclick="closeSearch(event)">
         <div class="search-box-wrapper">
@@ -2345,6 +2687,14 @@ width: 64px; height: 64px;
     </footer>
 
 <script>
+
+// === 自动识别书籍标题是否需要悬挂缩进 ===
+document.querySelectorAll('.book-title').forEach(title => {
+    title.classList.toggle(
+        'book-title-hanging',
+        title.textContent.trim().startsWith('《')
+    );
+});
      
 
 // === 自动建立《经典文库》搜索数据库 ===
@@ -2651,52 +3001,78 @@ window.addEventListener('resize', function () {
     }
 });
 
-// === 🚀 搜索分支枢纽控制系统 ===
-const searchChoiceModal = document.getElementById('searchChoiceModal');
+// === 理论工具：索引菜单 ===
+const searchChoiceModal =
+    document.getElementById('searchChoiceModal');
 
-let searchChoiceCloseTimer = null;
+const theoryToolsBtn =
+    document.getElementById('theoryToolsBtn');
 
+const siteIndexMask =
+    document.querySelector('.site-index-mask');
+
+
+// 打开与关闭理论工具菜单
 function toggleSearchChoiceModal(show) {
-    clearTimeout(searchChoiceCloseTimer);
 
-    if (show) {
-        searchChoiceModal.classList.remove('is-hidden', 'is-closing');
-        searchChoiceModal.setAttribute('aria-hidden', 'false');
-    } else {
-        searchChoiceModal.classList.add('is-closing');
-        searchChoiceModal.setAttribute('aria-hidden', 'true');
-
-        searchChoiceCloseTimer = setTimeout(() => {
-            searchChoiceModal.classList.add('is-hidden');
-            searchChoiceModal.classList.remove('is-closing');
-        }, 250);
+    if (!show &&
+        searchChoiceModal.contains(document.activeElement)) {
+        theoryToolsBtn.focus({ preventScroll: true });
     }
+
+    document.body.classList.toggle(
+        'site-index-open',
+        show
+    );
+
+    searchChoiceModal.setAttribute(
+        'aria-hidden',
+        String(!show)
+    );
+
+    searchChoiceModal.inert = !show;
+
+    theoryToolsBtn.setAttribute(
+        'aria-expanded',
+        String(show)
+    );
 }
 
-// 🚀 无缝接力引擎：从“枢纽弹窗”切换到“文献搜索框”
-function openLiteratureSearch() {
-    // 1. 先关闭枢纽选择弹窗
+
+// 点击理论工具按钮：打开或关闭
+theoryToolsBtn.addEventListener('click', () => {
+
+    toggleSearchChoiceModal(
+        !document.body.classList.contains('site-index-open')
+    );
+
+});
+
+
+// 点击菜单之外关闭
+siteIndexMask.addEventListener('click', () => {
     toggleSearchChoiceModal(false);
-    
-    // 2. 极其丝滑的延迟：等待枢纽弹窗完成 0.25 秒的淡出动画后，再让白色高斯模糊的搜索框浮现！
-    setTimeout(() => {
-        toggleSearchModal(true);
-    }, 250); 
-}
-
-// 战术防御：点击空白遮罩层自动关闭
-searchChoiceModal.addEventListener('click', event => {
-    if (event.target === searchChoiceModal) {
-        toggleSearchChoiceModal(false);
-    }
 });
 
-// 战术防御：按 ESC 键全局秒切关闭
+
+// Esc 键关闭菜单
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !searchChoiceModal.classList.contains('is-hidden')) {
+
+    if (
+        event.key === 'Escape' &&
+        document.body.classList.contains('site-index-open')
+    ) {
         toggleSearchChoiceModal(false);
+        theoryToolsBtn.focus({ preventScroll: true });
     }
+
 });
+
+
+function openLiteratureSearch() {
+    toggleSearchChoiceModal(false);
+    toggleSearchModal(true);
+}
 
 const SEARCH_FADE_DURATION = 250;
 let searchCloseTimer = null;
