@@ -1984,8 +1984,14 @@ blockquote.quote-line .signature-meta { text-indent: 0; margin: 18px 0 0 auto; }
 .article-body .holy-comparison-table td p {margin:0;}
 .section-block > .preface-author,.section-block > .holy-source-author {font-size:24px;line-height:1.6;letter-spacing:1px;}
 @media(max-width:768px){
- .article-header .holy-authors {gap:18px;}
- .article-header .holy-authors .marx-signature {max-width:44%;}
+.article-header .holy-authors {
+    gap: 12px;
+    flex-direction: column;
+}
+.article-header .holy-authors .marx-signature {
+    width: 200px;
+    max-width: 100%;
+}
  .article-body .holy-source-intro {margin:18px 0 18px auto;}
  .section-block > .preface-author,.section-block > .holy-source-author {font-size:20px;letter-spacing:0;}
 }
