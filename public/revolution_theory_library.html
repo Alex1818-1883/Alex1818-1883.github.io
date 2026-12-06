@@ -95,43 +95,223 @@
         }
 
 
-        .nav-links {
-            display: flex;
-            gap: 15px;
-        }
+/* === 理论工具：顶部按钮 === */
+.nav-links {
+    display: flex;
+    gap: 15px;
+    position: relative;
+}
 
-        .nav-links a {
-            display: inline-block;
+.nav-tool-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-block;
+    position: relative;
+    z-index: 235;
 
-            color: #CC0000;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
+    margin-left: 15px;
+    padding: 8px 22px;
 
-            padding: 8px 22px;
+    border: 2px solid #CC0000;
+    border-radius: 30px;
+    background-color: transparent;
+    color: #CC0000;
 
-            border: 2px solid #CC0000;
-            border-radius: 30px;
+    font: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
 
-            transform: scale(1) translateZ(0);
-            will-change: transform;
-            backface-visibility: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 
-            transition:
-                transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                background-color 0.3s ease,
-                color 0.3s ease;
-        }
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
 
-        .nav-links a:hover {
-            color: #FFFFFF;
-            background-color: #CC0000;
-            transform: scale(1.1) translateY(-3px) translateZ(0);
-        }
+/* 电脑端仅保留颜色变化 */
+@media (hover: hover) and (pointer: fine) {
+    .nav-tool-btn:hover {
+        background-color: #CC0000;
+        color: #FFFFFF;
+    }
+}
 
-        .nav-links a:active {
-            transform: scale(0.95) translateZ(0);
-        }
+/* 手机端按下反馈 */
+.nav-tool-btn:active {
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+/* === 首页九宫格同款索引菜单 === */
+.site-index-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 230;
+
+    background: transparent;
+    pointer-events: none;
+}
+
+body.site-index-open .site-index-mask {
+    pointer-events: auto;
+}
+
+/* 菜单渐显渐隐 */
+.site-index-drawer {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    z-index: 240;
+
+    width: 310px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.22s ease,
+        visibility 0s linear 0.22s;
+}
+
+body.site-index-open .site-index-drawer {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.22s ease,
+        visibility 0s;
+}
+
+/* 白底红边索引牌 */
+.site-index-panel {
+    background-color: #FFFFFF;
+
+    border: 1px solid #FFCCCC;
+    border-left: 6px solid #CC0000;
+    border-radius: 12px;
+
+    padding: 28px 22px 24px 24px;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 中文标题与英文小标题 */
+.site-index-panel h2 {
+    color: #CC0000;
+    font-weight: 900;
+    margin-bottom: 22px;
+    line-height: 1.2;
+}
+
+.site-index-panel h2 span {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.site-index-panel h2 em {
+    display: block;
+    margin-top: 6px;
+
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #A80000;
+}
+
+/* 理论工具菜单入口 */
+.site-index-panel a,
+.site-index-panel button {
+    appearance: none;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    border: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.6;
+    letter-spacing: 1px;
+
+    text-align: left;
+    text-decoration: none;
+    color: #A80000;
+
+    padding: 11px 14px;
+    margin-bottom: 14px;
+
+    border-radius: 999px;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.site-index-panel a:last-child,
+.site-index-panel button:last-child {
+    margin-bottom: 0;
+}
+
+/* 与首页菜单一致的浅粉色悬停反馈 */
+@media (hover: hover) and (pointer: fine) {
+    .site-index-panel a:hover,
+    .site-index-panel button:hover {
+        color: #FF0000;
+        background-color: #FFF5F5;
+    }
+}
+
+.site-index-panel a:active,
+.site-index-panel button:active {
+    color: #FF0000;
+    background-color: #FFF5F5;
+}
+
+/* 菜单入口之间的淡红虚线 */
+.site-index-panel a:not(:last-child)::after,
+.site-index-panel button:not(:last-child)::after {
+    content: "";
+    position: absolute;
+
+    left: 14px;
+    right: 14px;
+    bottom: -7px;
+
+    border-bottom: 1px dashed #F1CACA;
+    pointer-events: none;
+}
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+    .site-index-drawer {
+        position: fixed;
+
+        top: 122px;
+        right: 16px;
+        left: auto;
+
+        width: min(310px, calc(100vw - 32px));
+    }
+
+    .site-index-panel a,
+    .site-index-panel button {
+        font-weight: 900;
+    }
+}
+
 
 /* === 搜索弹窗：白幕渐显 + 搜索框轻微下落 === */
 .search-modal {
@@ -175,6 +355,7 @@
         opacity 0.25s ease;
 }
 
+/* 搜索框居中容器：仅渐显渐隐 */
 .search-box-wrapper {
     position: absolute;
     top: 20%;
@@ -184,21 +365,17 @@
     max-width: 650px;
 
     opacity: 0;
-    transform: translate(-50%, -14px);
+    transform: translateX(-50%);
 
-    transition:
-        opacity 0.28s ease,
-        transform 0.28s ease;
+    transition: opacity 0.25s ease;
 }
 
 .search-modal.is-visible .search-box-wrapper {
     opacity: 1;
-    transform: translate(-50%, 0);
 }
 
 .search-modal.is-closing .search-box-wrapper {
     opacity: 0;
-    transform: translate(-50%, -10px);
 }
 
 .search-input {
@@ -259,6 +436,7 @@
     color: #333333;
 
     border-bottom: 1px solid #FFF0F0;
+    border-radius: 14px;
 
     transition: background-color 0.2s ease;
 }
@@ -542,21 +720,24 @@ justify-self: start;
             flex: 1;
         }
 
-        .book-title {
-            font-size: 22px;
-            color: #CC0000;
-            font-weight: bold;
-            margin-bottom: 8px;
-            margin-left: -10px;
-            line-height: 1.45;
-        }
+.book-title {
+    font-size: 22px;
+    color: #CC0000;
+    font-weight: bold;
+    margin-bottom: 8px;
 
-        .book-title-long {
-            font-size: 20px;
-        }
-.book-title-extra-long {
-    font-size: 18px;
-    line-height: 1.45;
+    margin-left: -10px;
+}
+
+/* 长标题字号 */
+.book-title-long {
+    font-size: 20px;
+}
+
+/* 仅对以书名号开头的标题设置悬挂缩进 */
+.book-title.book-title-hanging {
+    padding-left: 1em;
+    text-indent: -1em;
 }
 
 .book-author {
@@ -966,7 +1147,7 @@ footer h3 {
                 width: 100%;
             }
 
-            .nav-links a {
+.nav-tool-btn {
                 margin-left: 0;
                 font-size: 16px;
                 padding: 6px 22px;
@@ -1056,16 +1237,10 @@ footer h3 {
                 padding: 26px;
             }
 
-            .book-title {
-                font-size: 21px;
-            }
-
-            .book-title-long {
-                font-size: 19px;
-            }
-.book-title-extra-long {
-    font-size: 17px;
-    line-height: 1.45;
+/* === 手机端：书籍标题加粗并取消字间距 === */
+.book-title {
+    font-weight: 900;
+    letter-spacing: 0;
 }
 
 .book-desc {
@@ -1092,7 +1267,45 @@ footer h3 {
         <a href="index.html" class="logo"><span class="star">★</span> 马列毛主义万岁！</a>
 
 <div class="nav-links">
-    <a href="javascript:void(0)" onclick="toggleSearchChoiceModal(true)">理论工具</a>
+
+    <button type="button"
+            class="nav-tool-btn"
+            id="theoryToolsBtn"
+            aria-expanded="false"
+            aria-controls="searchChoiceModal">
+        理论工具
+    </button>
+
+    <div class="site-index-mask" aria-hidden="true"></div>
+
+    <aside class="site-index-drawer"
+           id="searchChoiceModal"
+           aria-hidden="true"
+           inert>
+
+        <div class="site-index-panel">
+
+            <h2>
+                <span>革命万岁</span>
+                <em>Viva Revolution</em>
+            </h2>
+
+            <button type="button"
+                    onclick="openLiteratureSearch()">
+                文献检索
+            </button>
+
+            <a href="search.html"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="toggleSearchChoiceModal(false)">
+                马列辞典
+            </a>
+
+        </div>
+
+    </aside>
+
 </div>
     </header>
 
@@ -1120,20 +1333,7 @@ footer h3 {
         <section class="books-grid" id="booksGrid"></section>
     </main>
 
-<div class="library-modal is-hidden" id="searchChoiceModal" aria-hidden="true">
-        <div class="library-panel" role="dialog" aria-modal="true" aria-labelledby="searchChoiceModalTitle">
-            <button type="button" class="library-close-btn" onclick="toggleSearchChoiceModal(false)" aria-label="关闭选择窗口">×</button>
 
-            <h2 class="library-title library-star-title" id="searchChoiceModalTitle">
-                <img src="liandao.svg" alt="镰刀" aria-hidden="true" draggable="false">
-            </h2>
-
-            <div class="library-choice-box">
-                <button class="library-choice-btn" onclick="openLiteratureSearch()">文献检索</button>
-                <a href="search.html" class="library-choice-btn" target="_blank" onclick="toggleSearchChoiceModal(false)">马列辞典</a>
-            </div>
-        </div>
-    </div>
 
     <div id="searchModal" class="search-modal" onclick="closeSearch(event)">
         <div class="search-box-wrapper">
@@ -1798,11 +1998,11 @@ function renderBooks() {
 grid.innerHTML = BOOKS.map((book, index) => {
     const categories = getBookCategories(book).join(" ");
     const coverClass = book.longCover ? "book-cover long-title" : "book-cover";
-const titleClass = book.extraLongTitle
-    ? "book-title book-title-extra-long"
-    : book.longTitle
-        ? "book-title book-title-long"
-        : "book-title";
+const titleClass = [
+    "book-title",
+    (book.longTitle || book.extraLongTitle) ? "book-title-long" : "",
+    book.title.trim().startsWith("《") ? "book-title-hanging" : ""
+].filter(Boolean).join(" ");
 
         const readButtons = book.parts
             ? `
@@ -1947,38 +2147,79 @@ const searchModal = document.getElementById("searchModal");
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
 
-// === 🚀 搜索分支枢纽控制系统 ===
-const searchChoiceModal = document.getElementById('searchChoiceModal');
+// === 理论工具：索引菜单 ===
+const searchChoiceModal =
+    document.getElementById('searchChoiceModal');
 
-let searchChoiceCloseTimer = null;
+const theoryToolsBtn =
+    document.getElementById('theoryToolsBtn');
 
+const siteIndexMask =
+    document.querySelector('.site-index-mask');
+
+
+// 打开与关闭理论工具菜单
 function toggleSearchChoiceModal(show) {
-    clearTimeout(searchChoiceCloseTimer);
 
-    if (show) {
-        searchChoiceModal.classList.remove('is-hidden', 'is-closing');
-        searchChoiceModal.setAttribute('aria-hidden', 'false');
-    } else {
-        searchChoiceModal.classList.add('is-closing');
-        searchChoiceModal.setAttribute('aria-hidden', 'true');
-
-        searchChoiceCloseTimer = setTimeout(() => {
-            searchChoiceModal.classList.add('is-hidden');
-            searchChoiceModal.classList.remove('is-closing');
-        }, 250);
+    if (!show &&
+        searchChoiceModal.contains(document.activeElement)) {
+        theoryToolsBtn.focus({ preventScroll: true });
     }
+
+    document.body.classList.toggle(
+        'site-index-open',
+        show
+    );
+
+    searchChoiceModal.setAttribute(
+        'aria-hidden',
+        String(!show)
+    );
+
+    searchChoiceModal.inert = !show;
+
+    theoryToolsBtn.setAttribute(
+        'aria-expanded',
+        String(show)
+    );
 }
 
+
+// 点击理论工具按钮：打开或关闭
+theoryToolsBtn.addEventListener('click', () => {
+
+    toggleSearchChoiceModal(
+        !document.body.classList.contains('site-index-open')
+    );
+
+});
+
+
+// 点击菜单之外关闭
+siteIndexMask.addEventListener('click', () => {
+    toggleSearchChoiceModal(false);
+});
+
+
+// Esc 键关闭菜单
+document.addEventListener('keydown', event => {
+
+    if (
+        event.key === 'Escape' &&
+        document.body.classList.contains('site-index-open')
+    ) {
+        toggleSearchChoiceModal(false);
+        theoryToolsBtn.focus({ preventScroll: true });
+    }
+
+});
+
+
+// 菜单渐隐与搜索框渐显同时进行
 function openLiteratureSearch() {
     toggleSearchChoiceModal(false);
-    setTimeout(() => { toggleSearchModal(true); }, 250); 
+    toggleSearchModal(true);
 }
-
-searchChoiceModal.addEventListener('click', event => {
-    if (event.target === searchChoiceModal) {
-        toggleSearchChoiceModal(false);
-    }
-});
 
 const SEARCH_FADE_DURATION = 250;
 let searchCloseTimer = null;
@@ -2067,9 +2308,6 @@ const matches = LIBRARY_DATA.filter(book => {
 
 document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
-        if (!searchChoiceModal.classList.contains("is-hidden")) {
-            toggleSearchChoiceModal(false);
-        }
         if (searchModal.classList.contains("is-visible")) {
             toggleSearchModal(false);
         }
