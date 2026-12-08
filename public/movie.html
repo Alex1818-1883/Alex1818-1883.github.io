@@ -2484,7 +2484,13 @@ header {
         const categoryButtons = document.getElementById("categoryButtons");
         const danceGrid = document.getElementById("danceGrid");
         const videoModal = document.getElementById("videoModal");
-        const videoPlayer = document.getElementById("videoPlayer");
+let videoPlayer = document.getElementById("videoPlayer");
+
+// 保留播放器属性作为模板
+const videoPlayerTemplate = videoPlayer.cloneNode(false);
+
+// 不在页面中长期保留 iframe
+videoPlayer.remove();
 const videoStatus = document.getElementById("videoStatus");
 const videoModalTitle = document.getElementById("videoModalTitle");
 const videoCloseBtn = document.getElementById("videoCloseBtn");
@@ -2837,10 +2843,14 @@ const sections = [
 }
 
 function openVideoModal(dance) {
-    if (!dance) return;
+    if (!dance || videoModal.classList.contains("is-visible")) return;
+
+    // 每次打开都创建全新的 iframe，暂不插入页面。
+    const player = videoPlayerTemplate.cloneNode(false);
+    videoPlayer = player;
 
     videoModalTitle.textContent = dance.title;
-    videoPlayer.title = `${dance.title}视频播放器`;
+    player.title = `${dance.title}视频播放器`;
 
     renderVideoExtra(dance);
     clearVideoError();
@@ -2849,9 +2859,6 @@ function openVideoModal(dance) {
         videoScroll.scrollTop = 0;
     }
 
-    /*
-     * 先打开弹窗，使加载画面立刻出现。
-     */
     videoModal.classList.add("is-visible");
     videoModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
@@ -2862,69 +2869,46 @@ function openVideoModal(dance) {
             : "";
 
     if (embedSrc) {
-        /*
-         * 在B站播放器出现之前，
-         * 先显示网站自己的加载动画。
-         */
         showVideoLoading();
 
-        /*
-         * 下一帧再设置iframe地址，
-         * 让浏览器有机会先绘制弹窗和加载动画。
-         */
-        requestAnimationFrame(() => {
-            if (!videoModal.classList.contains("is-visible")) {
+        player.addEventListener("load", () => {
+            if (videoPlayer !== player || !player.isConnected ||
+                !videoModal.classList.contains("is-visible")) {
                 return;
             }
 
-            videoPlayer.src = embedSrc;
+            hideVideoLoading();
+        });
+
+        requestAnimationFrame(() => {
+            if (videoPlayer !== player ||
+                !videoModal.classList.contains("is-visible")) {
+                return;
+            }
+
+            // 先设置视频地址，再插入 iframe
+            // 避免额外的浏览器导航记录
+            player.src = embedSrc;
+            videoFrame.prepend(player);
         });
     } else {
-        videoPlayer.src = "about:blank";
         showVideoError();
     }
 }
 
-videoPlayer.addEventListener("load", () => {
-    const currentSrc = videoPlayer.getAttribute("src");
-
-    /*
-     * about:blank载入时不处理。
-     */
-    if (!currentSrc || currentSrc === "about:blank") {
-        return;
-    }
-
-    /*
-     * 弹窗已经关闭时不处理旧的载入事件。
-     */
-    if (!videoModal.classList.contains("is-visible")) {
-        return;
-    }
-
-    hideVideoLoading();
-});
-
 function closeVideoModal() {
     if (!videoModal.classList.contains("is-visible")) return;
 
-    /*
-     * 先关闭弹窗状态。
-     */
     videoModal.classList.remove("is-visible");
     videoModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
 
-    /*
-     * 清理所有播放器状态。
-     */
     videoLoading.classList.remove("is-visible");
     videoStatus.classList.remove("is-visible");
 
-    videoPlayer.style.visibility = "hidden";
-    videoPlayer.src = "about:blank";
+    // 直接销毁 iframe，不再跳转到 about:blank。
+    videoPlayer.remove();
 }
-
 
 /*
  * 网站自己的视频全屏功能
