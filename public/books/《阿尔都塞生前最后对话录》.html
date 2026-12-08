@@ -1,0 +1,3730 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>阿尔都塞生前最后对话录</title>
+<link href="../red.ico" rel="icon" type="image/x-icon"/>
+<!-- 阅读位置恢复时的淡入过渡 -->
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Helvetica Neue", sans-serif;
+            background-color: #FDFDFD;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+::selection {
+            background-color: #CC0000;
+            color: #FFFFFF;           
+        }
+        ::-moz-selection { 
+            background-color: #CC0000;
+            color: #FFFFFF;
+        }
+
+        /* === 顶部导航栏 === */
+        header {
+       background-color: transparent;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #CC0000;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            transform: scale(1) translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: left center;
+        }
+
+        .logo .star {
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.15) translateZ(0);
+        }
+
+        .logo:hover .star {
+            transform: scale(1.4) rotate(36deg) translateZ(0);
+            color: #FFD700;
+        }
+
+
+ .nav-links a {
+    display: inline-block;
+    color: #CC0000;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+
+    margin-left: 15px;
+    padding: 8px 22px;
+    border: 2px solid #CC0000;
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transform: scale(1) translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+
+    transition:
+        transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* 电脑端：保留原有鼠标悬停动画 */
+@media (hover: hover) and (pointer: fine) {
+    .nav-links a:hover {
+        color: #FFFFFF;
+        background-color: #CC0000;
+        transform: scale(1.1) translateY(-3px) translateZ(0);
+    }
+
+    .nav-links a:active {
+        transform: scale(0.95) translateZ(0);
+    }
+}
+
+/* 手机端：仅在手指按下时显示交互效果 */
+@media (hover: none), (pointer: coarse) {
+    .nav-links a:active {
+        color: #FFFFFF;
+        background-color: #CC0000;
+        transform: scale(1.1) translateY(-3px) translateZ(0);
+    }
+}
+
+        .nav-placeholder {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* === 文章头部 === */
+        .article-header {
+            text-align: center;
+            padding: 80px 30px 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .article-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #DD0000;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+            line-height: 1.4;
+        }
+
+        .article-subtitle {
+            color: #A80000;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .article-author {
+            margin-bottom: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .marx-signature {
+            width: 250px;
+            height: auto;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .article-start-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+
+            width: 100vw;
+            margin: 28px 0 0;
+            margin-left: calc(50% - 50vw);
+
+            color: #CC0000;
+            font-size: 36px;
+            line-height: 1;
+        }
+
+        .article-start-divider::before,
+        .article-start-divider::after {
+            content: "";
+            display: block;
+            flex: 1;
+            height: 3px;
+            background: #CC0000;
+            border-radius: 999px;
+        }
+
+        /* === 主体 === */
+        main {
+            flex: 1;
+            padding: 0px 30px 60px;
+        }
+
+.article-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+/* === 目录索引：中马库式窄目录 === */
+.toc-panel {
+    width: min(760px, 100%);
+    margin: 0 auto 46px;
+    padding: 30px 42px 30px 46px;
+
+    background-color: #FFFFFF;
+
+    border: none;
+    border-left: 7px solid #CC0000;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.045);
+    overflow: hidden;
+}
+
+.toc-main-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* === 电脑端目录双列纵向排列 === */
+@media (min-width: 769px) {
+    .toc-main-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(1, auto);
+        grid-auto-flow: column;
+        align-items: start;
+        justify-items: start;
+        gap: 18px 30px;
+    }
+}
+
+.toc-main-list a {
+    color: #333333;
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.7;
+    letter-spacing: 0;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+
+    transition: color 0.2s ease;
+}
+
+.toc-main-list a:hover {
+    color: #CC0000;
+}
+
+.toc-main-list .toc-meta {
+    color: #555555;
+    font-weight: 400;
+}
+
+.toc-part-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 46px;
+
+    margin-top: 28px;
+}
+
+.toc-part-list a {
+    color: #333333;
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+
+    transition: color 0.2s ease;
+}
+
+.toc-part-list a:hover {
+    color: #CC0000;
+}
+
+        /* === 正文 === */
+        .article-body {
+            font-size: 18px;
+            line-height: 2.0;
+            color: #333333;
+            text-align: justify;
+        }
+
+     .section-block > p {
+    margin-bottom: 0;
+    text-indent: 2em;
+}
+
+.section-block > p.small-meta,
+.section-block > p.quote-line,
+.section-block > p.signature-meta,
+.section-block > p.letter-salutation {
+    text-indent: 0;
+}
+
+        .article-body strong {
+            color: #CC0000;
+        }
+
+.article-body .bold-black {
+    color: #111111;
+    font-weight: 900;
+}
+
+.quote-line .bold-black {
+    color: #111111;
+    font-weight: 900;
+}
+
+
+
+        .section-block {
+            scroll-margin-top: 40px;
+            margin-bottom: 52px;
+        }
+
+        .section-heading {
+            color: #CC0000;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-align: center;
+            margin: 54px 0 28px;
+        }
+
+  .section-subheading {
+    color: #A80000;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 38px 0 18px;
+    text-align: center;
+}
+
+        .small-meta {
+            color: #666666;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+.signature-meta {
+    width: fit-content;
+    margin: 22px 0 0 auto;
+
+    text-indent: 0;
+    text-align: left;
+
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.signature-meta span {
+    display: block;
+    text-align: left;
+}
+
+.letter-salutation {
+    margin-bottom: 0;
+    text-indent: 0;
+}
+
+.quote-line {
+    width: min(860px, 88%);
+    margin: 28px auto 28px;
+    padding: 18px 34px;
+
+    text-indent: 0;
+
+    color: #222222;
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 2;
+    text-align: justify;
+
+    background-color: #FFF7F7;
+
+    border: none;
+    border-left: 7px solid #CC0000;
+    border-radius: 18px;
+
+    box-shadow: none;
+}
+
+.section-block > p.quote-line {
+    margin: 42px auto 42px;
+}
+
+  .article-footnotes .note-number {
+    font-weight: 900;
+    color: #CC0000;
+}
+
+/* 正文内联注释编号：和 speech 页面一样，红色加粗，可点击 */
+.citation-ref {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: inline-block;
+
+    margin: 0 2px;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    color: #CC0000;
+    font: inherit;
+    font-size: 0.72em;
+    font-weight: 900;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+
+    position: relative;
+    top: -0.45em;
+
+    vertical-align: baseline;
+
+    transition: none;
+}
+
+.citation-ref:hover {
+    color: #FF0000;
+    background: transparent;
+}
+
+.citation-ref:focus-visible {
+    outline: none;
+    color: #FF0000;
+    background: transparent;
+}
+
+.section-heading .citation-ref {
+    font-size: 0.62em;
+    top: -0.55em;
+    margin-left: 6px;
+}
+
+/* 注释弹窗 */
+.footnote-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.48);
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.footnote-modal.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.footnote-panel {
+    width: min(680px, 100%);
+    max-height: 82vh;
+
+    background-color: #FFFFFF;
+
+    border: none;
+    border-left: 7px solid #CC0000;
+    border-radius: 18px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.footnote-header {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 32px 32px 0 42px;
+
+    background-color: #FFFFFF;
+    position: relative;
+    z-index: 2;
+}
+
+.footnote-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+
+    margin-right: 12px;
+    padding: 24px 32px 30px 42px;
+
+    scrollbar-gutter: stable;
+}
+
+
+
+.footnote-title {
+    color: #CC0000;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.footnote-text {
+    color: #333333;
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+}
+
+.footnote-text p {
+    margin: 0 0 16px;
+    text-indent: 0;
+}
+
+.footnote-text p:last-child {
+    margin-bottom: 0;
+}
+
+.footnote-close {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin-top: -2px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: transparent;
+    color: #CC0000;
+
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+
+    outline: none;
+    box-shadow: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.footnote-close::selection {
+    background: transparent;
+}
+
+.footnote-close:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.footnote-close:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.footnote-close:active {
+    outline: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+
+
+.footnote-close:hover {
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+        /* === 文献说明 === */
+        .article-source-note {
+            width: fit-content;
+            max-width: min(480px, 100%);
+            overflow-wrap: anywhere;
+            margin: 42px 0 0 auto;
+
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666666;
+
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+
+        /* === 注释区 === */
+        .article-footnotes {
+            margin-top: 58px;
+            color: #333333;
+        }
+
+        .article-footnotes::before {
+            content: "";
+            display: block;
+
+            width: 55%;
+            height: 0;
+
+            border-top: 2px dashed #CC0000;
+
+            margin-bottom: 26px;
+        }
+
+        .article-footnotes h2 {
+            font-size: 18px;
+            font-weight: 900;
+            color: #CC0000;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+.article-footnotes p {
+    margin-bottom: 50px;
+    text-indent: 0;
+
+    font-size: 16px;
+    line-height: 2.1;
+    color: #222222;
+    text-align: justify;
+}
+
+.article-footnotes p:last-child {
+    margin-bottom: 0;
+}
+
+
+        footer {
+            background-color: #CC0000;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer h3 {
+            font-size: 26px;
+            color: #FFFFFF;
+            letter-spacing: 4px;
+        }
+
+/* === 交互元素禁止选中：电脑端 + 手机端 === */
+.logo,
+.logo *,
+.nav-links a,
+.nav-links a *,
+.nav-placeholder,
+.nav-placeholder *,
+.marx-signature,
+.article-start-divider,
+.article-start-divider *,
+.toc-panel,
+.toc-panel *,
+.citation-ref,
+.citation-ref *,
+.footnote-close,
+.footnote-close *,
+footer h3 {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+
+    touch-action: manipulation;
+}
+
+/* 防止拖选时出现蓝底高亮 */
+.logo::selection,
+.logo *::selection,
+.nav-links a::selection,
+.nav-links a *::selection,
+.nav-placeholder::selection,
+.nav-placeholder *::selection,
+.marx-signature::selection,
+.article-start-divider::selection,
+.article-start-divider *::selection,
+.toc-panel::selection,
+.toc-panel *::selection,
+.citation-ref::selection,
+.citation-ref *::selection,
+.footnote-close::selection,
+.footnote-close *::selection,
+footer h3::selection {
+    background: transparent;
+}
+
+
+
+/* === 左侧目录索引牌 === */
+.category-index {
+    background-color: #FFFFFF;
+    border: 1px solid #FFCCCC;
+    border-left: 6px solid #CC0000;
+    border-radius: 12px;
+
+    padding: 28px 22px 24px 24px;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 索引标题 */
+.category-index h2 {
+    color: #CC0000;
+    font-weight: 900;
+    margin-bottom: 22px;
+    line-height: 1.2;
+}
+
+.category-index h2 span {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.category-index h2 em {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #A80000;
+}
+
+/* 每个目录项目 */
+.category-index a {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    color: #A80000;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    padding: 11px 14px;
+    margin-bottom: 14px;
+
+    border-radius: 999px;
+    transform: none;
+
+    transition: color 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.category-index a:last-child {
+    margin-bottom: 0;
+}
+
+.category-index a:hover {
+    color: #FF0000;
+    background-color: #FFF5F5;
+}
+
+/* 目录项目之间的淡红色虚线 */
+.category-index a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -7px;
+    border-bottom: 1px dashed #F1CACA;
+    pointer-events: none;
+}
+
+/* === 左侧红星按钮 === */
+.index-toggle {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    z-index: 220;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 60px;
+
+    padding: 0;
+    border: 2px solid #CC0000;
+    border-left: none;
+    border-radius: 0 18px 18px 0;
+
+    background-color: #FFFFFF;
+    color: #CC0000;
+
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease,
+                background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.index-star {
+    display: block;
+    width: 23px;
+    height: 23px;
+    transform: translateX(-1px) translateY(0.5px);
+    transform-origin: center;
+}
+
+body.index-ready .index-toggle {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.index-toggle:hover {
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+/* === 索引遮罩 === */
+.index-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 230;
+
+    background-color: transparent;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.index-open .index-mask {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 菜单打开时仍然可以点击红星关闭 */
+body.index-open .index-toggle {
+    z-index: 235;
+}
+
+/* === 左侧索引抽屉 === */
+.index-drawer {
+    position: fixed;
+    left: 58px;
+    top: 50%;
+    z-index: 240;
+
+    width: 310px;
+    height: auto;
+
+    padding: 0;
+
+    background-color: transparent;
+    border-right: none;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-50%);
+
+    transition: opacity 0.22s ease;
+}
+
+body.index-open .index-drawer {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%);
+}
+
+/* === 目录索引独立滚动区域 === */
+.index-drawer .category-index {
+    display: flex;
+    flex-direction: column;
+
+    max-height: min(530px, calc(100vh - 40px));
+    max-height: min(530px, calc(100dvh - 40px));
+
+    overflow: hidden;
+}
+
+.index-drawer .category-index h2 {
+    flex-shrink: 0;
+}
+
+.index-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 4px;
+
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: #CC0000 #FFF5F5;
+}
+
+.index-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.index-scroll::-webkit-scrollbar-track {
+    background-color: #FFF5F5;
+    border-radius: 999px;
+}
+
+.index-scroll::-webkit-scrollbar-thumb {
+    background-color: #CC0000;
+    border-radius: 999px;
+}
+
+/* === 手机端目录滚动条圆角修正 === */
+@media (max-width: 600px) {
+    @supports selector(::-webkit-scrollbar) {
+        .index-scroll {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+        }
+        .index-scroll::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+        }
+    }
+}
+
+.index-name {
+    overflow-wrap: anywhere;
+}
+
+/* === 索引交互元素禁止选中 === */
+.index-toggle,
+.index-toggle *,
+.index-drawer,
+.index-drawer * {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+}
+
+.index-toggle::selection,
+.index-toggle *::selection,
+.index-drawer::selection,
+.index-drawer *::selection {
+    background: transparent;
+}
+
+/* === 索引平板端适配 === */
+@media (max-width: 900px) {
+    .index-drawer {
+        left: 54px;
+        width: min(310px, calc(100vw - 72px));
+        padding: 0;
+    }
+
+    .category-index a {
+        display: flex;
+        margin-right: 0;
+        margin-bottom: 14px;
+        padding: 11px 14px;
+    }
+}
+
+/* === 索引手机端适配 === */
+@media (max-width: 600px) {
+    .index-toggle {
+        left: auto;
+        right: 0;
+top: auto;
+bottom: calc(36vh - 26px);
+bottom: calc(36svh - 26px);
+
+        width: 38px;
+        height: 52px;
+        padding: 0;
+
+        border: 2px solid #CC0000;
+        border-right: none;
+        border-radius: 14px 0 0 14px;
+
+     transform: none;
+
+        visibility: visible;
+
+        transition:
+            opacity 0.25s ease,
+            background-color 0.25s ease,
+            color 0.25s ease,
+            visibility 0s;
+    }
+
+    .index-star {
+        width: 21px;
+        height: 21px;
+        transform: translateX(1px) translateY(0.5px);
+    }
+
+    /* 停止操作后自动隐藏红星按钮 */
+    body.index-ready.index-idle:not(.index-open) .index-toggle {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0s linear 0.25s;
+    }
+
+/* 右侧目录索引 */
+.index-drawer {
+    left: auto;
+    right: 48px;
+    top: auto;
+    bottom: 50vh;
+    bottom: 50svh;
+
+    width: calc(100vw - 64px);
+
+    transform: translateY(50%);
+}
+
+body.index-open .index-drawer {
+    transform: translateY(50%);
+}
+
+.index-drawer .category-index {
+    max-height: min(530px, calc(100vh - 106px));
+    max-height: min(530px, calc(100svh - 106px));
+}
+
+
+
+
+  }
+
+
+
+
+
+  /* === 手机端 === */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+       .nav-links {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.nav-links a {
+    margin-left: 0;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 6px 22px;
+}
+
+.footnote-panel {
+    border-radius: 18px;
+    border-left-width: 6px;
+}
+
+
+.footnote-title {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+.footnote-text {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.footnote-header {
+    padding: 30px 22px 0 26px;
+    gap: 18px;
+}
+
+.footnote-scroll {
+    max-height: none;
+
+    margin-right: 8px;
+    padding: 22px 20px 26px 26px;
+}
+
+.footnote-close {
+    margin-top: -4px;
+}
+
+
+.quote-line {
+    width: 100%;
+    margin: 22px auto 22px;
+    padding: 16px 18px 16px 22px;
+
+    font-size: 15px;
+font-weight: 400;
+    line-height: 1.9;
+
+    background-color: #FFF7F7;
+
+    border: none;
+    border-left: 6px solid #CC0000;
+    border-radius: 16px;
+}
+
+.section-block > p.quote-line {
+    margin: 34px auto 34px;
+}
+            .article-header {
+                padding: 50px 20px 30px;
+            }
+
+            .article-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .article-subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .article-author {
+                margin-bottom: 34px;
+            }
+
+            .marx-signature {
+                width: 200px;
+            }
+
+.signature-meta {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+            .article-start-divider {
+                gap: 12px;
+                margin: 22px 0 0;
+                margin-left: calc(50% - 50vw);
+                font-size: 30px;
+            }
+
+            .article-start-divider::before,
+            .article-start-divider::after {
+                height: 3px;
+            }
+
+            main {
+                padding: 0 18px 50px;
+            }
+
+.toc-panel {
+    width: 100%;
+    padding: 24px 22px 24px 26px;
+    margin-bottom: 38px;
+
+    border-left-width: 6px;
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.toc-main-list {
+    gap: 14px;
+}
+
+.toc-main-list a {
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0;
+}
+
+.toc-part-list {
+    gap: 22px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.toc-part-list a {
+    font-size: 15px;
+}
+
+            .article-body {
+                font-size: 16px;
+                line-height: 1.9;
+            }
+
+            .section-heading {
+                font-size: 24px;
+                margin: 42px 0 22px;
+            }
+
+   .section-subheading {
+    font-size: 22px;
+    margin: 30px 0 14px;
+}
+
+            .small-meta {
+                font-size: 14px;
+            }
+
+            .article-source-note {
+                font-size: 14px;
+                line-height: 1.7;
+                margin-top: 30px;
+            }
+
+            .article-footnotes {
+                margin-top: 46px;
+            }
+
+            .article-footnotes::before {
+                width: 62%;
+                height: 0;
+                border-top: 2px dashed #CC0000;
+                margin-bottom: 22px;
+            }
+
+            .article-footnotes h2 {
+                font-size: 16px;
+                margin-bottom: 16px;
+            }
+
+      .article-footnotes p {
+    font-size: 14px;
+    line-height: 1.95;
+    margin-bottom: 36px;
+}
+
+.article-footnotes p:last-child {
+    margin-bottom: 0;
+}
+
+            footer h3 {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+        }
+    
+/* === 多级章节及引文结构 === */
+
+.toc-main-list .toc-chapter { padding-left: 0; }
+.article-edition-note { margin: 0 0 38px; padding: 18px 24px; background: #FFF7F7; border-left: 6px solid #CC0000; border-radius: 12px; color: #555; font-size: 16px; line-height: 1.8; }
+.section-subsubheading {
+    color: #A80000;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 26px 0 14px;
+    text-align: center;
+}
+blockquote.quote-line p { margin: 0 0 12px; text-indent: 2em; }
+blockquote.quote-line p:last-child { margin-bottom: 0; }
+blockquote.quote-line .signature-meta { text-indent: 0; margin: 18px 0 0 auto; }
+.article-footnotes { scroll-margin-top: 40px; }
+.footnote-text .bold-black { color: #111; font-weight: 900; }
+
+@media (max-width: 768px) {
+
+.article-edition-note { padding: 15px 18px; font-size: 14px; }
+.section-subsubheading { font-size: 20px; }
+
+}
+
+
+/* === 编者注仅供弹窗读取，不在正文重复显示 === */
+.editor-inline-note {
+    display: none;
+}
+
+/* === 原文文献介绍 === */
+.article-edition-note p { margin: 0; text-indent: 2em; }
+/* === 版本副标题与书名注释 === */
+.article-title .citation-ref { font-size: 0.35em; letter-spacing: 0; }
+.section-block > .section-subtitle {
+    color: #A80000;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-align: center;
+    text-indent: 0;
+    margin: 0 0 28px;
+}
+@media (max-width: 768px) {
+    .section-block > .section-subtitle { font-size: 20px; letter-spacing: 0; margin-bottom: 22px; }
+}
+
+
+
+/* === 超大型著作：多级折叠目录、公式和统计表格 === */
+.capital-dedication { text-align:center; margin: 0 auto 30px; font-size: 18px; line-height: 2; color:#333; }
+.capital-dedication .bold-black { font-weight:900; }
+
+/* === 献词人物姓名 === */
+.capital-dedication .dedication-name {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    .capital-dedication .dedication-name {
+        font-size: 26px;
+    }
+}
+.capital-edition { max-width: 880px; margin: 0 auto 34px; }
+.capital-part-heading { font-size:34px; color:#CC0000; font-weight:900; text-align:center; margin:64px 0 32px; line-height:1.5; }
+.capital-chapter h2,.capital-chapter h3,.capital-chapter h4,.capital-chapter h5,.capital-chapter h6,.capital-part-heading,.capital-note-heading { scroll-margin-top:70px; }
+.capital-chapter h2 .bold-black,.capital-chapter h3 .bold-black,.capital-chapter h4 .bold-black,.capital-chapter h5 .bold-black,.capital-chapter h6 .bold-black {color:inherit;}
+.capital-chapter h5,.capital-chapter h6 {font-size:22px;letter-spacing:0;}
+.capital-note {margin-bottom:36px; font-size:16px; line-height:1.9; text-align:justify; color:#333;}
+.capital-note .source-table-wrap {margin:16px 0;}
+.capital-note-heading { color:#A80000; font-weight:900; margin: 34px 0 20px; font-size:20px; }
+.capital-chapter > .signature-meta + p {margin-top:22px;}
+.source-intr {margin:18px auto; width:min(860px,100%);}
+.capital-formula,.source-table-wrap { max-width:100%; overflow-x:auto; margin:24px auto; padding:8px 0; text-align:center; }
+.capital-formula > div {display:inline-block; text-align:center; min-width: max-content; white-space:pre-wrap; overflow-wrap:normal; font-size:16px; line-height:1.9;}
+.source-table {border-collapse:collapse; margin:0 auto; max-width:none; font-size:16px; line-height:1.8; text-align:left;}
+.source-table td,.source-table th {padding:6px 10px; vertical-align:middle; white-space:pre-wrap; min-width: 0;}
+.source-table .cell-center {text-align:center;}.source-table .cell-right {text-align:right;}
+.statistical-table td,.statistical-table th {border:1px solid #E9BCBC; min-width:70px;}
+.statistical-table {min-width: min(680px, 100%);}
+.formula-table td {white-space:pre-wrap; min-width:max-content;}
+.capital-toc {width:min(880px,100%);}
+.capital-toc-head {display:flex; align-items:center; justify-content:flex-start; gap:12px; margin-bottom:16px; flex-wrap:wrap;}
+.capital-toc-head h2 {color:#CC0000;font-size:22px;font-weight:900;letter-spacing:2px;margin:0;}
+.tree-controls {display:flex;gap:8px; flex-wrap:wrap; flex-shrink:0; margin-bottom:10px;}
+/* === 目录展开与收起胶囊按钮 === */
+.tree-controls button[data-tree-action="toggle"] {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+
+    min-width: 68px;
+    padding: 5px 16px;
+
+    border: 1px solid #CC0000;
+    border-radius: 999px;
+
+    background: #CC0000;
+    color: #FFFFFF;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* 鼠标悬停时加深红色 */
+.tree-controls button[data-tree-action="toggle"]:hover {
+    background: #A80000;
+    border-color: #A80000;
+}
+
+/* === 按钮文字渐隐渐显 === */
+.tree-controls button[data-tree-action="toggle"] > span {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.tree-controls .tree-expand-label {
+    opacity: 1;
+}
+
+.tree-controls .tree-collapse-label {
+    opacity: 0;
+}
+
+.tree-controls button[data-tree-state="expanded"] .tree-expand-label {
+    opacity: 0;
+}
+
+.tree-controls button[data-tree-state="expanded"] .tree-collapse-label {
+    opacity: 1;
+}
+
+/* 主目录展开与收起按钮：与下方箭头左对齐 */
+.capital-toc .tree-controls {
+    padding-left: 9px;
+}
+
+/* 浮动目录按钮靠左排列 */
+.index-drawer .tree-controls {
+    justify-content: flex-start;
+}
+.capital-toc-scroll {
+    max-height: 600px;
+    max-height: min(600px, 65svh);
+
+    overflow: auto;
+    overscroll-behavior: auto;
+    scrollbar-gutter: stable;
+
+    padding-right: 8px;
+}
+
+/* === 电脑端目录滚动条位置优化 === */
+@media (min-width: 769px) {
+    .capital-toc-scroll {
+        margin-right: -20px;
+        padding-right: 28px;
+    }
+}
+/* === 目录滚动条自动隐藏 === */
+@property --directory-scrollbar-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+.capital-toc-scroll,
+.index-scroll {
+    --directory-scrollbar-opacity: 1;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(204, 0, 0, var(--directory-scrollbar-opacity))
+        rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+
+    transition: --directory-scrollbar-opacity 0.25s ease;
+}
+
+/* 停止操作时隐藏滚动条 */
+.scrollbar-auto-hide:not(.scrollbar-active) {
+    --directory-scrollbar-opacity: 0;
+}
+
+/* 滚动条宽度保持不变 */
+.capital-toc-scroll::-webkit-scrollbar,
+.index-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* 滚动条轨道 */
+.capital-toc-scroll::-webkit-scrollbar-track,
+.index-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+    border-radius: 999px;
+}
+
+/* 滚动条滑块 */
+.capital-toc-scroll::-webkit-scrollbar-thumb,
+.index-scroll::-webkit-scrollbar-thumb {
+    background: rgba(204, 0, 0, var(--directory-scrollbar-opacity));
+    border-radius: 999px;
+}
+
+/* 保留原有圆角滚动条兼容设置 */
+@supports selector(::-webkit-scrollbar) {
+    .capital-toc-scroll,
+    .index-scroll {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+}
+.capital-tree ul {list-style:none; padding:0; margin:0; width:100%; min-width:0;}
+.capital-tree .tree-children {padding-left:13px; margin-left:10px; width:auto;}
+.capital-tree .tree-children[hidden] {display:none !important;}
+.capital-tree .tree-node {min-width:0; margin:0; padding:0;}
+.capital-tree .tree-row {display:flex; align-items:flex-start; gap:3px; padding:4px 0; border-radius:7px;}
+.capital-tree .tree-level-0 > .tree-row,.capital-tree .tree-level-1 > .tree-row {margin-top:4px;}
+.capital-tree .tree-row a {display:inline; position:static; min-width:0; padding:3px 0; margin:0; border-radius:0; font-size:15px; font-weight:700; color:#333; line-height:1.65; letter-spacing:0; overflow-wrap:anywhere; text-decoration:none; background:transparent; cursor:pointer; transition:color .2s;}
+.capital-tree .tree-level-0 > .tree-row a {color:#A80000;font-weight:900;font-size:16px;}
+.capital-tree .tree-row a:hover,.capital-tree .tree-row a[aria-current="location"] {color:#CC0000;background:transparent;}
+.capital-tree .tree-row a::after {display:none !important;}
+.index-drawer .capital-tree .tree-row a[aria-current="location"] {
+    color: #CC0000;
+    font-weight: 900;
+    text-decoration: none;
+}
+.capital-tree .tree-toggle {appearance:none; border:0; background:transparent; color:#CC0000; cursor:pointer; padding:0; width:25px;height:30px;flex:0 0 25px;display:flex;align-items:center;justify-content:center; touch-action:manipulation;}
+.capital-tree .tree-toggle:hover {background:#FFF0F0;border-radius:7px;}
+.capital-tree .tree-spacer {flex:0 0 18px;height:27px;position:relative;}
+.capital-tree .tree-spacer::before {content:"";width:5px;height:5px;border-radius:50%;background:#CC0000;position:absolute;top:13px;left:8px;}
+/* === 目录箭头：采用搜索分页同款箭头 === */
+.tree-chevron {
+    width: 7px;
+    height: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    color: #CC0000;
+
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform .2s ease;
+}
+
+.tree-chevron::before {
+    content: "›";
+
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+
+    transform: translateY(-1px);
+}
+
+/* 展开时向下旋转90度 */
+.tree-toggle[aria-expanded="true"] .tree-chevron {
+    transform: rotate(90deg);
+}
+.tree-toggle:focus-visible,.tree-controls button:focus-visible,.capital-tree a:focus-visible {outline:2px solid #CC0000;outline-offset:2px;}
+.index-drawer .tree-controls {margin-bottom:12px;}
+.index-drawer .capital-tree .tree-children {padding-left:8px;margin-left:7px;}
+.index-drawer .capital-tree .tree-row a {font-size:14px;}
+.index-drawer .capital-tree .tree-level-0 > .tree-row a {font-size:15px;}
+.index-drawer .capital-tree .tree-toggle {flex-basis:20px;width:20px;}
+.index-drawer .category-index h2 {margin-bottom:15px;}
+@media(min-width:769px){.capital-toc .capital-tree {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;}}
+@media(max-width:768px){
+ .capital-toc .capital-tree {display:flex;flex-direction:column;gap:0;align-items:stretch;}
+.capital-toc-scroll {max-height:320px;max-height:min(320px,40svh);}
+ .capital-note {font-size:14px; margin-bottom:28px;} .capital-dedication {font-size:16px;}.capital-part-heading {font-size:26px;margin:46px 0 24px;}
+ .capital-chapter h5,.capital-chapter h6 {font-size:18px;}.capital-chapter > .signature-meta + p {margin-top:18px;}
+ .capital-formula > div,.source-table {font-size:14px;}.source-table td,.source-table th {padding:5px 7px;}
+ .capital-tree .tree-row a {font-size:14px;}.capital-tree .tree-children {padding-left:8px;margin-left:7px;}
+}
+
+/* === 父级目录：箭头与文字合并为一个按钮 === */
+.capital-tree .tree-toggle[data-tree-target] {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: auto;
+    height: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 3px 0;
+    background: transparent;
+    color: #333333;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.capital-tree .tree-toggle[data-tree-target] .tree-chevron {
+    flex: 0 0 7px;
+    margin: calc(0.825em - 3.5px) 12px 0 9px;
+    color: #CC0000;
+    pointer-events: none;
+}
+
+.capital-tree .tree-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.capital-tree .tree-level-0 > .tree-row > .tree-toggle[data-tree-target],
+.capital-tree .tree-row > .tree-toggle[data-tree-target="#chapter-00"] {
+    color: #A80000;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.capital-tree .tree-toggle[data-tree-target]:hover,
+.capital-tree .tree-toggle[data-tree-target][aria-current="location"] {
+    color: #CC0000;
+    background: transparent;
+}
+
+.capital-tree .tree-toggle[data-tree-target][aria-current="location"] .tree-label {
+    color: #CC0000;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.index-drawer .capital-tree .tree-toggle[data-tree-target] {
+    font-size: 14px;
+}
+
+.index-drawer .capital-tree .tree-level-0 > .tree-row > .tree-toggle[data-tree-target],
+.index-drawer .capital-tree .tree-row > .tree-toggle[data-tree-target="#chapter-00"] {
+    font-size: 15px;
+}
+
+.index-drawer .capital-tree .tree-toggle[data-tree-target] .tree-chevron {
+    margin: calc(0.825em - 3.5px) 9px 0 7px;
+}
+
+@media (max-width: 768px) {
+    .capital-tree .tree-toggle[data-tree-target] {
+        font-size: 14px;
+    }
+}
+
+/* === 目录文字颜色：收起黑色，展开红色 === */
+
+/* 普通目录文字统一为黑色 */
+.capital-tree .tree-node > .tree-row > a {
+    color: #333333;
+}
+
+/* 可跳转目录文字悬停时变红 */
+.capital-tree .tree-node > .tree-row > a:hover {
+    color: #CC0000;
+}
+
+/* 父级目录收起时为黑色 */
+.capital-tree .tree-row > .tree-toggle[data-tree-target][aria-expanded="false"] {
+    color: #333333;
+}
+
+/* 父级目录展开或鼠标悬停时为红色 */
+.capital-tree .tree-row > .tree-toggle[data-tree-target][aria-expanded="true"],
+.capital-tree .tree-row > .tree-toggle[data-tree-target]:hover {
+    color: #CC0000;
+}
+
+/* === 多级目录统一字号规范 === */
+.capital-tree {
+    --toc-level-1: 17px;
+    --toc-level-2: 16px;
+    --toc-level-3: 15px;
+}
+
+/* 三级及更深层级 */
+.capital-tree .tree-node > .tree-row > a,
+.capital-tree .tree-node > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-3);
+}
+
+/* 一级目录 */
+.capital-tree .tree-node.tree-level-0 > .tree-row > a,
+.capital-tree .tree-node.tree-level-0 > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-1);
+}
+
+/* 二级目录 */
+.capital-tree .tree-node.tree-level-1 > .tree-row > a,
+.capital-tree .tree-node.tree-level-1 > .tree-row > .tree-toggle[data-tree-target] {
+    font-size: var(--toc-level-2);
+}
+
+/* 手机端目录字号 */
+@media (max-width: 768px) {
+    .capital-tree {
+        --toc-level-1: 16px;
+        --toc-level-2: 15px;
+        --toc-level-3: 14px;
+    }
+}
+
+/* 浮动目录字号 */
+.index-drawer .capital-tree {
+    --toc-level-1: 16px;
+    --toc-level-2: 15px;
+    --toc-level-3: 14px;
+}
+</style><style>
+        html.reading-restoring,
+        html.reading-restored {
+            background-color: #FDFDFD;
+        }
+
+        html.reading-restoring body {
+            opacity: 0;
+        }
+
+        html.reading-restored body {
+            animation: reading-fade-in 150ms ease-in-out;
+        }
+
+        @keyframes reading-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+
+    </style><style>
+.article-body i,.article-body em,.footnote-text i,.footnote-text em{font-style:normal;}
+.article-body h2 .bold-black,.article-body h3 .bold-black,.article-body h4 .bold-black,.article-subtitle .bold-black{color:inherit;font-weight:inherit;}
+.section-block > .small-meta{text-indent:0;margin:0 auto 24px;}
+.signature-meta,.section-block > .signature-meta,.article-source-note,.section-block > .article-source-note{width:fit-content;max-width:min(480px,100%);margin-left:auto;text-indent:0;text-align:left;overflow-wrap:anywhere;}
+.footnote-entry{font-size:16px;line-height:2.1;color:#222;text-align:justify;margin-bottom:50px;}.footnote-entry>p{display:inline;margin:0;}.footnote-entry>p+p{display:block;margin:12px 0 0;}.footnote-entry:last-child{margin-bottom:0;}
+.article-footnotes .bold-black,.footnote-text .bold-black{color:#111111;font-weight:900;}
+@media(max-width:768px){.footnote-entry{font-size:14px;line-height:1.95;margin-bottom:36px;}.section-block > .small-meta{margin-bottom:18px;}}
+</style><style>
+/* 原文分节符号 */
+.section-block > p.original-section-divider {text-align:center;text-indent:0;margin:34px auto;color:#CC0000;font-weight:900;white-space:pre-wrap;}
+@media(max-width:768px){.section-block > p.original-section-divider{margin:26px auto;}}
+</style><style>
+/* 本书原有图表、引文署名与段落分隔 */
+.article-body,.footnote-text{overflow-wrap:anywhere;}
+.article-subtitle .bold-black{color:inherit;font-weight:inherit;}
+.section-block > blockquote.quote-line{margin:42px auto;}
+.quote-line p.quote-signature-center{text-align:center;text-indent:0;}
+.quote-line p.quote-signature-right{text-align:right;text-indent:0;}
+/* === 原文段落分隔：仅保留留白 === */
+.article-body .manuscript-gap {
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+.source-image{text-align:center;margin:24px auto;}.source-image img{max-width:100%;height:auto;}
+@media (max-width: 768px) {
+    .section-block > blockquote.quote-line {
+        margin: 34px auto;
+    }
+
+    .article-body .manuscript-gap {
+        height: 20px;
+    }
+
+    .source-image {
+        margin: 18px auto;
+    }
+}
+</style><style>
+.article-body .source-centered { text-align:center; margin:24px auto; }
+.footnote-text .source-centered {text-align:center; margin:12px auto;}
+.article-body .source-centered > p { text-indent:0; text-align:center; margin:0; }
+@media(max-width:768px){.article-body .source-centered{margin:18px auto;}}
+</style><style>
+/* === 标题注释不参与居中排列 === */
+.heading-note-tail {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.heading-note-slot {
+    display: inline-block;
+    width: 0;
+    overflow: visible;
+    vertical-align: baseline;
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* === 手机端防止标题末尾注释超出屏幕 === */
+@media (max-width: 768px) {
+    .article-body .heading-with-note {
+        padding-left: 1.2em;
+        padding-right: 1.2em;
+    }
+
+    .article-header .heading-with-note {
+        padding-left: 0.5em;
+        padding-right: 0.5em;
+    }
+}
+</style><noscript></noscript><style>
+/* MF upgrade: 明确语义的统一排版 */
+.article-header .article-subtitle,.article-body .section-subtitle {color:#A80000;font-weight:900;text-align:center;}
+.article-body .section-heading,.article-body .section-subheading,.article-body .section-subsubheading,.article-body .capital-part-heading {font-weight:900;text-align:center;}
+.article-body .section-heading :is(b,strong,font,span):not(.citation-ref):not(.heading-note-slot), .article-body .section-subheading :is(b,strong,font,span):not(.citation-ref), .article-body .section-subsubheading :is(b,strong,font,span):not(.citation-ref), .article-body .section-subtitle :is(b,strong,font,span):not(.citation-ref), .article-header .article-subtitle :is(b,strong,font,span):not(.citation-ref), .article-header .article-title :is(b,strong,font,span):not(.citation-ref) {color:inherit;font-weight:inherit;}
+.article-body i,.article-body em,.footnote-text i,.footnote-text em {font-style:normal;}
+.article-body .bold-black,.footnote-text .bold-black {color:#111111;font-weight:900;}
+.article-body .editor-inline-note {display:none;}
+.footnote-text .editor-inline-note {display:block;font-size:inherit;}
+.footnote-text .editor-inline-note *:not(.citation-ref) {font-size:inherit;}
+</style><script>
+        // === 阅读位置恢复前隐藏页面 ===
+        (() => {
+            const root = document.documentElement;
+            const storageKey = "reading-position:" + window.location.pathname;
+
+            try {
+                const savedPosition = localStorage.getItem(storageKey);
+
+                if (
+                    savedPosition !== null &&
+                    Number.isFinite(Number(savedPosition)) &&
+                    Number(savedPosition) > 0 &&
+                    !window.location.hash
+                ) {
+                    root.classList.add("reading-restoring");
+
+                    // 等待原有阅读位置恢复代码执行完成
+                    window.addEventListener("pageshow", () => {
+                        requestAnimationFrame(() => {
+                            root.classList.replace(
+                                "reading-restoring",
+                                "reading-restored"
+                            );
+                        });
+                    }, { once: true });
+                }
+            } catch (error) {}
+        })();
+    </script><style>
+.article-edition-note { width: min(880px, 100%); margin: 0 auto 38px; }
+</style><style>
+/* 本书篇首：真实署名及出版信息，标题语义换行 */
+.article-header .article-title { text-wrap:balance; }
+.article-edition-note .dialogue-meta { text-indent:0; text-align:center; }
+.article-edition-note .dialogue-translator { margin-top:8px; text-indent:0; text-align:center; }
+</style></head>
+<body id="top">
+<!-- 左侧目录索引按钮 -->
+<!-- 索引菜单遮罩 -->
+<!-- 左侧目录索引菜单 -->
+<button aria-controls="articleIndexDrawer" aria-expanded="false" aria-label="打开目录索引" class="index-toggle" disabled="" type="button">
+<svg aria-hidden="true" class="index-star" viewbox="-50 -50 100 100">
+<polygon fill="currentColor" points="0,-47 11,-14.5 45,-14.5 17.8,6 28.5,38.5 0,18.5 -28.5,38.5 -17.8,6 -45,-14.5 -11,-14.5" stroke="currentColor" stroke-linejoin="round" stroke-width="5"></polygon>
+</svg>
+</button><div aria-hidden="true" class="index-mask"></div><aside aria-hidden="true" aria-label="目录索引" class="index-drawer" id="articleIndexDrawer" inert="">
+<div class="category-index">
+<h2>
+<span>目录索引</span>
+<em>CONTENTS INDEX</em>
+</h2>
+<div class="index-scroll"><div class="capital-tree"><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-01">从斯大林辩证唯物主义到偶然相遇唯物主义</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-02">马克思主义哲学还是偶然相遇的唯物主义</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-03">两种历史</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-04">作为战场的哲学</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-05">哲学：战场</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-06">哲人的哲学与唯物主义哲学</a></div></li></ul></div></div></div>
+</aside><header>
+<a class="logo" href="../revolution_theory_library.html"><span class="star">★</span> 马列毛主义万岁！</a>
+<div class="nav-links">
+<a download="" href="《阿尔都塞生前最后对话录》.pdf">下载</a>
+</div>
+</header>
+<div class="article-header" style="max-width:1000px;">
+<h1 class="article-title">阿尔都塞生前最后对话录</h1>
+<div class="article-subtitle">（马克思主义与哲学）</div>
+<div aria-label="路易·阿尔都塞" class="article-author">
+<img alt="路易·阿尔都塞签名" class="marx-signature" draggable="false" src="../Althussersignature.svg"/>
+</div>
+<div aria-hidden="true" class="article-start-divider">★</div>
+</div>
+<main>
+<div class="article-shell">
+
+<div class="article-edition-note" style="width: min(880px, 100%); margin: 0 auto 38px;"><p class="dialogue-meta">作者：阿尔都塞与纳瓦罗<br/>1988年出版</p><p class="dialogue-translator">曹机车译自阿尔都塞与墨西哥哲学家纳瓦罗的对话录的法译本，原文为西班牙语。</p></div><nav aria-label="目录" class="toc-panel capital-toc"><div class="capital-toc-scroll"><div class="capital-tree"><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-01">从斯大林辩证唯物主义到偶然相遇唯物主义</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-02">马克思主义哲学还是偶然相遇的唯物主义</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-03">两种历史</a></div></li></ul><ul class="tree-root"><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-04">作为战场的哲学</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-05">哲学：战场</a></div></li><li class="tree-node tree-level-0"><div class="tree-row"><span aria-hidden="true" class="tree-spacer"></span><a href="#chapter-06">哲人的哲学与唯物主义哲学</a></div></li></ul></div></div></nav>
+<article class="article-body"><section class="section-block capital-chapter" id="chapter-01"><h2 class="section-heading">从斯大林辩证唯物主义到偶然相遇唯物主义</h2><p><strong class="bold-black">纳瓦罗：</strong>你的所有作品，都表达出了你对哲学，以及哲学与政治之间的联系的兴趣。我们的谈话就从这一点出发吧，可以吗？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。要补充一点：我对哲学与政治的兴趣并不只停留在理论层面。自从四十年代末以来，我在从事哲学工作的同时，一直也在从事着政治实践。这种热情与当时的历史环境不无关系：我们经历了第二次世界大战、国际反战运动、斯德哥尔摩宣言等等重大的历史事件。那时，美国是唯一拥有核武器的国家，这也就意味着，我们必须倾尽全力去阻止第三次世界大战的爆发。为此我每天热诚地工作近十个小时。</p><p><strong class="bold-black">纳瓦罗：</strong>你刚才所讲的，让我想起了你在《保卫马克思》的前言里写的一段话，这段话里你也提及了战后的历史环境，我念给你听：</p><blockquote class="quote-line"><p>「历史！我们刚刚来到这个世界，历史就用人民阵线和西班牙内战的惨烈事实教育了我们。是历史把我们从资产阶级和小资产阶级出身的学生郎，变成明白阶级斗争道理的成年人。历史的证据逼我们思考，得出结论，开始行动：要与工人阶级的政治组织，也就是共产党，团结在一起。我们既做出了思考后的抉择，也就要承担与之而来的后果。</p><p>在我们的哲学历程中，那是武装的知识分子的年代。作为哲学家，我们没有留下什么思想，但学会了从政治的角度去批判一切思想，纠察一切错误。我们拾起阶级斗争的武器，审判艺术、文学、哲学和科学，审判这个世界。</p><p>后来我们才隐约发觉，阶级斗争的标准并非万能。科学，哪怕是马克思主义的科学，都被当作了肤浅的意识形态。我们开始担忧了，不得不后退几步，重新审视理论的基础。」</p></blockquote><p><strong class="bold-black">阿尔都塞：</strong>1948年的时候，我加入了法国共产党，是为了能够在法国介入党的政治，对抗党内的斯大林主义。斯大林主义在当时取得了压倒性的地位，对党的政治理论和行动造成了很坏的影响。然而我却不能直接地、公开地介入党的政治，因为法共把我看作危险的异端，甚至拒绝发表我的哲学研究。一直到1970年，我在党内都是个边缘人，没有什么影响力。因此我只能通过纯粹的理论，也就是哲学，间接地介入党的政治。</p><p><strong class="bold-black">纳瓦罗：</strong>在当时的背景下，你甚至批判了党的官方理论的基本概念，比如辩证唯物主义。</p><p><strong class="bold-black">阿尔都塞：</strong>是的，我希望党能放弃所有关于辩证唯物主义的主张。当时辩证唯物主义几乎统治了所有西方的共产党，只有意大利是个例外。在意大利，葛兰西的思想有力地批判和重塑了马克思主义理论。</p><p><strong class="bold-black">纳瓦罗：</strong>你为什么要批判辩证唯物主义？</p><p><strong class="bold-black">阿尔都塞：</strong>因为我必须摧毁一元论的唯物主义，以及它的万能辩证法。唯物辩证法是苏联科学院发明出来的错误理论，只不过用「物质」取代了黑格尔的「精神」或者「绝对理念」。</p><p>我认为，相信，或是强迫人们相信，所谓的辩证法能直接推导出科学或者马克思列宁主义的政治与意识形态，都是荒唐的。哲学从不直接介入，它只能通过意识形态间接影响。</p><p><strong class="bold-black">纳瓦罗：</strong>唯物辩证法对党产生了什么影响？</p><p><strong class="bold-black">阿尔都塞：</strong>我认为苏联因为辩证唯物主义这个哲学骗局而吃了大亏。不夸张地说，斯大林的政治战略，以及斯大林主义的悲剧，都在某种程度上建立在辩证唯物主义的理论之上。尽管他制造出这个理论，只是为了控制思想，为自己的权力提供理论保障。</p><p>要补充的是：马克思从来没有使用过「辩证唯物主义」这样的术语。辩证的唯物主义，在马克思看来只会像「橙色的对数」一样荒唐。</p><p>是恩格斯，在特定的历史环境下，把马克思主义的唯物主义命名为辩证唯物主义。除了他在劳动价值论里玩的辩证游戏以外，马克思并没有讲过多少关于辩证法的东西。我们所知道的，马克思对辩证法的态度，只有这句话：尽管辩证法常为权力服务，它也可以是批判的和革命的。一旦我们把辩证法看作「规律」，它就要么是保守的，比如恩格斯，要么是虚伪的，比如斯大林。只有当辩证法是批判的和革命的时候，它才是珍贵的。所以并不存在什么辩证法的「规律」，就像不存在历史的规律一样。这两种规律都是荒唐的。辩证唯物主义把历史看作被某些规律控制和规定的进程，好像只要掌握了这些规律，就足以推动历史的进展。但唯物主义的历史观首先就要抛弃历史是被规律所掌控的观念。</p><p><strong class="bold-black">纳瓦罗：</strong>你的哲学的和理论的介入具体是指什么？</p><p><strong class="bold-black">阿尔都塞：</strong>我试图在《资本论》里寻找一种马克思主义的哲学，用以取代官方马克思主义那些肤浅、没有营养又缺少自我批判的公式。</p><p><strong class="bold-black">纳瓦罗：</strong>你是怎么做到，在党内寻找另一种真正的马克思主义理论，又能规避政治风险的？</p><p><strong class="bold-black">阿尔都塞：</strong>尽管当时的法共是斯大林主义的，非常专制，但我依然能进行活动，因为马克思对他们来说是神圣的。在完全不一样的情景下，我略微效仿了斯宾诺莎当年的做法。斯宾诺莎为了反对经院哲学和笛卡尔的唯心主义，把绝对实体，也就是上帝，当作了他在《伦理学》里所做的所有论证的起点。这就堵上了唯心主义者的嘴，让他们没办法反对斯宾诺莎在神学伪装下的哲学介入，因为斯宾诺莎也和他们一样把上帝看做了自明的信条、被自然理性光照的基本真理。</p><p><strong class="bold-black">纳瓦罗：</strong>就像笛卡尔所说：哲人在伪装下思考。</p><p><strong class="bold-black">阿尔都塞：</strong>是的，斯宾诺莎的上帝是无神论的上帝。</p><p><strong class="bold-black">纳瓦罗：</strong>你成功了吗？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。尽管和我预想的一样，我在党内和党外马克思主义者里的对手对我猛烈抨击。但他们的抨击毫无价值。不仅没有马克思主义的价值，连哲学价值也没有，因为它们连真诚的思考都算不上。这是一条孤独的路，也是唯一的路，我别无选择。它的成果是丰富的，为我将来直接的政治介入提供了可能。法共没有办法开除我，因为我所有直接的政治介入都是以批判的和革命的马克思主义为名展开的。作为法共思想上不可亵渎的圣父，马克思保护了我在党内的活动。</p><p><strong class="bold-black">纳瓦罗：</strong>他们就从没怀疑过？</p><p><strong class="bold-black">阿尔都塞：</strong>我想他们怀疑过我。我知道某些共产党人对我有极大的疑虑，他们排挤我，甚至在高师安排了苏联留学生监视我。我提供了官方体系之外的马克思主义理论，这在他们看来危险极了。他们认为我是法国毛主义青年运动的隐秘的思想领袖。要知道在那个年代，毛主义在法国取得了创造性的伟大发展。</p></section><section class="section-block capital-chapter" id="chapter-02"><h2 class="section-heading">马克思主义哲学还是偶然相遇的唯物主义</h2><p><strong class="bold-black">纳瓦罗：</strong>既然你质疑和批判官方的马克思主义理论，那么你有没有替代的方案呢？</p><p><strong class="bold-black">阿尔都塞：</strong>当时没有，但现在有了。我认为最与马克思主义贴合的真正的唯物主义，就是从伊比鸠鲁和德谟克利特的思想路径中发展出来的偶然相遇的唯物主义。我说明一下：唯物主义不应被发展成哲学体系，任何成体系的哲学都不该被称作唯物主义。即便我们可以在唯物主义的哲学之上建立一种体系，但这不是必要的。马克思主义的关键之处在于，它代表了一种哲学立场。</p><p><strong class="bold-black">纳瓦罗：</strong>当你在谈论体系的时候，你想说的是否是封闭的整体性？在封闭的整体性中，一切都被预知了，任何质疑都将是对整个体系的颠覆。</p><p><strong class="bold-black">阿尔都塞：</strong>是的，但我要强调：一种哲学最关键的组成部分并非是它对自我的合理性证明，而是它的立场，是它在康德所谓的哲学战场上支持或反对其它已有的命题的立场。</p><p><strong class="bold-black">纳瓦罗：</strong>你能谈一下德谟克利特和伊比鸠鲁吗？好让我们更加理解什么是偶然相遇的唯物主义？</p><p><strong class="bold-black">阿尔都塞：</strong>在这之前，我想先谈一下这些年来我对马克思主义哲学的反思。多年以来，我愈发相信很难讲马克思主义的哲学，就像很难讲数学的哲学或是物理学的哲学一样。因为马克思最主要的发现是科学性的，也就是发现了资本主义体制的运作原理。马克思把自己的科学发现支撑在了一种哲学，也就是黑格尔的哲学之上，但我们认为，黑格尔的哲学与其说是帮助了马克思，不如说是成为了他的障碍。总之，我不能把马克思的科学发现和马克思使用的哲学等同起来。马克思其实没有明白他在科学研究过程展现的那种哲学，因此我们就要给予马克思一种哲学，好让我们理解他在资本论中的经济、政治和历史思想。</p><p>就这一点来说，我们在某种意义上失败了。因为我们没有能够给予马克思一种与他思想最贴合的哲学，我们不过是给予他一些诸如巴舍拉和结构主义之类的时髦东西。尽管这些理论也呈现了马克思的思想中的一些方面，但我不认为它们就能被称作马克思主义的哲学。客观来说，这些理论的确让我们能够以连贯的视角去看待马克思的思想，但太多的文本表明它们不是马克思自己的哲学。另一方面，最新的研究，比如比德在他的杰出作品《怎么读资本论》中的研究表明，尽管马克思试图维护自己思想的科学性，并以此发明了历史的唯物主义，但他从未能够挣脱黑格尔哲学的束缚。</p><p><strong class="bold-black">纳瓦罗：</strong>也就是说断裂并不彻底？</p><p><strong class="bold-black">阿尔都塞：</strong>是的，断裂并不彻底，而只是倾向性的。</p><p><strong class="bold-black">纳瓦罗：</strong>你是怎么认识到这一点的？</p><p><strong class="bold-black">阿尔都塞：</strong>我刚刚提到的比德的研究给予了我决定性的帮助，让我能用新的视角审视马克思的作品。比德查阅了许多马克思未公开的手稿，这些手稿的内容十分重要，但我们直到二十年前才开始研究它们。就在不久前，比德拜访了我，我们交谈了很久。</p><p><strong class="bold-black">纳瓦罗：</strong>雷蒙·阿隆说你的马克思主义是「幻想出来的马克思主义」，你怎么看？</p><p><strong class="bold-black">阿尔都塞：</strong>我只能说在某种意义上，阿隆是对的。我们确实制造出了一种幻想的马克思主义。如果严格依据马克思的文本，是找不出这种哲学的。</p><p><strong class="bold-black">纳瓦罗：</strong>可这样说来，在处理隐含的思想，比如马克思作品中的哲学思想的时候，很少有谁能避嫌于作出「幻想的」理论。</p><p><strong class="bold-black">纳瓦罗：</strong>的确，然而通过这些教训，我们才有了新的目标：去寻找一种最与马克思的资本论相贴合的哲学。</p><p>无论这种哲学是什么样的，它都不该是马克思主义的哲学。它只应该是历史上诸多哲学中的一种。尽管它可以反映马克思在资本论中的概念创新，但它不是马克思主义的哲学：它仅是一种支持马克思主义的哲学。</p><p><strong class="bold-black">纳瓦罗：</strong>你很早就有这个想法了吧？你在《列宁与哲学》中说过，马克思主义不是一种新的哲学，它的理论核心是科学性的。但马克思主义也意味着一种新的哲学实践，它将以此来改变哲学自身。</p><p><strong class="bold-black">阿尔都塞：</strong>你讲的很对。</p><p><strong class="bold-black">纳瓦罗：</strong>你在1976年格兰纳瓦罗达大学的一场题为《哲学的转变》的讲座中提到了，马克思主义哲学是一个矛盾。你当时说，马克思认为制造一种作为哲学的哲学，就是进入了敌人的游戏规则，并且以表面上对立的方式，通过肯定它的哲学表述来加固资产阶级的意识形态。</p><p><strong class="bold-black">阿尔都塞：</strong>没错。如果我们执意制造某种哲学，就有成为国家机器的一部分的风险，而马克思对国家是深有疑虑的。并且，哲学反映了统治意识形态的统一形式。这两种情况是在执行同一种统治机制。</p><p><strong class="bold-black">纳瓦罗：</strong>这也是马克思不去制造形式上的哲学的原因之一吧？他担心哲学理论会变成对「既存事物的颂赞」。</p><p><strong class="bold-black">阿尔都塞：</strong>马克思所预言的未来的国家形式，是一种「非国家」的国家，也就是说这种全新的国家形式将致力于自我的消亡。同理我们也可以说，马克思所寻找的哲学是一种「非哲学」，它作为理论霸权的功能将消失，并让位给新型的哲学存在。</p><p><strong class="bold-black">纳瓦罗：</strong>这也是你说马克思主义哲学是矛盾的理由之一？</p><p><strong class="bold-black">阿尔都塞：</strong>马克思懂哲学，但他拒绝哲学写作，这就产生了矛盾。他在关于费尔巴哈的第二条提纲中用重笔写下了一个词「实践」，这就动摇了全部的传统哲学。他不写哲学，但他却在资本论这部批判性的政治科学著作中实践着哲学。</p><p>总结一下：现在我们的目标不再是寻找马克思主义的哲学，而是提出一种支持马克思主义的哲学。我近年来的思考全都在这个方向上努力着，我试图在哲学史中寻找可以帮助我们去思考马克思的元素。</p><p>我还要强调一下，尽管我说很难讲马克思主义的哲学，但这并不会造成什么损失，因为完全没有必要为每一个时代发明一种新的哲学。这不是我们最紧要的需求。我们完全可以通过「转译」或革新历史上的哲学家，比如柏拉图、笛卡尔、斯宾诺莎、康德、黑格尔等人的思想去理解和分析我们的时代。</p><p><strong class="bold-black">纳瓦罗：</strong>你认为偶然相遇的唯物主义是一种支持马克思主义的哲学？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。德谟克利特和伊壁鸠鲁的核心命题是：在世界取得自己的形式之前，无数的原子垂直坠落在虚空中。这个命题有力地指出了：1）世界的存在和它的形式是分离的；2）组成世界的元素是永存的，并且在世界成形之前是孤立的。</p><p>这也就意味着在世界成形之前不存在任何目标、终点、理性或者非理性。它是对所有理性的、道德的、政治的或是审美的目的论的否定。我还加上了一点：这种唯物主义取消了主体，无论是作为上帝还是作为无产阶级的主体。发展是一种无主体的进程，没有任何被预先确定好的目标。</p><p><strong class="bold-black">纳瓦罗：</strong>这种意义的非先验性是伊壁鸠鲁的基本命题，它同时反对着柏拉图和亚里士多德。</p><p><strong class="bold-black">阿尔都塞：</strong>的确。然后还要讲偏斜：在一个谁也不知道的地点和时间，原子以谁也不知道的方式在极微小的程度上偏离了自身路径。这种偏斜阻止了原子垂直坠入虚空，并造成了它与相邻原子的相遇，这次相遇又带来了其它无数元子的相遇，而每一轮持久的相遇都将诞生一个世界。</p><p><strong class="bold-black">纳瓦罗：</strong>由此我们可以得出结论：所有的世界、现实、必然性和意义都来源于一次偶然的偏斜？</p><p><strong class="bold-black">阿尔都塞：</strong>没错。伊壁鸠鲁想要说的正是世界起源于一次偶然的偏斜，而不是什么理性或者目的。但要明白，相遇并没有创造世界的现实性，它只是给予了原子自身的相遇的现实性，因为若没有偏斜和相遇，所有的原子都只是抽象且不稳定的非存在性元素。只有世界被组成之后，才有了理性、必然性和意义的统治。</p><p><strong class="bold-black">纳瓦罗：</strong>在德谟克利特和伊壁鸠鲁之后，还有哪些哲学重拾了他们的立场，排除起源的问题吗？</p><p><strong class="bold-black">阿尔都塞：</strong>比如海德格尔。尽管海德格尔既不是伊壁鸠鲁主义者，也不是原子论者，但海德格尔提出了一种相近的思想路径。我们都知道海德格尔反对所有关于世界的起源、目的和终点的问题。在伊壁鸠鲁的启发下，海德格尔的哲学是围绕着「这里有……」的论述展开的：「这里有世界、物质和人类……」「这里有……」的哲学取消了所有关于起源的提问，并在自身的视野上建立了一个超验偶然的世界，而我们就是被「掷入了」这个世界。世界的意义也是超验偶然的，它位于存在自身的开放性中，来自于存在的源始冲动，在存在之外没有任何可供寻找和思考的意义。世界是对我们的「给予」。</p><p><strong class="bold-black">纳瓦罗：</strong>我们没有要求也没有选择被给予我们的世界，但它在自身的事实性和偶然性中对我们开放。</p><p><strong class="bold-black">阿尔都塞：</strong>是的。偶然性并不排除必然性，必然性只是偶然相遇中的正在成为的必然。</p><p>我要指出的是存在一个不被哲学史承认的唯物主义传统。这个传统经历了德谟克利特、伊壁鸠鲁、马基雅维利、霍布斯、卢梭、马克思和海德格尔，提出了一系列的概念：虚空、界限、边际、中心缺失、中心移置边际或者边际移置中心、还有自由。偶然相遇的唯物主义与现在被归于马克思、恩格斯和列宁的理性主义传统的必然的和目的论的唯物主义是相对立的，后者只不过是一种被伪装的唯心主义。</p><p>偶然相遇的唯物主义过于危险，因此哲学史把它曲解成了一种关于自由的唯心主义：好像伊壁鸠鲁的原子相遇，是为了让人们承认必然性的世界中存在人类的自由似的。</p><p><strong class="bold-black">纳瓦罗：</strong>我们是否可以说，在拒绝了所有起源之后，这种哲学的出发点即是虚无？</p><p><strong class="bold-black">阿尔都塞：</strong>可以这么讲。它是关于虚空的哲学。这不仅是说虚空的存在先于坠于其中的原子，也是在说哲学的虚空先于哲学的存在。这种哲学不从历史上的那些哲学难题出发，它首先就排除了这些难题，因为它拒绝给予自己一个既定的研究客体（哲学研究是没有客体的），好让自己从虚无中出发。虚无先于一切形式，不在场先于一切在场。难道还有什么还有什么哲学比它更激进地批判了自说自话的哲学真理吗？</p><p><strong class="bold-black">纳瓦罗：</strong>那么偶然相遇的唯物主义的哲学立场是什么？</p><p><strong class="bold-black">阿尔都塞：</strong>偶然相遇的唯物主义把物质性置于其余一切、包括偶然性的前面。唯物主义可以仅仅讲物质，不一定非要讲暴露出的物质。这种物质性与物理学家、化学家、炼钢厂工人或是农民处理的物质是不一样的。它可以是经验装置的物质性。我再讲的极端一些：它可以只是痕迹，一个动作留下的痕迹，哪怕这个痕迹与它的载体——一堵墙或是一页纸——不可分离。德里达甚至说书写的痕迹要先于声音的现象。物质性的优先性是普遍的。但这并不是要说被理解成物质生产力和原材料的总和的下层建筑决定一切。当我们把物质性仅仅看作如上所述的下层建筑的时候，它没有普遍的优先性。就像马克思在《政治经济学批判》中写道：「这取决于具体情况……」逻辑形式的优先性并不等同于历史的优先性。这取决于具体情况：偶然而非辩证的言说。</p><p>简单说一下：任何事物都可以成为最终的决定性条件，也就是说任何事物都可以取得宰制的地位。马克思曾经讲过，从雅典到罗马，宰制者从政治迁移到了宗教。我和巴利巴尔曾试图在《读资本论》中把马克思没有明讲的宰制迁移的思想理论化。但是要明白，哪怕在上层建筑中，起决定性的也是它的物质性。我曾以极大的兴趣想要研究明白所有意识形态上层建筑中的物质性……就像我在谈论意识形态国家机器的时候指出的那样。我在每一个具体的历史形势中，都找到了最终意义上的决定性的物质性的迁移。</p></section><section class="section-block capital-chapter" id="chapter-03"><h2 class="section-heading">两种历史</h2><p><strong class="bold-black">纳瓦罗：</strong>根据偶然相遇的唯物主义，我们可不可以说，历史事件是超越决定（surdétermination）中的多历史的共存？</p><p><strong class="bold-black">阿尔都塞：</strong>存在两种历史。首先是经典的历史学家、民族学家、社会学家和人类学家所讲述的历史，他们可以讲某些历史的「规律」，因为他们只考虑过去的历史上已发生的事实。这种历史是作为完全固定的客体自我呈现的，我们就可以把它当作物理学的、已死的客体那样去研究其中的所有决定关系，因为一切都已经发生了。但我们还要问：除了从已完成的、不变的、僵化的历史中得出一些决定性和决定论的统计数据以外，历史学家还有没有别的研究历史的方式呢？从这个问题中我们就可以看出历史学家和粗鄙的人类学家的自发意识形态的根源，更别提经济学家了。</p><p><strong class="bold-black">纳瓦罗：</strong>所以还有另一种历史？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。德语给我们提供了另一个词：Geschichte。这个词要讲的不是已完成的历史，而是现今的历史。现今历史的绝大部分无疑也已经被它已完成的过去决定了，但仅仅是部分被决定了。因为现今的历史是活历史，它对不确定和不可知的未来开放。它还没有终结，由此它是偶然的。活历史没有规律，只有恒制，这个恒制就是阶级斗争。马克思并没有使用过恒制这个术语，我是从列维施特劳斯那里借来的，这个词妙极了。它指的是倾向性的规律，这个倾向性的规律可以去弯曲（而不是抵制）第一位的倾向性的规律。也就是说，倾向性不存在线性规律的形式，它可以与其它无数的倾向性叠加，从而导致无数的相遇和结果。在每一次的交叉中，倾向性都被推向一个不可预知的方向，因为相遇是偶然的。</p><p><strong class="bold-black">纳瓦罗：</strong>也就是说，现今的历史总是某种偶然且特殊的形势综合的历史？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。形势综合，意味着既存多要素的不可预见的偶然相遇。所有的形势综合都是特殊的事例，就像所有历史上的个体性和所有的存在物一样。</p><p>所以说波普尔从来就没能理解马克思主义的历史，也不理解精神分析学。因为马克思主义的历史和精神分析学的客体都不是已完成的历史，而是Geschichte，是从偶然的和无意识的倾向中迸发出的正在形成的活历史。这种历史的形式与物理规律的决定论截然不同。</p><p>唯物主义也就意味着，像柏拉图所说，比起做理念之友，更愿意做大地之友。偶然相遇的唯物主义，就是以前所未有的想象和活生生的实践——包括政治实践——去思考世界对事件的开放。</p><p><strong class="bold-black">纳瓦罗：</strong>对事件的开放？</p><p><strong class="bold-black">阿尔都塞：</strong>维特根斯坦在《逻辑哲学论》里写道：die Welt ist alles was das Fall ist，这句话很难翻译，我可以试译一下：世界就是所有来到我们面前的东西。或者根据字义译为：世界就是所有落下的东西。罗素学院还提供了另一种翻译：世界就是所有的事例。</p><p>这句话讲述了一切。因为世界无非就是事例，就是情境，就是那些没有提醒一声就落在我们身上的东西。这也是唯名论的基本命题：只存在许多特殊的、互不相同的个体。</p><p><strong class="bold-black">纳瓦罗：</strong>马克思不是说过，唯名论是唯物主义的门厅?</p><p><strong class="bold-black">阿尔都塞：</strong>正是。但我还要更进一步说：唯名论不只是唯物主义的门厅，它就是唯物主义本身。</p><p>近年来民族学家发现，在许多原始社会，比如澳大利亚和非洲的一些原始部族，唯名论不仅是一种主导思想，也是现实的实践。对他们来说，只存在特殊的个体，而且每一个个体都被一个特殊的词指称。因此世界是由特殊的、单一的事物组成的，每一个单一的事物都有自己的名称和自己的特性。他们甚至不命名一些事物，而只是说：「现在，看那儿」，然后用手一指。既然语言已经是一种抽象，那他们就不用语言，而用动作去言说。这也就是说，动作先于语言，物质的痕迹先于记号。</p><p><strong class="bold-black">纳瓦罗：</strong>「用手指出」的哲学是不是在古希腊智者派，比如普罗泰戈拉斯的思想中就已经出现过了？</p><p><strong class="bold-black">阿尔都塞：</strong>没错。唯名论哲学在荷马、赫西俄德、智者派以及德谟克利特、伊比鸠鲁等原子论者的思想里就已经出现了。尽管得等到中世纪，唯名论才被司各特和奥卡姆等神学家发展成体系。</p><p>最后再讲一下历史的事件：在马克思和恩格斯那里不存在关于历史事件的理论。历史事件的概念来自于群众运动的政治的、意识形态的和社会的实践。这些群众运动都是偶然组织起来的，没有先决的概念和一贯的思想理论。列宁、葛兰西和毛都只是瞥见了历史事件理论的一角。只有马基雅维利提出了关于现时政治实践的政治历史学理论。这个巨大的哲学理论空白还在等待后人填补。</p></section><section class="section-block capital-chapter" id="chapter-04"><h2 class="section-heading">作为战场的哲学</h2><p><strong class="bold-black">纳瓦罗：</strong>能不能解释一下，为什么你在所有作品里，都强调哲学-意识形态-政治之间的紧密关系呢？</p><p><strong class="bold-black">阿尔都塞：</strong>要回答这个问题，必须先谈一下什么是我理解中的「哲学」，它是怎么出现的，它有什么功能。从历史上看，哲学诞生于宗教。它继承了宗教的重要问题，并把后者转变成了宏大的哲学主题，但与之而来的理路和答案却不一样了。这些主题有：起源和终极，人的、历史的和世界的命运等等。</p><p>但我也认为，严肃的哲学是与作为第一科学的数学同时建立的。这不是一个巧合，因为数学的建立，正意味着从经验状态到理论状态的过度。数学建立以后，人们开始用另一种方式去思考另一种客体：抽象的客体。</p><p><strong class="bold-black">纳瓦罗：</strong>你是否认为，若没有科学，也就不可能有哲学？</p><p><strong class="bold-black">阿尔都塞：</strong>是的，因为哲学从科学中抽取了一样对自己不可或缺的宝物：用理性进行抽象的模式。</p><p>事实上，哲学是在人们扬弃宗教神话思维和政治诗性说教，以采纳科学的理论思维形式的时候诞生的。也就是说，若作为科学的形式的纯理性的言说不首先存在，哲学就不会出现。</p><p><strong class="bold-black">纳瓦罗：</strong>科学还在什么地方塑造了哲学的特征？</p><p><strong class="bold-black">阿尔都塞：</strong>传统哲学赋予了自身一个不可替代的历史任务：它要讲出关于一切的真理，关于第一因、关于一切存在物、关于一切可认识之物、关于人类和世界的命运的真理。如此它便自认为关于整体的「科学」，不仅提供了无可置疑的高级知识，甚至掌握了真理本身。这个真理也就是逻各斯、起源、意义、等等……而一旦它把逻各斯与口述、或真理与言说在根本上等同起来，那么人就只能通过言说这唯一的途径去认识真理了。以此哲学绝不能超越它对自身的言说，既然言说即是真理、即是逻各斯。</p><p><strong class="bold-black">纳瓦罗：</strong>哲学是由命题以及范畴组成的 ，并且哲学体系的各个理论组成部分之间有着严格的联系。你能解释一下这些命题和范畴有着怎样的功能吗？</p><p><strong class="bold-black">阿尔都塞：</strong>命题在希腊语里是Theis，意思是立场。那么反命题的意思就是与之对立的立场。而范畴则是最一般的概念，这里我仅举两个例子：存在物与主体的范畴。主体的范畴更是有着特殊的功能。在十四世纪与十八世纪之间，人人都在谈论主体。主体的范畴淹没了法的意识形态，法律把个体看做了贸易关系中具备法律能力的法的主体，也就是财产的拥有者。主体的范畴也随着笛卡尔和康德的道德哲学侵犯了哲学的领域。而在很久以前它便已经侵犯了政治的领域：社会契约中的政治主体。这就证明了我们的立场：哲学通过「制造」概念来统一意识形态与实践的相遇。</p></section><section class="section-block capital-chapter" id="chapter-05"><h2 class="section-heading">哲学：战场</h2><p><strong class="bold-black">纳瓦罗：</strong>哲学起怎样的作用？</p><p><strong class="bold-black">阿尔都塞：</strong>简单来说，每种哲学都在其自身中以各种方式制造着矛盾，并以此为外部世界所裹挟。所有的哲学都背负着它的对手的幽灵：唯心主义背负着唯物主义的幽灵，唯物主义背负着唯心主义的幽灵。</p><p><strong class="bold-black">纳瓦罗：</strong>你多次提到，康德把哲学描述成「战场」（Kampfplatz）。</p><p><strong class="bold-black">阿尔都塞：</strong>没错，哲学的一个目的就是打一场理论的战斗。因此可以说，所有的命题本来就是反命题。提出一个命题，要么是为了反对另一个命题，要么就是为了保卫一个新的命题。</p><p><strong class="bold-black">纳瓦罗：</strong>谈到理论的战斗，你是否认为哲学战场被划分成了两种相对立的立场：唯物主义和唯心主义？</p><p><strong class="bold-black">阿尔都塞：</strong>我不这么认为。我认为我们能在所有哲学中都发现唯心主义或是唯物主义的成分，只不过其中一种倾向会取得支配地位。也就是说，决断的划分是不存在的，既然在每一种唯心主义中我们都能发现唯物主义的成分，在每一种唯物主义中我们也能发现唯心主义的成分。唯一可以确定的是，不存在一种纯粹的哲学，只存在种种哲学倾向。</p><p><strong class="bold-black">纳瓦罗：</strong>你能举个例子来讲讲吗？</p><p><strong class="bold-black">阿尔都塞：</strong>帕斯卡就是一个有意思的例子，因为他的思想太吊诡了。他研究的是宗教问题，但在这些宗教问题中又有认识论的问题、科学史的问题、社会关系的问题等等，我们甚至可以因此说他的思想呈现了很深刻的唯物主义特征。我这几年读帕斯卡的时候就很震惊地发现，自己在不自觉的情况下已经借用了许多他的理念：我所有关于意识形态、关于误识和认知的理论都能在帕斯卡那里找到。我就很奇怪：难道自己在什么时候已经读过帕斯卡了吗？后来才想起来，我在德国的战俘营里就读过帕斯卡的《思想录》。但过去了这么久，我已经忘得一干二净了。</p><p>帕斯卡有许多关于科学史的精妙论述。他是一个伟大的数学家，也是一个伟大的物理学家。他发明了计算仪器。他甚至发展出了一整套的科学史理论。</p><p><strong class="bold-black">纳瓦罗：</strong>你讲过，所有的哲学都在自身中背负着自己的对手。</p><p><strong class="bold-black">阿尔都塞：</strong>正是这样。哲学中的矛盾不是A与非A的矛盾，也不是是与否的矛盾。哲学中的矛盾是倾向性的。矛盾中有不一样的倾向。实际上，所有的哲学都只是唯物主义与唯心主义这两种对立倾向的或多或少的实现。而在哲学之外要实现的却不是倾向，而是两种倾向的「对立冲突」。</p><p><strong class="bold-black">纳瓦罗：</strong>怎么讲？</p><p><strong class="bold-black">阿尔都塞：</strong>这就是哲学战争的本质。一种哲学要想把它的对手的领地据为己有，它就必须或多或少的吞食对手的「军队」。如果要战胜敌人，就要首先承认它，然后才能掠取它的武器、它的军队和它的领地。而在此之前，要掠取它的论理，因为伟大的胜利都来自于论理上的优势。</p><p><strong class="bold-black">纳瓦罗：</strong>就如歌德在诗里写的那样：「你若想了解你的敌人，就要先渗透到他的领地中去。」</p><p><strong class="bold-black">阿尔都塞：</strong>就是这个意思。每一种哲学都在自身中背负着它的手下败将，以此它才能成为一种新的哲学。这样哲学就可以事先释答一切疑难、化解一切攻击，因为它早就在其自身的、被有意改造的装置中吸收和战胜了对手。因此所有唯心主义倾向的哲学都一定包含着唯物主义的论理，就像所有唯物主义倾向的哲学都一定包含着唯心主义的论理一样。即便是「马克思式」的哲学也不能说是完全唯物主义的，除非它根本就不想打赢这场理论战争，事先就放弃了对唯心主义领地的攻势。</p><p><strong class="bold-black">纳瓦罗：</strong>这有点像霍布斯的永久战争状态。</p><p><strong class="bold-black">阿尔都塞：</strong>不，「哲学战争」并不完全是十七世纪英格兰的霍布斯所讲的那种「所有人对所有人的战争」。因为这不是一场个体之间的战争，而是哲学概念之间的战争，也就是在种种宏大的文化和政治形势下，各种哲学战略为了在某个国家、某块大陆、或是实际上成为统一经济体的整个世界中取得哲学霸权而进行的争斗。</p><p><strong class="bold-black">纳瓦罗：</strong>这也就是你把哲学定义成「理论的阶级斗争」的原因？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。哲学就是披上了理论伪装的阶级斗争。但这个定义只能是在「最终条件」下的。</p><p>永远不要忘记加上「最终条件」这句话，因为我从未讲过哲学只是纯粹又简单的理论的阶级斗争。我是有所保留的，只在「最终条件」下讲这句话。因为在哲学中也有理论的阶级斗争之外的东西。但这也意味着，哲学在理论中有效地表述了阶级立场，它处理了最抽象的理论与最具体的实践之间的关系，其中就有阶级斗争……我也讲了，哲学中的阶级斗争是以命题与反命题、唯心主义与唯物主义倾向的对立的形式存在的。</p><p>我举一个哲学史上的例子来说明哲学是「最终条件」下的理论中的阶级斗争。康德虽然讲了「哲学就是战场」，但他又想建立一种无争议、不斗争的哲学。他不讲阶级斗争，但他承认哲学的斗争性和争议性。面对诸哲学间的永久战争，他提出了在哲学里建立「永久和平」的计划。为了得到一种无纷争的、永久和平的哲学，他必须在否定意义上承认哲学斗争的存在。</p><p>但还得说明一下，在哲学史的纷争中，也存在着一些没有被阶级斗争所决定的边缘地区，比如一部分关于语言学、认识论、艺术、宗教情感、习惯、民俗等领域的思考。也就是说，在哲学里存在着许多孤岛和「缝隙」。</p></section><section class="section-block capital-chapter" id="chapter-06"><h2 class="section-heading">哲人的哲学与唯物主义哲学</h2><p><strong class="bold-black">纳瓦罗：</strong>你能不能总结一下，什么是区分唯物主义与唯心主义这两种哲学倾向的决定性特征？</p><p><strong class="bold-black">阿尔都塞：</strong>好的。当我们谈论哲学的时候，我们总是在讲有唯心主义倾向的传统哲学，也就是「哲人的哲学」。那我现在要讲讲站在唯物主义立场上的哲学。</p><p>在哲学里，唯物主义是一个敏感的主题。这个术语在哲学史上诞生于希腊，是在柏拉图的批评中传名后世的。柏拉图提出了一个最基本的冲突，也就是「理念之友」与「大地之友」的冲突。这两者共同组成了这一冲突，谁也离不开谁。大地之友是之于理念之友的存在而存在的，而全部的哲学史正开端于柏拉图提出的这一冲突。柏拉图自认「理念之友」，反对诸如经验论者、怀疑论者、感官论者和历史论者的「大地之友」。唯心主义不仅在哲学史上取得了支配性的地位，它也正是唯心主义-唯物主义这一组冲突的基础。</p><p>海德格尔指出了西方哲学中的逻各斯中心主义：在哲学史上，宣讲唯物主义，也就是在宣讲它的反面镜像：唯心主义。因为唯物主义和唯心主义一样，都必须服从「理性的原则」。也就是说无论是理念的还是物质的存在物，都必须屈从于它的存在理性。</p><p>在哲学传统中，唯物主义是一个反对唯心主义的标记，但它在反对唯心主义的同时又不可能脱离自身的唯心主义镜像。那么这个标记同时也就是陷阱：哪怕我们站到了唯心主义的对立面，试图推翻它，我们也走不出唯心主义。所以我们要以怀疑的视角去看待一切唯物主义，它可能名不副实。实际上大多数的唯物主义不过是颠倒过来的唯心主义：比如启蒙时代的各种唯物主义，或者恩格斯的一些思想。</p><p><strong class="bold-black">纳瓦罗：</strong>唯心主义既是唯物主义的对立面，同时也是唯物主义不可或缺的一部分，它还有哪些别的特征？</p><p><strong class="bold-black">阿尔都塞：</strong>我们可以这样认出唯心主义：它永远被同一个问题困扰着。这个问题又分化成了两个问题，因为理性的原则不仅要规定起源，也要规定终点。起源就意味着终点。更进一步说：起源论来自目的论。终点或是目的（世界的意义，历史的意义，世界和历史的终点）预知了起源，它也就在起源中。我们只能根据目的来谈论起源。人们如果像莱布尼茨那样讲论「事物的根本起源」，那就一定会先讲论事物的目的和它们的终极命运：这目的要么来自天命，要么来自乌托邦的想象。</p><p><strong class="bold-black">纳瓦罗：</strong>有没有什么哲学脱离了唯心主义-唯物主义的组合？</p><p><strong class="bold-black">阿尔都塞：</strong>我只能说如果有什么哲学脱离了这一组合，那它就必须同时回避一切关于起源和终点的问题，无论是世界的还是人类历史的起源和终点。这些哲学是「有意思的」，因为它们避开了陷阱，试图走出唯心主义，走向唯物主义；为此它们就必须摆脱一切关于起源的哲学——无论它是存在的哲学，主体的哲学，意义的哲学还是目的的哲学——因为这些主题属于宗教和道德，不属于哲学。</p><p>很少有非宗教的哲学，我只能指出哲学史上的少数几个大人物：伊壁鸠鲁、斯宾诺莎、马克思、尼采、还有海德格尔。</p><p>反对终极起源的哲学也反对其它一些与之相关的范畴：比如辩证法。</p><p><strong class="bold-black">纳瓦罗：</strong>你欣赏斯宾诺莎，你认为他在许多方面都坚持了唯物主义的立场。你是否认为他成功避开了真理的诱惑？</p><p><strong class="bold-black">阿尔都塞：</strong>是的。他只讲什么是真实的，而不讲什么真理。他说：「真实的指示了自己也指示错误的。」真实的不是通过临在，而是通过产生来指示自己的。也就是说，它是1）逐步被发现的；2） 在自我的产生中被证明。</p><p><strong class="bold-black">纳瓦罗：</strong>有了这样的内在性真理的观念，斯宾诺莎的确不用谈论真理的标准了。</p><p><strong class="bold-black">阿尔都塞：</strong>他还拒绝了认知理论中的起源和主体问题。</p><p><strong class="bold-black">纳瓦罗：</strong>唯物主义哲学还有什么别的特征？</p><p><strong class="bold-black">阿尔都塞：</strong>一方面它明白自己不是自足的，它不从自身寻找起源和能力。它不认为自己是一门科学，更不是科学的科学。也就是说，它反对一切实证主义。总之它拒绝持有真理。</p><p>唯物主义倾向的哲学承认独立于认知主体的外部客观世界的实在。它认为存在与实在先于发现、先于思想、先于认识。而太多的哲学不过是某一社会阶级寻找理论保障和修饰而作的胡言乱语。这些哲学爱好者不过是在发表他们个人的幻想或是主观喜好，或仅仅只是想做个理论家而已。</p><p><strong class="bold-black">纳瓦罗：</strong>也就是说，唯物主义立场反转了唯心主义的玄思传统，不再试图认识事物的理念，而要到达事物本身。</p><p><strong class="bold-black">阿尔都塞：</strong>这就导致了一个结果：唯物主义哲学认为实践优先于理论。实践绝不是逻各斯，不是真理，也不能被化简成所言与所观。实践是在其自身存在条件下的转化过程，它不是要产生一个真理，而是要产生许多真理，或只是产生真实的，也就是它自身存在条件内所许可的知识。实践有行动者，但却没有超验的或本体论的主体，也没有与之而来的方向和计划。它不需要终点来做自身过程的真理。它是无主体也无终点的过程。</p><p>实践就这样动摇了传统哲学，它宣布更重要的是如何改造世界。</p><p>实践反对传统哲学，因为后者就如柏拉图宣称的那样，宣称自己涵盖了全部的社会实践和观念，从而试图控制这些实践。传统哲学宣称哲学没有自己的外在，实践却要讲，哲学有一个外在，并且哲学就因为这个外在、并且为了这个外在而存在。这个外在就是社会实践，而哲学认为它们不过是真理的附属物。</p><p>它就这样与传统哲学决裂了。它站到了逻各斯的对立面，站到了被称作「真理」的至高者的对立面。</p><p>我们用柏拉图与黑格尔的真理，对比一下马克思无主体无目的的实践，就能很清楚地看出：实践没有真理。实践不是真理的替代物，也不想创造一种不可动摇的哲学。相反，它动摇了所有哲学，它不是哲学。哲学谈论物质，谈论阶级斗争的事业，但它能做的事情很少。实践却能做到哲学做不到的事。它不仅动摇了哲学，它还让我们看清了哲学的局限。</p><p><strong class="bold-black">纳瓦罗：</strong>你刚刚说实践让哲学认识到了自己有一个外在……</p><p><strong class="bold-black">阿尔都塞：</strong>是的。正如黑格尔所说：自我意识不能认识自己的背面。莫里亚克也说：小孩子总以为大人物就不需要背景了。我们可以看到，实践抓住了哲学的软肋。哲学有外在，就意味着它有背景，而这个背景是它不自觉的。哲学不知道自己有背景。</p><p>哲学把既存的一切都导进了思想，无论是亚里士多德的奴隶制还是黑格尔的财富积累。</p><p><strong class="bold-black">纳瓦罗：</strong>也就是说，一切都包含在了哲学的内在中？</p><p><strong class="bold-black">阿尔都塞：</strong>我们谈谈哲学的外部区域：难道哲学就不承认有一个真实的、物质的世界吗？就连唯心主义也不否认。但哲学还是作弊了：为了用真理去指导所有的实践，哲学把所有的实践都吸收到了自己的玄思中，并以哲学的形式重塑了它们。这样一来，哲学就曲解了实在，误解了实践和社会观念的本质。</p><p>为了让实践屈服于真理的权力，哲学反过来还要改造它们。它只能用唯一真理的观念去统筹规划一切实在。哲人试图通过思想去统治世界，为此他们不惜使用概念的暴力。他们为了维护自己的权力，就要用真理（他们的真理）的律法去约束所有的人类社会实践，而无论后者将因此陷入怎样苦难的长夜。</p><p><strong class="bold-black">纳瓦罗：</strong>在这一方面你与许多当代思想家的见解一致。</p><p><strong class="bold-black">阿尔都塞：</strong>也不全是，我至少和那些想要在哲学中寻找权力原型的人不一样。这些有文化的现代无政府主义者认为知识就等于权力，还说国家的暴政就来自于柏拉图的错谬，就像从前人们说法国大革命来自于卢梭的错谬一样。</p><p>他们不知道哲学在本质上与实践是割裂的。这一点马克思就比他们高明多了。</p><p>要知道，即便在政治里，权力也不是「为了权力的权力」。权力并不超出人们利用它去产生的结果。如果哲人「思考一切」，那么他思考一切的目的，只是为了把所有因素都纳入一个已被决定的秩序中。</p><p>唯物主义与唯心主义的最后一个区别就是它对「统一」的观念。并不只存在一种统一的模式。机械唯物主义和意识的唯心主义都滥用了诸如实体的统一、本质的统一、存在的统一这样的模糊概念。这种统一没有考虑整体。马克思主义所讲的统一不是某个唯一本质或者原始实体的简单发展，而是要对复杂体进行组织和连接，从而把复杂性本身导入统一。复杂体在支配性的有序结构的统一之前。</p><p><strong class="bold-black">纳瓦罗：</strong>你曾经打过一个比方：哲人就像火车上的旅客。</p><p><strong class="bold-black">阿尔都塞：</strong>是的。一个唯心主义哲人登上了火车，他知道自己从何处出发，也知道自己将到达哪里。他知道旅程的起点和终点，就像他知道人类、历史和世界的起源与命运一样。</p><p>而唯物主义哲人则是登上了一列正在前进的火车，就像美国西部片里的英雄那样。一列火车从他身边驶过，他可以任它驶过，也可以攀爬上去，登上这列正在前进的火车。这位哲人既不知道起源，也不知道第一因，也不了解命运。他登上了这列火车，找了一个空位置坐下，或是在车厢里随意行走，与其他旅客闲聊。他参与了火车里发生的事，但却不能预知还要发生些什么，因为这些事都是不可预见的，是偶然的。他对这列火车、火车上的旅客、以及窗外的风景做了无数的观察，收集了无数的情报。他记录下了偶然相遇的顺序，而不是像唯心主义哲人那样，从起源或是第一因推测出一切。</p><p>哲人依据他的经验，整理偶然事件的发生顺序，得到休谟意义上的习惯性规律，也就是结构性的理论图景。他可以在种种经验中依据其特性推导出普遍性法则，这就是自然科学的工作。他找到了普遍性。</p><p>但如果经验的不是一个不断重现的客体，也不能被波普尔所讲的科学家共同体不断重复实验，那怎么办呢？这时候，唯物主义的哲人明白它们只是个别的事例，并不想总结什么规律，因为事例总是个别的、具体的、事实性的、也是不可重现的，因为它们都是唯一的。唯物主义哲人只能像列维-施特劳斯处理原始社会的神话那样，从被观测到的相遇中总结出一般性的恒制，还要给每一个事件的特殊性留有余地，并以此产生临床性的知识，及其意识形态的、政治的、社会的影响。这样我们得到的就不是物理学、数学和逻辑学意义上的规律的普遍性，而是恒制的一般性，并在它的多样性中，我们可以了解个别事例的真实。</p><p><strong class="bold-black">纳瓦罗：</strong>那么你认为哲学最主要的功能是什么？</p><p><strong class="bold-black">阿尔都塞：</strong>我只讲几点。比如说，哲人必须持有一些立场，才能反思科学发现以及其它的事件，而哲学就为这些立场提供了保证和基础。</p><p>哲学的另一个作用就是为科学与意识形态划清界限，把科学实践从意识形态的支配与束缚中解放出来。</p><p>另外，我们可以把哲学看作一间实验室，在这里所有的意识形态片段被统一了。它就像从前的宗教，或者更早以前原始社会的神话一样，起到了统一社会的作用。宗教发明了诸如上帝和创造的意识形态观念，为了把全部的人类行动和与之相关的意识形态都组织起来，整合成一个可以为统治阶级所用的统一意识形态。但这座实验室是有局限性的：它的确整合了诸多的意识形态片段，但就像黑格尔所说：它不能超越它的时代；也如马克思所说，它不能超越它的阶级条件。</p><p>哲学在政治里还起到了另一项作用。哲学总是扮演着为政治辩护的角色，无论公开与否，它要么是革命的，要么是反革命的，全看它对统治政治制度的态度。</p><p><strong class="bold-black">纳瓦罗：</strong>自柏拉图起，哲学与政治的关系就很明确了。柏拉图在理想国里用理论为政治辩护，又在叙拉古用实践为政治辩护。</p><p><strong class="bold-black">阿尔都塞：</strong>你举了一个好例子。还需要指出的是，虽然哲人只是在为权力辩护，他们却自认为统治者，只因为他们给出了支持权力的理由。直到马克思把哲学放在正确的位置上之前，哲学总是自认为把握了真理，就把把握了真正的权力：知识。</p><p><strong class="bold-black">纳瓦罗：</strong>哲学是否直接介入现实？</p><p><strong class="bold-black">阿尔都塞：</strong>表面上看，哲学是另一个遥远世界的东西。但实际上哲学在远处介入着现实。它通过意识形态的媒介，影响着真实又具体的实践，比如文化、科学、政治、艺术甚至精神分析的实践。根据社会关系的多样性以及对待革命的态度，哲学指导并转化了这些实践的意识形态。哲学的立场影响着社会实践。</p><p>必须要说明的是，对立是不可避免的（我不讲矛盾，因为这个范畴常被误用）。哲学之间互相对立，因为阶级实践互相对立……这对哲学是一件好事。</p><p><strong class="bold-black">纳瓦罗：</strong>我们现在可以谈谈意识形态了。传统上人们认为哲学是一个现实之上的、自闭自治的世界，而你反对这种观念。你可以讲讲哲学与意识形态之间有什么关系吗？</p><p><strong class="bold-black">阿尔都塞：</strong>这个问题我思考了很久。但首先让我们谈谈什么是意识形态。</p><p><strong class="bold-black">纳瓦罗：</strong>你在以前的作品里给意识形态提供了几个定义：</p><p>「意识形态一定是对现实的歪曲。」</p><p>「意识形态是人们依据其现实生活处境的想象。</p><p>「意识形态是意识对一系列观念进行整合而形成的体系。」</p><p>「意识形态起到了整合社会的功能。」</p><p><strong class="bold-black">阿尔都塞：</strong>我要说明一下。一方面，若没有语言和思维，人类就不可能行动。所以不存在不以观念体系为支撑的人类实践。另一方面，我认为意识形态之所以是观念的体系（或者，我更愿意说概念的体系，以抵消观念这个词的意识形态作用），是因为它是建立在社会关系体系的基础上的。意识形态不是个人的幻想，而是社会化、有实体的概念体系。这才是意识形态，它超出了个体的经验或幻想。意识形态总是建立在一个特别的、独一的、既存的社会现实之上的。</p><p><strong class="bold-black">纳瓦罗：</strong>那么个体的意识是如何被意识形态的概念体系支配的呢？</p><p><strong class="bold-black">阿尔都塞：</strong>首先个体的意识必须承认这些意识形态的概念是「真实的」。但如果让意识承认呢？我们早就知道并不是「真实的」的临在让它成为「真实的」。这很吊诡：当我相信某个概念，或是某个概念体系的时候，并不是我验证了它；而是相反，当我相信某种观念的时候，是这种观念通过它的临在逼迫着我，让我认可它的存在和真理。角色是反转的，观念质问着我，让我一定要承认它是真理。意识形态的观念粗暴地压迫着人们的「自由意识」，传唤着每一个个体，让他们不得不「自由地」认定这些观念是真实的。人们被迫成为「自由的主体」，无论是公开地还是私下地，都要承认这些临在的意识形态观念从头到尾都是真实的。</p><p>这就是意识形态的实践机制，这种机制把个体转化成主体。个体总是主体，因为它总是臣服于意识形态。<button aria-label="查看译者注" class="citation-ref" data-note="ad-1988-inline-1" data-original-label="" type="button">[注]</button><span class="editor-inline-note" data-note-key="ad-1988-inline-1" id="note-ad-1988-inline-1"><span class="note-number" data-added-label="true">[注]</span>（译者：文字游戏，主体在法语里还有臣属的意思）</span></p><p><strong class="bold-black">纳瓦罗：</strong>所以你认为人是意识形态的存在。</p><p><strong class="bold-black">阿尔都塞：</strong>是的，人是意识形态的动物。我认为意识形态是跨历史的，它从前存在，将来也一定永远存在。意识形态可以改变它的内容，但它永远改变不了自己的功能。在人类社会之初，人就总是在意识形态的社会关系之下生活的。</p><p><strong class="bold-black">纳瓦罗：</strong>这是指一般的意识形态。但在1970年的时候，你曾讲过特殊的意识形态都是历史性的，总是在最终条件下被阶级斗争决定的。</p><p><strong class="bold-black">阿尔都塞：</strong>是的。但我接着就说了一般的意识形态没有历史。意识形态理论是对一个社会的最艰难的理解：它如何意识着自我，它对自己和世界有怎样的观念。它不是关于世界的观念游戏，而是社会生产出来的、对世界的清晰的概念表述。</p><p><strong class="bold-black">纳瓦罗：</strong>自七十年代的共产主义运动大分裂以来，意识形态的问题变得越来越自洽和特殊了。马克思主义内部的矛盾也因为这些事件而浮出水面。</p><p><strong class="bold-black">阿尔都塞：</strong>是的。自那以后，我们更难设想特别的、区域的意识形态没有历史了，无论它是宗教的、道德的、法律的还是政治的意识形态。</p><p>最后我还要说一下，意识形态既不是对社会生产的观察，也不是对社会组织的观察，而是社会对自身、以及对它所处的那个现实的或是想象的世界的自我呈现。</p><p><strong class="bold-black">纳瓦罗：</strong>意识形态有怎样的物质存在形式？</p><p><strong class="bold-black">阿尔都塞：</strong>意识形态的社会存在是无法与社会机构相分离的，它通过这些机构的规则、语言、习惯和仪式表现自我。</p><p>正是在诸如教会、学校、家庭、政党、职业协会这些社会机构中，意识形态的实践与它们的物质存在形式相遇。而且，与其说这是它们的物质存在形式，不如说这是它们的物质存在基础。因为意识形态无法与社会机构体系分离。</p><p><strong class="bold-black">纳瓦罗：</strong>统治阶级创造了这些意识形态机器吗？</p><p><strong class="bold-black">阿尔都塞：</strong>不是。这些意识形态机器早就存在了。只不过在社会分工的掩饰下，这些意识形态机器被统治意识形态整合了。</p><p>意识形态在这里表现出了它的双重性。实际上意识形态从来都不是抽象的。它表现成了误识与幻像，但它总是指向现实的问题。</p><p><strong class="bold-black">纳瓦罗：</strong>你讲的意识形态主体是什么意思？</p><p><strong class="bold-black">阿尔都塞：</strong>主体就是先于其存在的结构，它也是其存在的基础。它被社会意识形态关系决定。</p><p>工作的再生产并不能单独完成社会的再生产，除此之外还需要意识形态的关键性介入。举个例子：当一个工人出门去工作的时候，他需要许多的个人的或集体的社会条件才能出发。这些社会条件让他自愿地或是非自愿地前往工厂，并给他提供了许多出卖他自身诸如时间、精力、注意力等劳动力的途径。尽管是工资物质地保障了他的劳动力的再生产，但工资本身并不足以达到这种效果。</p><p>工人在学校里就接受了种种社会规范的培训。他要守时，要高效，要服从，要有责任心，要爱家庭，还要承认一切形式的权威。</p><p>这种培训就意味着对统治意识形态的服从。也就是说，主体结构地顺服于统治意识形态或非统治意识形态，它要么遵循社会的霸权价值观，要么遵循替代性的价值观。</p><p><strong class="bold-black">纳瓦罗：</strong>也就是说，驯服人的结构是先于主体而存在的？在主体诞生之前，驯服人的条件、机构和机器就已经存在了。</p><p><strong class="bold-black">阿尔都塞：</strong>是的。意识形态通过传唤与主体建立起了特殊的关系。它分配给主体一个社会角色，并且要求主体承认这是他自己的角色。主体不得拒绝。</p><p>主体必须接受意识形态对自己的塑造。因为只有这样，它才能成为一个社会存在，也就是成为和别人一样的人，成为别人的同类，从而获得自己的身份。意识形态通过他人的形象起作用， 自童年起，社会和家庭就通过这个形象塑造每个个体。孩童已经背负起了这个已被设定好的形象，这是他们唯一可以作为社会主体生存下来的方式。这个形象赋予了他们个体性，个体-主体想要肯定自身的个体性和统一性。但从社会心理学上讲，人必须与他人类似，才能肯定自身的存在。</p><p>主体通过他人确定身份，塑造自己的社会主体。个体在实践中通过他人的形象领取自身的身份和任务。这样一来，社会生产关系的再生产就得到了保障。</p><p><strong class="bold-black">纳瓦罗：</strong>这是政治潜意识如何影响人的行为的重要理论，但这是否也意味着决定论的风险呢？</p><p><strong class="bold-black">阿尔都塞：</strong>所以我们要在理论中缩小决定者和被决定者之间的隔隙。</p><p><strong class="bold-black">纳瓦罗：</strong>主体不仅要改变自我意识，也要改变对现实的意识，还要意识到这种改变的重要性。</p><p><strong class="bold-black">阿尔都塞：</strong>是的。否则就不会有任何改变，也不会有对统治秩序的反抗，也就没有「革命的主体」了。主体永远都是意识形态主体。主体的意识形态可以从统治意识形态转变成革命意识形态，但意识形态始终存在。因为意识形态是个体的存在条件。</p><p><strong class="bold-black">纳瓦罗：</strong>意识形态为什么必须从哲学真理的范畴中获得自身的统一？</p><p><strong class="bold-black">阿尔都塞：</strong>根据马克思，这个问题也就是社会实践中的意识形态存在的政治形式的问题。必须从阶级斗争和统治意识形态的概念两个方面进行解答。</p><p>统治阶级要想长久地把持权力，就必须像马基雅维利讲的那样，把暴力的权力转变成共识的权力。为了获得自由的认可，统治阶级必须通过暴力以外的方式使臣民服从。</p><p>要避免使用作为最后手段的暴力。这就是意识形态的自相矛盾的体系的目的。</p><p><strong class="bold-black">纳瓦罗：</strong>那么取得权力的阶级是否立即就能创造出属于它的意识形态，并成功地让这种意识形态变成强迫性的统治意识形态？</p><p><strong class="bold-black">阿尔都塞：</strong>不，历史的经验让我们明白，需要相当长的时间一种新的意识形态才能变成统治意识形态。资产阶级通过五个世纪才把自己的意识形态变成了统治意识形态。我们也要明白：统治意识形态不是凭空被创造出来的，它不只是阶级斗争的结果，它必须来自于所有已存的意识形态片段和区域，而后者通常是多样又自相矛盾的；它还要借鉴科学和政治中不期而至的事件。</p><p>统治意识形态是在阶级斗争中被制造出来的超越了所有冲突的意识形态。为了保护统治阶级的利益，这种意识形态取得了自身的统一。这就是葛兰西所讲的霸权。</p><p><strong class="bold-black">纳瓦罗：</strong>我们再谈谈哲学、意识形态与政治之间的关系……</p><p><strong class="bold-black">阿尔都塞：</strong>一旦我们理解了统治意识形态的现实，我们就知道了哲学的功能。哲学不是与世无争的玄思。最伟大的哲人都知道自己的隐秘任务是什么，他们知道自己思考的是重大的政治和实践问题：要在思想和政治中采取怎样的立场？如何做？往哪个方向用力？他们也知道这些政治问题都是历史性的：即便他们相信这些问题是永恒的，但他们明白这些问题与他们所处的社会息息相关，他们就是为了这些鲜活的利益而思考。</p><p>马克思教导我们，哲学的中心问题是霸权以及统治意识形态的构成。</p><p>总结一下：理论的阶级斗争赋予哲学的任务，即是统一诸多意识形态，把它们变成一种统治意识形态，从而把持真理。</p><p><strong class="bold-black">纳瓦罗：</strong>哲学是如何完成这项任务的？</p><p><strong class="bold-black">阿尔都塞：</strong>它要思考解决现存矛盾的理论可能性，从而把社会实践以及意识形态都统一起来。这是一项抽象的工作，一项纯粹思想、纯粹理论的工作。</p><p>哲学的内在要求就是把许多不同的实践与意识形态统一起来，但这就意味着它要处理大规模的阶级冲突以及历史的大事件，它要怎么做呢？它产生了一种范畴装置，把这些相异的社会实践置于它们的意识形态之下。哲学产生了一般性的哲学问题，通过这种一般性的哲学问题，它就可以思考和解决所有的问题。最终哲学产生了许多的理论图景和理论形象，并以此超越了所有矛盾，把意识形态中相异的片段连结起来。此外，它还要通过理性的言说来保卫这一秩序的真理。</p><p><strong class="bold-black">纳瓦罗：</strong>也就是说，哲学并不在冲突和历史事件的现实世界之外。</p><p><strong class="bold-black">阿尔都塞：</strong>即便在最抽象的哲学形式里，也就是在那些大哲人的作品里，哲学也还是意识形态的理论实验室。在这座实验室里，它要把最基本的政治和意识形态霸权问题抽象化，从而通过实验制造出统一的统治意识形态。最抽象的哲学也不是死的文字，它一定接收了阶级斗争的内容，并通过思想的形式把斗争中出现的诸多意识形态改造和统一起来。</p><p><strong class="bold-black">纳瓦罗：</strong>你能举一个历史上的实例吗？</p><p><strong class="bold-black">阿尔都塞：</strong>比如十七世纪的法国理性主义，以及启蒙哲学，都把社会实践纳入了哲学意识形态中。这两种接踵而至的资产阶级哲学，共同建筑了作为统治意识形态的资产阶级意识形态。哲学是斗争中的理论黏剂，有塑造统一意识形态的功能。</p><p>还有一个眼前的例子，就是盎格鲁撒克逊的帝国主义影响力。如今的统治意识形态已经不再是虚假的人权意识形态，甚至不是资产阶级的道德法律意识形态，而是自1850年起，起源于盎格鲁撒克逊的逻辑论与数学化的新实证主义意识形态，再加上一些生物主义、实用主义和行为主义的调味料。从这一点来看，如今苏联和美国的实际的统治意识形态，在实践中是非常相似的。</p><p>在当今的意识形态形势下，我们的主要任务就是把真正的唯物主义哲学与正确有效的哲学战略结合起来，寻找一种能让社会前进的新的意识形态。</p><div class="article-source-note" id="source-credit"><p>感谢 闲汉 收集</p></div></section></article>
+</div>
+</main>
+<footer>
+<h3>全世界无产者，联合起来！</h3>
+</footer>
+<div aria-hidden="true" class="footnote-modal is-hidden" id="footnoteModal">
+<div aria-labelledby="footnoteTitle" aria-modal="true" class="footnote-panel" role="dialog">
+<div class="footnote-header">
+<h2 class="footnote-title" id="footnoteTitle">注释</h2>
+<button aria-label="关闭注释" class="footnote-close" id="footnoteClose" type="button">×</button>
+</div>
+<div class="footnote-scroll">
+<div class="footnote-text" id="footnoteText"></div>
+</div>
+</div>
+</div><script>
+ const footnoteModal = document.getElementById("footnoteModal");
+const footnoteScroll = document.querySelector(".footnote-scroll");
+const footnoteTitle = document.getElementById("footnoteTitle");
+const footnoteText = document.getElementById("footnoteText");
+const footnoteClose = document.getElementById("footnoteClose");
+
+    const footnoteDetails = {};
+
+    document.querySelectorAll(".article-footnotes .footnote-entry, .article-footnotes .capital-note, .article-footnotes p, .editor-inline-note").forEach(noteParagraph => {
+        if (noteParagraph.parentElement.closest('.footnote-entry,.capital-note,.editor-inline-note')) return;
+        const noteNumberElement = noteParagraph.querySelector(".note-number");
+
+        if (!noteNumberElement) return;
+
+        const noteNumber = noteNumberElement.textContent
+            .replace("[", "")
+            .replace("]", "")
+            .trim();
+
+        const clonedParagraph = noteParagraph.cloneNode(true);
+        const clonedNumber = clonedParagraph.querySelector(".note-number");
+
+        if (clonedNumber) {
+            clonedNumber.remove();
+        }
+
+footnoteDetails[noteParagraph.dataset.noteKey || noteNumber] = clonedParagraph.innerHTML;
+    });
+
+    function escapeHTML(text) {
+        return text
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+function openFootnote(noteNumber, displayNumber = `[${noteNumber}]`) {
+    const paragraphs = footnoteDetails[noteNumber];
+
+    if (!paragraphs || paragraphs.length === 0) return;
+
+    footnoteTitle.textContent = `注释 ${displayNumber}`;
+    footnoteText.innerHTML = paragraphs;
+footnoteScroll.scrollTop = 0;
+
+footnoteModal.classList.remove("is-hidden");
+footnoteModal.setAttribute("aria-hidden", "false");
+}
+
+function closeFootnote() {
+    footnoteModal.classList.add("is-hidden");
+    footnoteModal.setAttribute("aria-hidden", "true");
+}
+
+    document.addEventListener("click", event => {
+        const button = event.target.closest(".citation-ref");
+        if (button) openFootnote(button.dataset.note, button.textContent.trim());
+    });
+
+    footnoteClose.addEventListener("click", closeFootnote);
+
+    footnoteModal.addEventListener("click", event => {
+        if (event.target === footnoteModal) {
+            closeFootnote();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !footnoteModal.classList.contains("is-hidden")) {
+            closeFootnote();
+        }
+    });
+
+// === 超大型著作：分级目录交互 ===
+(() => {
+function setExpanded(button, expanded) {
+    const child = document.getElementById(button.getAttribute("aria-controls"));
+    if (!child) return;
+    button.setAttribute("aria-expanded", String(expanded));
+    child.hidden = !expanded;
+}
+    document.querySelectorAll(".capital-tree .tree-toggle").forEach(button => {
+        const link = button.nextElementSibling;
+
+        if (link && link.matches('a[href^="#"]')) {
+            button.dataset.treeTarget = link.getAttribute("href");
+
+            const label = document.createElement("span");
+            label.className = "tree-label";
+            label.textContent = link.textContent;
+
+            button.appendChild(label);
+            button.removeAttribute("aria-label");
+
+                    // === 为含有开篇正文的父级目录添加跳转入口 ===
+            const openingTargets = [];
+
+            const child = document.getElementById(
+                button.getAttribute("aria-controls")
+            );
+
+            if (openingTargets.includes(button.dataset.treeTarget) && child) {
+                const item = document.createElement("li");
+                item.className = child.firstElementChild.className;
+
+                const row = document.createElement("div");
+                row.className = "tree-row";
+
+                const spacer = document.createElement("span");
+                spacer.className = "tree-spacer";
+                spacer.setAttribute("aria-hidden", "true");
+
+                           const openingLabels = {};
+                if (openingLabels[button.dataset.treeTarget]) {
+                    link.textContent = openingLabels[button.dataset.treeTarget];
+                } else if (button.dataset.treeTarget.startsWith("#part-")) {
+                    link.textContent = "本篇开头";
+                } else if (button.dataset.treeTarget.startsWith("#chapter-")) {
+                    link.textContent = "本章开头";
+                } else {
+                    link.textContent = "本节开头";
+                }
+
+                row.appendChild(spacer);
+                row.appendChild(link);
+                item.appendChild(row);
+
+                child.insertBefore(item, child.firstChild);
+            } else {
+                link.remove();
+            }
+        }
+
+button.addEventListener("click", () => {
+    setExpanded(
+        button,
+        button.getAttribute("aria-expanded") !== "true"
+    );
+});
+    });
+    // === 目录展开与收起按钮自动切换 ===
+    document.querySelectorAll('[data-tree-action="toggle"]').forEach(button => {
+        const panel = button.closest(".capital-toc, .category-index");
+        if (!panel) return;
+
+        const toggles = Array.from(panel.querySelectorAll(".tree-toggle"));
+
+        // 判断当前是否存在可见的展开目录
+        function hasExpanded() {
+            return toggles.some(toggle =>
+                toggle.getAttribute("aria-expanded") === "true" &&
+                !toggle.closest(".tree-children[hidden]")
+            );
+        }
+
+        // 自动同步按钮文字及显示状态
+        function syncButton() {
+            const expanded = hasExpanded();
+
+            button.dataset.treeState = expanded
+                ? "expanded"
+                : "collapsed";
+
+            button.setAttribute(
+                "aria-label",
+                expanded ? "收起全部目录" : "展开全部目录"
+            );
+        }
+
+        // 点击按钮：全部展开或全部收起
+        button.addEventListener("click", () => {
+            const expand = !hasExpanded();
+
+            toggles.forEach(toggle => {
+                setExpanded(toggle, expand);
+            });
+
+            syncButton();
+        });
+
+        // 监听目录展开状态变化
+        const observer = new MutationObserver(syncButton);
+
+        observer.observe(panel, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["aria-expanded", "hidden"]
+        });
+
+        // 初始化按钮状态
+        syncButton();
+    });
+    const drawer = document.querySelector(".index-scroll");
+    const links = Array.from(drawer.querySelectorAll('a[href^="#"], .tree-toggle[data-tree-target]'));
+
+    const targets = links.map(link => ({
+        link,
+        target: document.getElementById(
+            (link.dataset.treeTarget || link.getAttribute("href")).slice(1)
+        )
+    })).filter(x => x.target);
+    window.revealCapitalCurrent = () => {
+        // Choose the closest heading at or above the reading line, using document order.
+        let current = targets[0]; let best = -Infinity;
+        for (const item of targets) {
+            const y = item.target.getBoundingClientRect().top;
+            if (y <= 105 && y >= best) {best=y; current=item;}
+        }
+        // 页面已到最底部时，最后一节可能无法滚动到阅读基准线。
+        const last = targets[targets.length - 1];
+        const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        if (last && remaining <= 2 && last.target.getBoundingClientRect().top < window.innerHeight) current = last;
+        if (!current) return;
+        links.forEach(link => link.removeAttribute("aria-current"));
+        current.link.setAttribute("aria-current","location");
+        let branch = current.link.closest(".tree-children");
+        while (branch) {
+            const toggle = branch.parentElement.querySelector(".tree-toggle");
+            if (toggle) setExpanded(toggle,true);
+            branch = branch.parentElement.parentElement.closest(".tree-children");
+        }
+        requestAnimationFrame(() => {
+            const delta = current.link.getBoundingClientRect().top - drawer.getBoundingClientRect().top;
+            drawer.scrollTop += delta - drawer.clientHeight/2;
+        });
+    };
+})();
+
+// === 阅读工具栏：目录 / 返回顶部 / 全文搜索 ===
+(() => {
+    const body = document.body;
+    const tocPanel = document.querySelector('.toc-panel');
+    const indexToggle = document.querySelector('.index-toggle');
+    const indexDrawer = document.querySelector('.index-drawer');
+    const indexMask = document.querySelector('.index-mask');
+    if (!tocPanel || !indexToggle || !indexDrawer || !indexMask) return;
+
+    // 原来的书签及目录结构不变，新增工具栏及搜索窗口。
+    const style = document.createElement('style');
+    style.textContent = `
+    .index-toggle {
+        transition: opacity .25s ease, transform .25s ease,
+                    background-color .25s ease, color .25s ease,
+                    visibility .25s ease;
+    }
+    body.index-open .index-toggle {
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transform: translate(-12px, -50%);
+    }
+    .reader-tools {
+        position: fixed; z-index: 235;
+        left: 8px; top: 50%; width: 46px;
+        padding: 3px; display: flex; flex-direction: column;
+        background: #FFF; border: 1px solid #E5E5E5;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.07);
+        transform: translate(-12px, -50%);
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+        user-select: none; -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body.index-open .reader-tools {
+        transform: translate(0,-50%);
+        opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .reader-tools button {
+        appearance: none; -webkit-appearance: none;
+        width: 100%; height: 46px;
+        display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 7px; background: transparent;
+        color: #CC0000; cursor: pointer; padding: 0;
+        transition: background-color .2s ease;
+        touch-action: manipulation;
+    }
+/* === 普通工具栏按钮悬停效果 === */
+.reader-tools button:not(.reader-top):hover,
+.reader-tools button:not(.reader-top)[aria-pressed="true"] {
+    background: #FFF0F0;
+}
+
+/* === 中间红星独立悬停效果 === */
+.reader-tools .reader-top {
+    background: transparent;
+    color: #CC0000;
+    transition: color 0.25s ease;
+}
+
+.reader-tools .reader-top:hover {
+    background: transparent;
+    color: #FF0000;
+}
+    .reader-tools button:focus-visible, .reader-search button:focus-visible,
+    .reader-search input:focus-visible { outline: 2px solid #CC0000; outline-offset: 2px; }
+    .reader-tools svg { display: block; width: 21px; height: 21px; }
+    .reader-tools .reader-top .index-star { width: 30px; height: 30px; transform: none; }
+    .reader-tool-divider { height: 1px; background: transparent; margin: 0 7px; }
+    /* 原目录只在点击目录图标之后显示。 */
+    body.index-open:not(.index-toc-open) .index-drawer {
+        opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .index-drawer { left: 66px; width: min(310px, calc(100vw - 78px)); visibility: hidden;
+        transition: opacity .22s ease, visibility .22s ease; }
+    body.index-open.index-toc-open .index-drawer { visibility: visible; }
+    .reader-search {
+        position: fixed; z-index: 240; left: 66px; top: 50%;
+        width: min(360px, calc(100vw - 78px));
+        transform: translateY(-50%); opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity .22s ease, visibility .22s ease;
+    }
+    body.index-open.index-search-open .reader-search { opacity: 1; visibility: visible; pointer-events: auto; }
+    .reader-search .category-index {
+        display: flex; flex-direction: column; gap: 12px;
+        padding: 22px 16px 18px 18px; max-height: min(530px, calc(100vh - 40px));
+        max-height: min(530px, calc(100dvh - 40px));
+        box-shadow: 0 4px 16px rgba(0,0,0,.06); overflow: hidden;
+    }
+    .reader-search .category-index h2 { margin: 0; flex: 0 0 auto; }
+    .reader-search input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #E7B7B7;
+        border-radius: 7px; background: #FFF; color: #333; font: inherit; font-size: 16px;
+        user-select: text; -webkit-user-select: text; }
+    .reader-search-status { color: #777; font-size: 13px; line-height: 1.5; }
+    .reader-search-results { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+        scrollbar-color: #CC0000 #FFF5F5; }
+    .reader-search-result { display: block; width: 100%; text-align: left; padding: 10px 5px;
+        border: 0; border-bottom: 1px dashed #EBCACA; background: #FFF; color: #333;
+        font: inherit; font-size: 14px; line-height: 1.65; cursor: pointer; overflow-wrap: anywhere; }
+    .reader-search-result:hover { background: #FFF5F5; }
+    .reader-search-result mark { color: #CC0000; background: #FFE7E7; font-weight: 900; }
+    .reader-search-pages { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .reader-search-pages button { color: #CC0000; background: white; border: 1px solid #CC0000; border-radius: 999px;
+        padding: 4px 10px; font: inherit; cursor: pointer; }
+    .reader-search-pages button:disabled { opacity: .35; cursor: default; }
+    .reader-search-pages[hidden] { display: none; }
+    ::highlight(reader-search-hit) { background: #FFDEDE; color: #A80000; }
+    .reader-search-hit { outline: 2px solid #E9A0A0; outline-offset: 3px; }
+    @media (max-width: 600px) {
+        body.index-open .index-toggle { transform: translateX(12px); }
+        .reader-tools { left: auto; right: 8px; top: auto; bottom: 36vh; bottom: 36svh;
+            transform: translate(12px,50%); }
+        body.index-open .reader-tools { transform: translate(0,50%); }
+        .reader-tools .reader-top .index-star { width: 28px; height: 28px; }
+        .index-drawer, .reader-search { left: auto; right: 64px; top: auto;
+            bottom: 50vh; bottom: 50svh; width: calc(100vw - 76px); transform: translateY(50%); }
+        .reader-search .category-index { max-height: min(530px, calc(100vh - 106px));
+            max-height: min(530px, calc(100svh - 106px)); }
+    }
+    `;
+    // === 阅读工具栏尺寸优化 ===
+    style.textContent += `
+    .reader-tools {
+        width: 60px;
+        padding: 6px;
+        border-radius: 14px;
+    }
+
+    .reader-tools button {
+        height: 64px;
+        border-radius: 10px;
+    }
+
+    .reader-tools svg {
+        width: 27px;
+        height: 27px;
+    }
+
+.reader-tools .reader-top .index-star {
+        width: 30px;
+        height: 30px;
+    }
+
+    .reader-tool-divider {
+        margin: 0 9px;
+    }
+
+    /* 目录与搜索窗口同步向右移动 */
+    .index-drawer {
+        left: 80px;
+        width: min(310px, calc(100vw - 92px));
+    }
+
+    .reader-search {
+        left: 80px;
+        width: min(360px, calc(100vw - 92px));
+    }
+
+    /* 手机端工具栏尺寸 */
+    @media (max-width: 600px) {
+        .reader-tools {
+            width: 56px;
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .reader-tools button {
+            height: 58px;
+        }
+
+        .reader-tools svg {
+            width: 25px;
+            height: 25px;
+        }
+
+.reader-tools .reader-top .index-star {
+            width: 28px;
+            height: 28px;
+        }
+
+        .index-drawer,
+        .reader-search {
+            left: auto;
+            right: 74px;
+            width: calc(100vw - 86px);
+        }
+    }
+    `;
+
+    // === 全文搜索：全屏白幕与大尺寸搜索区域 ===
+    style.textContent += `
+    .reader-search {
+        position: fixed;
+        z-index: 250;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+
+        height: 100vh;
+        height: 100dvh;
+
+        padding: clamp(24px, 9vh, 80px) 24px 24px;
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+
+        overflow: hidden;
+        overscroll-behavior: contain;
+
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        transform: none;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s;
+    }
+
+    body.index-open.index-search-open .reader-search {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+
+        transition: opacity .25s ease;
+    }
+
+/* === 固定滚动条预留空间，防止页面偏移 === */
+html {
+    scrollbar-gutter: stable;
+}
+
+body.index-search-open {
+    overflow-y: hidden;
+}
+
+    /* === 搜索区域整体尺寸 === */
+    .reader-search-shell {
+   width: min(650px, 90vw, 100%);
+        height: 100%;
+        min-height: 0;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .reader-search-field {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    /* === 经典文库同款搜索框 === */
+    .reader-search input {
+        display: block;
+        width: 100%;
+
+padding: 20px 60px 20px 30px;
+line-height: normal;
+
+font-family: inherit;
+font-size: 20px;
+font-weight: 700;
+
+        color: #CC0000;
+        background: #FFFFFF;
+
+        border: 2px solid #CC0000;
+        border-radius: 40px;
+
+        outline: none;
+        box-shadow: none;
+
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    .reader-search input:focus,
+    .reader-search input:focus-visible {
+        outline: none;
+        box-shadow: none;
+        border-color: #CC0000;
+    }
+
+    .reader-search input::placeholder {
+        color: #FFCCCC;
+        font-weight: 400;
+    }
+
+    /* === 移除浏览器默认清除按钮 === */
+    .reader-search input::-webkit-search-cancel-button {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    .reader-search input::-ms-clear {
+        display: none;
+    }
+
+    /* === 注释弹窗同款圆形交互按钮 === */
+.reader-search-pages button {
+        appearance: none;
+        -webkit-appearance: none;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+        padding: 0;
+
+        border: none;
+        border-radius: 50%;
+
+        background: transparent;
+        color: #CC0000;
+
+        font: inherit;
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1;
+
+        cursor: pointer;
+
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+
+        touch-action: manipulation;
+
+        transition:
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    /* === 搜索框清除按钮渐显渐隐 === */
+    .reader-search-clear {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    .reader-search input:not(:placeholder-shown)
+    + .reader-search-clear {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            opacity .25s ease,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+/* 清除按钮保留红底白× */
+.reader-search-clear:hover {
+    background: #CC0000;
+    color: #FFFFFF;
+}
+
+/* 电脑端：保留翻页箭头悬停效果 */
+@media (hover: hover) and (pointer: fine) {
+    .reader-search-pages button:not(:disabled):hover {
+        background: #FFF0F0;
+        color: #CC0000;
+    }
+}
+
+/* 手机端：仅在按下箭头时显示粉色背景 */
+@media (hover: none), (pointer: coarse) {
+    .reader-search-pages button:not(:disabled):active {
+        background: #FFF0F0;
+        color: #CC0000;
+    }
+}
+
+    /* === 大尺寸搜索结果面板 === */
+    .reader-search-dropdown {
+        display: flex;
+        flex-direction: column;
+
+        flex: 0 1 auto;
+        min-height: 0;
+max-height: 65vh;
+max-height: 65dvh;
+
+margin-top: 15px;
+
+        background: #FFFFFF;
+        border: 1px solid #FFEEEE;
+        border-radius: 20px;
+
+        box-shadow: 0 15px 40px rgba(0,0,0,.08);
+
+        overflow: hidden;
+    }
+
+    .reader-search-dropdown[hidden] {
+        display: none;
+    }
+
+    .reader-search-status {
+        padding: 16px 30px;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    .reader-search-results {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .reader-search-result {
+padding: 16px 24px;
+
+font-size: 16px;
+line-height: 1.8;
+
+        border-bottom: 1px solid #FFF0F0;
+
+        transition: background-color .2s ease;
+    }
+
+    .reader-search-result:last-child {
+        border-bottom: none;
+    }
+
+    /* === 搜索关键词只使用红色粗体 === */
+    .reader-search-result mark {
+        color: #CC0000;
+        font-weight: 900;
+        background: transparent;
+    }
+
+    /* === 底部左右翻页箭头 === */
+    .reader-search-pages {
+        padding: 12px 24px;
+        flex-shrink: 0;
+
+        border-top: 1px solid #FFF0F0;
+
+        font-size: 14px;
+        color: #A80000;
+    }
+
+    .reader-search-pages button {
+        width: 40px;
+        height: 40px;
+    }
+
+/* 隐藏原有 SVG 箭头 */
+.reader-search-pages button svg {
+    display: none;
+}
+
+.reader-search-pages button::before {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+}
+
+.reader-search-pages .reader-prev::before {
+    content: "‹";
+    transform: translateX(-1px) translateY(-2px);
+}
+
+.reader-search-pages .reader-next::before {
+    content: "›";
+    transform: translateX(1px) translateY(-2px);
+}
+
+    .reader-search-pages button:disabled {
+        opacity: .3;
+        cursor: default;
+    }
+
+    /* === 正文关键词临时强调 === */
+    .reader-search-word {
+        color: #CC0000;
+        font-weight: 900;
+        background: transparent;
+
+        transition:
+            color .65s ease,
+            font-weight .65s ease;
+    }
+
+    /* === 手机端搜索界面 === */
+    @media (max-width: 600px) {
+        .reader-search {
+            padding: 24px 12px 14px;
+        }
+
+        .reader-search input {
+padding: 20px 52px 20px 30px;
+font-size: 20px;
+        }
+
+        .reader-search-clear {
+            right: 10px;
+        }
+
+        .reader-search-dropdown {
+            margin-top: 14px;
+            border-radius: 16px;
+        }
+
+        .reader-search-result {
+            padding: 16px 20px;
+            font-size: 16px;
+        }
+
+        .reader-search-status {
+            padding: 12px 20px;
+        }
+
+        .reader-search-pages {
+            padding: 8px 16px;
+        }
+    }
+    `;
+
+   
+    // === 搜索结果滚动条与圆角悬停 ===
+    style.textContent += `
+    .reader-search-results {
+        --directory-scrollbar-opacity: 1;
+
+        margin: 0 14px;
+        padding-right: 8px;
+
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        scrollbar-color:
+            rgba(204, 0, 0, var(--directory-scrollbar-opacity))
+            rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+
+        transition: --directory-scrollbar-opacity .25s ease;
+    }
+
+    /* === 滚动条宽度 === */
+    .reader-search-results::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    /* === 删除滚动条上下箭头 === */
+    .reader-search-results::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    /* === 滚动条轨道 === */
+    .reader-search-results::-webkit-scrollbar-track {
+        background: rgba(255, 245, 245, var(--directory-scrollbar-opacity));
+        border-radius: 999px;
+    }
+
+    /* === 红色圆角滑块 === */
+    .reader-search-results::-webkit-scrollbar-thumb {
+        background: rgba(204, 0, 0, var(--directory-scrollbar-opacity));
+        border-radius: 999px;
+    }
+
+    /* === 保留目录滚动条兼容机制 === */
+    @supports selector(::-webkit-scrollbar) {
+        .reader-search-results {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+        }
+    }
+
+/* === 搜索结果四周圆角 === */
+.reader-search-result {
+    border-radius: 12px;
+    padding: 16px 10px;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+    /* === 手机端滚动条位置 === */
+    @media (max-width: 600px) {
+        .reader-search-results {
+            margin: 0 10px;
+            padding-right: 6px;
+        }
+    }
+    `;
+
+    // === 搜索结果过渡与清除按钮优化 ===
+    style.textContent += `
+
+    /* 去掉底部分页区域的分隔线 */
+    .reader-search-pages {
+        border-top: none;
+    }
+
+    /* 搜索结果面板渐隐 */
+    .reader-search-dropdown {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s;
+    }
+
+    /* 搜索结果面板渐显 */
+    .reader-search-dropdown.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s;
+    }
+
+    /* 搜索清除按钮直接复用注释关闭按钮 */
+    .reader-search .reader-search-clear {
+        margin: 0;
+    }
+
+    `;
+
+    // === 搜索结果与翻页箭头独立过渡 ===
+    style.textContent += `
+
+    /* 无匹配内容时保留原来的居中留白 */
+    .reader-search-dropdown.is-single-page:not(.has-results) {
+        padding-bottom: 30px;
+    }
+
+    /* 翻页箭头渐显渐隐 */
+    .reader-search-pages button {
+        visibility: visible;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+    /* 单页时仅隐藏左右箭头，保留红星位置 */
+    .reader-search-dropdown.is-single-page .reader-search-pages button {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .25s ease,
+            visibility 0s linear .25s,
+            background-color .2s ease,
+            color .2s ease;
+    }
+
+
+
+    @media (max-width: 600px) {
+        .reader-search-dropdown.is-single-page:not(.has-results) {
+            padding-bottom: 24px;
+        }
+    }
+
+    `;
+
+    // === 搜索结果提示优化 ===
+    style.textContent += `
+    .reader-search-status[hidden] {
+        display: none;
+    }
+
+    /* 有匹配内容时保留顶部留白 */
+    .reader-search-dropdown.has-results {
+        padding-top: 0px;
+    }
+
+    /* 未找到匹配内容时的提示样式 */
+    .reader-search-status {
+        padding: 30px 20px 0;
+        color: #A80000;
+        font-size: 18px;
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+.reader-search-dropdown.has-results {
+    padding-top: 0px;
+}
+
+        .reader-search-status {
+            padding: 24px 16px 0;
+            font-size: 17px;
+        }
+    }
+    `;
+
+    // === 搜索分页红星与滚动条顶部留白 ===
+    style.textContent += `
+    .reader-search-pages > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #CC0000;
+        pointer-events: none;
+    }
+
+.reader-search-pages {
+    justify-content: center;
+    gap: 120px;
+}
+
+.reader-search-pages .index-star {
+    width: 30px;
+    height: 30px;
+    transform: none;
+}
+
+    /* 滚动条底部避开面板圆角 */
+    .reader-search-results::-webkit-scrollbar-track {
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+.reader-search-pages {
+    gap: 56px;
+}
+
+.reader-search-pages .index-star {
+    width: 28px;
+    height: 28px;
+}
+
+        .reader-search-results::-webkit-scrollbar-track {
+            margin-bottom: 16px;
+        }
+    }
+    `;
+
+    document.head.appendChild(style);
+
+    const tools = document.createElement('div');
+    tools.className = 'reader-tools';
+    tools.id = 'articleReaderTools';
+    tools.setAttribute('role', 'group');
+    tools.setAttribute('aria-label', '阅读工具栏');
+    tools.setAttribute('aria-hidden', 'true');
+    tools.inert = true;
+    tools.innerHTML = `
+        <button type="button" class="reader-toc"  aria-label="目录" aria-controls="articleIndexDrawer" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M9 5h12M9 12h12M9 19h12"/><circle cx="3.5" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="19" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+        </button>
+        <div class="reader-tool-divider" aria-hidden="true"></div>
+        <button type="button" class="reader-top"  aria-label="返回顶部"></button>
+        <div class="reader-tool-divider" aria-hidden="true"></div>
+        <button type="button" class="reader-find"  aria-label="全文搜索" aria-controls="articleReaderSearch" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        </button>`;
+    // 直接复制本站原有红星，形状及描边完全相同。
+    tools.querySelector('.reader-top').appendChild(indexToggle.querySelector('.index-star').cloneNode(true));
+    indexToggle.after(tools);
+    indexToggle.setAttribute('aria-controls', tools.id);
+    indexToggle.setAttribute('aria-label', '打开阅读工具栏');
+    const search = document.createElement('aside');
+    search.id = 'articleReaderSearch';
+    search.className = 'reader-search';
+    search.setAttribute('aria-label', '全文搜索');
+    search.setAttribute('aria-hidden', 'true');
+    search.inert = true;
+    search.innerHTML = `
+        <div class="reader-search-shell">
+
+            <div class="reader-search-field">
+                <input type="search" aria-label="搜索当前著作" placeholder="输入关键词..." maxlength="200" autocomplete="off">
+
+<button type="button" class="footnote-close reader-search-clear" aria-label="清空搜索">×</button>
+            </div>
+
+            <div class="reader-search-dropdown" hidden>
+                <div class="reader-search-status" role="status"></div>
+
+                <div class="reader-search-results"></div>
+
+                <div class="reader-search-pages" hidden>
+
+                    <button type="button" class="reader-prev" aria-label="上一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 5l-7 7 7 7"/>
+                        </svg>
+                    </button>
+
+                    <span></span>
+
+                    <button type="button" class="reader-next" aria-label="下一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+
+                </div>
+            </div>
+        </div>`;
+
+    // === 将搜索分页区域移动至结果顶部 ===
+    search.querySelector('.reader-search-pages').after(
+        search.querySelector('.reader-search-results')
+    );
+
+    indexDrawer.after(search);
+
+    const pageStar = search.querySelector('.reader-search-pages > span');
+
+    pageStar.setAttribute('aria-hidden', 'true');
+
+    pageStar.appendChild(
+        indexToggle.querySelector('.index-star').cloneNode(true)
+    );
+
+    search.querySelector('.reader-search-pages').setAttribute('role', 'group');
+
+    // === 清除关键词 ===
+    search.querySelector('.reader-search-clear').addEventListener('click', () => {
+        input.value = '';
+        clearTimeout(searchTimer);
+        runSearch();
+        input.focus({preventScroll:true});
+    });
+
+    // === 点击搜索区域外部关闭 ===
+    search.addEventListener('click', event => {
+        if (
+            event.target === search ||
+            event.target === search.querySelector('.reader-search-shell')
+        ) {
+            closeIndex();
+        }
+    });
+    const tocButton = tools.querySelector('.reader-toc');
+    const findButton = tools.querySelector('.reader-find');
+    const input = search.querySelector('input');
+    const status = search.querySelector('.reader-search-status');
+    const results = search.querySelector('.reader-search-results');
+    const pages = search.querySelector('.reader-search-pages');
+    const prev = pages.querySelector('.reader-prev');
+    const next = pages.querySelector('.reader-next');
+    const mobile = window.matchMedia('(max-width: 600px)');
+    let idleTimer, touching = false, mode = '', isJumping = false;
+
+    function refreshMobileIndex() {
+        clearTimeout(idleTimer);
+        body.classList.remove('index-idle');
+        if (!mobile.matches || !body.classList.contains('index-ready') ||
+            body.classList.contains('index-open') || touching) return;
+        idleTimer = setTimeout(() => {
+            if (mobile.matches && body.classList.contains('index-ready') &&
+                !body.classList.contains('index-open') && !touching) body.classList.add('index-idle');
+        }, 2000);
+    }
+    function setPanel(panel) {
+        mode = panel;
+        body.classList.toggle('index-toc-open', panel === 'toc');
+        body.classList.toggle('index-search-open', panel === 'search');
+        indexDrawer.inert = panel !== 'toc';
+        search.inert = panel !== 'search';
+        indexDrawer.setAttribute('aria-hidden', String(panel !== 'toc'));
+        search.setAttribute('aria-hidden', String(panel !== 'search'));
+        tocButton.setAttribute('aria-pressed', String(panel === 'toc'));
+        findButton.setAttribute('aria-pressed', String(panel === 'search'));
+        if (panel === 'toc' && typeof window.revealCapitalCurrent === 'function') window.revealCapitalCurrent();
+        if (panel === 'search') input.focus({preventScroll:true});
+    }
+    function openIndex() {
+        if (!body.classList.contains('index-ready')) return;
+        body.classList.add('index-open');
+        tools.inert = false;
+        tools.setAttribute('aria-hidden', 'false');
+        indexToggle.setAttribute('aria-expanded', 'true');
+        tocButton.focus({preventScroll:true});
+        indexToggle.disabled = true;
+        refreshMobileIndex();
+    }
+    function closeIndex(restoreFocus = true) {
+        if (!body.classList.contains('index-open')) return;
+        if (tools.contains(document.activeElement) || search.contains(document.activeElement) || indexDrawer.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+        setPanel('');
+        body.classList.remove('index-open');
+        tools.inert = true;
+        tools.setAttribute('aria-hidden', 'true');
+        indexToggle.setAttribute('aria-expanded', 'false');
+        indexToggle.disabled = !body.classList.contains('index-ready');
+        if (restoreFocus && !indexToggle.disabled) indexToggle.focus({preventScroll:true});
+        refreshMobileIndex();
+    }
+    function updateIndexButton() {
+        const ready = tocPanel.getBoundingClientRect().bottom <= 0;
+        if (!ready) {
+            closeIndex(false);
+            body.classList.remove('index-ready','index-idle');
+            clearTimeout(idleTimer);
+            indexToggle.disabled = true;
+        } else {
+            body.classList.add('index-ready');
+            indexToggle.disabled = body.classList.contains('index-open');
+            refreshMobileIndex();
+        }
+    }
+    indexToggle.addEventListener('click', openIndex);
+    indexMask.addEventListener('click', () => closeIndex());
+    tocButton.addEventListener('click', () => setPanel(mode === 'toc' ? '' : 'toc'));
+    findButton.addEventListener('click', () => setPanel(mode === 'search' ? '' : 'search'));
+    window.addEventListener('scroll', updateIndexButton, {passive:true});
+    window.addEventListener('resize', updateIndexButton);
+    window.addEventListener('pageshow', () => requestAnimationFrame(updateIndexButton));
+    document.addEventListener('touchstart', () => { touching = true; refreshMobileIndex(); }, {passive:true,capture:true});
+    function finishTouch(event) { touching = event.touches.length > 0; refreshMobileIndex(); }
+    document.addEventListener('touchend', finishTouch, {passive:true,capture:true});
+    document.addEventListener('touchcancel', finishTouch, {passive:true,capture:true});
+    document.addEventListener('click', refreshMobileIndex, {capture:true});
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && body.classList.contains('index-open')) closeIndex();
+    });
+
+    // 目录、顶部、搜索共用原有的 150ms 淡出 / 150ms 淡入跳转。
+    async function fadeJump(action) {
+        if (isJumping) return;
+        isJumping = true;
+        let layer;
+        try {
+            if (typeof Element.prototype.animate !== 'function') { action(); return; }
+            layer = document.createElement('div');
+            layer.setAttribute('aria-hidden','true');
+            layer.style.cssText = 'position:fixed;inset:0;background:#FDFDFD;z-index:10000;opacity:0;pointer-events:auto;';
+            body.appendChild(layer);
+            await layer.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-in-out',fill:'forwards'}).finished;
+            action();
+            await layer.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in-out',fill:'forwards'}).finished;
+        } finally {
+            if (layer) layer.remove();
+            isJumping = false;
+        }
+    }
+    function instantScroll(y) {
+        const root = document.documentElement;
+        const original = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+
+        try {
+            window.scrollTo({
+                left: 0,
+                top: Math.max(0, y),
+                behavior: 'instant'
+            });
+        } catch (error) {
+            window.scrollTo(0, Math.max(0, y));
+        } finally {
+            root.style.scrollBehavior = original;
+        }
+    }
+    // === 正文搜索关键词临时强调与恢复 ===
+    let highlightedParts = [];
+    let hitHoldTimer, hitRestoreTimer;
+
+    function clearHit() {
+        clearTimeout(hitHoldTimer);
+        clearTimeout(hitRestoreTimer);
+
+        highlightedParts.forEach(({node, inserted}) => {
+            const first = inserted[0];
+
+            if (!first.parentNode) return;
+
+            first.parentNode.insertBefore(node, first);
+
+            inserted.forEach(part => part.remove());
+        });
+
+        highlightedParts = [];
+    }
+
+    function highlightHit(hit) {
+        const {block, at, length} = hit;
+        const end = at + length;
+
+        block.parts.forEach(({node, start, end: partEnd}) => {
+
+            if (
+                partEnd <= at ||
+                start >= end ||
+                !node.parentNode
+            ) return;
+
+            const from = Math.max(0, at - start);
+            const to = Math.min(node.length, end - start);
+
+            const text = node.nodeValue;
+
+            // 保存关键词原有的颜色及字重
+            const computed = getComputedStyle(node.parentElement);
+            const originalColor = computed.color;
+            const originalWeight = computed.fontWeight;
+
+            const span = document.createElement('span');
+
+            span.className = 'reader-search-word';
+            span.textContent = text.slice(from, to);
+
+            const inserted = [];
+
+            if (from > 0) {
+                inserted.push(
+                    document.createTextNode(text.slice(0, from))
+                );
+            }
+
+            inserted.push(span);
+
+            if (to < text.length) {
+                inserted.push(
+                    document.createTextNode(text.slice(to))
+                );
+            }
+
+            const fragment = document.createDocumentFragment();
+
+            inserted.forEach(part => fragment.appendChild(part));
+
+            node.parentNode.replaceChild(fragment, node);
+
+            highlightedParts.push({
+                node,
+                inserted,
+                span,
+                originalColor,
+                originalWeight
+            });
+        });
+
+        // 保持红色粗体3秒
+        hitHoldTimer = setTimeout(() => {
+
+            highlightedParts.forEach(({
+                span,
+                originalColor,
+                originalWeight
+            }) => {
+                span.style.color = originalColor;
+                span.style.fontWeight = originalWeight;
+            });
+
+            // 渐变结束后恢复原始文字节点
+            hitRestoreTimer = setTimeout(clearHit, 700);
+
+        }, 3000);
+
+        return highlightedParts.length
+            ? highlightedParts[0].span
+            : block.el;
+    }
+    tools.querySelector('.reader-top').addEventListener('click', () => {
+        if (isJumping) return;
+        closeIndex(false); clearHit();
+        fadeJump(() => instantScroll(0));
+    });
+    document.querySelectorAll('.toc-panel a[href^="#"], .index-drawer a[href^="#"]').forEach(link => {
+        link.addEventListener('click', event => {
+            const target = document.getElementById(link.getAttribute('href').slice(1));
+            if (!target) return;
+            event.preventDefault();
+            if (isJumping) return;
+            closeIndex(false); clearHit();
+            fadeJump(() => target.scrollIntoView({behavior:'instant',block:'start'}));
+        });
+    });
+
+    // 全文搜索：只读取正文、标题、表格和可见文末注释，不修改原文 HTML。
+    let bookBlocks = null, hits = [], page = 0, query = '', searchTimer;
+    const pageSize = 50;
+    function getBookBlocks() {
+        if (bookBlocks) return bookBlocks;
+        const selector = '.article-header .article-title,.article-header .article-subtitle,.article-body p,.article-body h2,.article-body h3,.article-body h4,.article-body h5,.article-body h6,.article-body td,.article-body th,.article-body .footnote-entry,.article-body .capital-note,.article-body .capital-formula > div';
+        bookBlocks = Array.from(document.querySelectorAll(selector)).filter(el => {
+            if (el.closest('.editor-inline-note,[hidden]')) return false;
+            const note = el.closest('.footnote-entry,.capital-note');
+            if (note && note !== el) return false;
+            if (el.matches('td,th') && el.querySelector('p')) return false;
+            return true;
+        }).map(el => {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    return node.parentElement.closest('.citation-ref,.note-number,.editor-inline-note,[hidden]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                }
+            });
+            let text = '', node;
+            const parts = [];
+            while ((node = walker.nextNode())) {
+                parts.push({node,start:text.length,end:text.length + node.length});
+                text += node.nodeValue;
+            }
+            return {el,text,parts};
+        }).filter(block => block.text.trim());
+        return bookBlocks;
+    }
+    function runSearch() {
+        query = input.value.trim(); hits = []; page = 0; clearHit();
+        if (query) {
+            getBookBlocks().forEach(block => {
+                let start = 0, at;
+                while ((at = block.text.indexOf(query,start)) !== -1) {
+                    hits.push({block,at,length:query.length});
+                    start = at + query.length;
+                }
+            });
+        }
+        renderResults();
+    }
+    let dropdownHideTimer, panelHeightAnimation;
+    let renderedRows = [];
+    let stateTimer;
+    let stateAnimations = [];
+
+    // 取消尚未完成的状态切换动画
+    function cancelStateTransition() {
+        clearTimeout(stateTimer);
+
+        stateAnimations.forEach(animation => animation.cancel());
+
+        stateAnimations = [];
+    }
+
+    function renderResults() {
+        const dropdown = search.querySelector('.reader-search-dropdown');
+
+        cancelStateTransition();
+
+        const hasResults = hits.length > 0;
+        const hadResults = dropdown.classList.contains('has-results');
+
+        const stateChanged = query &&
+            dropdown.classList.contains('is-visible') &&
+            hasResults !== hadResults;
+
+        // 普通搜索直接更新，不播放结果动画
+        if (!stateChanged || typeof dropdown.animate !== 'function') {
+            renderResultsNow();
+            return;
+        }
+
+        const outgoing = hadResults ? [pages, results] : [status];
+
+        dropdown.inert = true;
+
+        // 仅在有匹配和无匹配之间切换时淡出旧状态
+        stateAnimations = outgoing.map(element => element.animate([
+            { opacity: 1 },
+            { opacity: 0 }
+        ], {
+            duration: 100,
+            easing: 'ease-in',
+            fill: 'forwards'
+        }));
+
+        stateTimer = setTimeout(() => {
+            cancelStateTransition();
+
+            // 连续输入时，不显示已经过期的结果
+            if (input.value.trim() !== query) {
+                dropdown.inert = false;
+                return;
+            }
+
+            renderResultsNow();
+
+            const incoming = hasResults ? [pages, results] : [status];
+
+            stateAnimations = incoming.map(element => element.animate([
+                { opacity: 0 },
+                { opacity: 1 }
+            ], {
+                duration: 120,
+                easing: 'ease-out'
+            }));
+
+        }, 100);
+    }
+
+    function renderResultsNow() {
+        const dropdown = search.querySelector('.reader-search-dropdown');
+        clearTimeout(dropdownHideTimer);
+
+        // 清空关键词时保留原有面板渐隐
+        if (!query) {
+            dropdown.classList.remove('is-visible');
+            dropdown.inert = true;
+
+            dropdownHideTimer = setTimeout(() => {
+                dropdown.hidden = true;
+
+                if (panelHeightAnimation) {
+                    panelHeightAnimation.cancel();
+                }
+            }, 250);
+
+            return;
+        }
+
+        const wasVisible = dropdown.classList.contains('is-visible');
+        const oldHeight = dropdown.getBoundingClientRect().height;
+
+        if (panelHeightAnimation) {
+            panelHeightAnimation.cancel();
+        }
+
+        // 保留红星及翻页箭头的独立显示逻辑
+        status.hidden = hits.length > 0;
+        status.textContent = hits.length > 0 ? '' : '未找到匹配内容';
+
+        dropdown.classList.toggle('has-results', hits.length > 0);
+
+        const totalPages = Math.ceil(hits.length / pageSize);
+
+        pages.hidden = totalPages === 0;
+
+        dropdown.classList.toggle('is-single-page', totalPages <= 1);
+
+        pages.setAttribute(
+            'aria-label',
+            '第 ' + (page+1) + ' 页，共 ' + totalPages + ' 页'
+        );
+
+        prev.disabled = page === 0;
+        next.disabled = page+1 >= totalPages;
+
+        const fragment = document.createDocumentFragment();
+        const nextRows = [];
+
+
+        hits.slice(page*pageSize, (page+1)*pageSize).forEach(hit => {
+            const {block, at, length} = hit;
+            const end = at + length;
+
+            // 复用仍然存在的搜索结果
+            const old = renderedRows.find(row =>
+                row.hit.block === block && row.hit.at === at
+            );
+
+            const button = old
+                ? old.button
+                : document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'reader-search-result';
+
+            // 只在内容实际变化时更新文字
+            if (!old || old.hit.length !== length) {
+                const before = Math.max(0, at-35);
+                const after = Math.min(block.text.length, end+45);
+
+                button.textContent =
+                    (before ? '…' : '') +
+                    block.text.slice(before, at);
+
+                const mark = document.createElement('mark');
+                mark.textContent = block.text.slice(at, end);
+                button.appendChild(mark);
+
+                button.appendChild(document.createTextNode(
+                    block.text.slice(end, after) +
+                    (after < block.text.length ? '…' : '')
+                ));
+            }
+
+            button.onclick = () => jumpToHit(hit);
+
+      
+
+            nextRows.push({hit, button});
+            fragment.appendChild(button);
+        });
+
+        // 同步更新结果，不等待旧内容渐隐
+        results.textContent = '';
+        results.appendChild(fragment);
+
+        renderedRows = nextRows;
+        results.scrollTop = 0;
+
+        dropdown.hidden = false;
+        dropdown.inert = false;
+
+        const newHeight = dropdown.getBoundingClientRect().height;
+
+        dropdown.classList.add('is-visible');
+
+        if (wasVisible && typeof dropdown.animate === 'function') {
+
+
+
+            // 面板高度变化时自然伸缩
+            if (Math.abs(newHeight - oldHeight) > 1) {
+                panelHeightAnimation = dropdown.animate([
+                    { height: oldHeight + 'px' },
+                    { height: newHeight + 'px' }
+                ], {
+                    duration: 120,
+                    easing: 'ease-out'
+                });
+            }
+        }
+    }
+    function jumpToHit(hit) {
+        if (isJumping) return;
+
+        clearTimeout(searchTimer);
+
+        closeIndex(false);
+
+        fadeJump(() => {
+            clearHit();
+
+            const target = highlightHit(hit);
+
+            const rect =
+                target.getClientRects()[0] ||
+                target.getBoundingClientRect();
+
+            instantScroll(
+                window.scrollY +
+                rect.top -
+                window.innerHeight * .28
+            );
+        });
+    }
+    function queueSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120); }
+    input.addEventListener('compositionstart', () => clearTimeout(searchTimer));
+    input.addEventListener('compositionend', queueSearch);
+    input.addEventListener('input', event => { if (!event.isComposing) queueSearch(); });
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); clearTimeout(searchTimer); runSearch(); } });
+    prev.addEventListener('click', () => { if(page > 0) { page--; renderResults(); } });
+    next.addEventListener('click', () => { if((page+1)*pageSize < hits.length) { page++; renderResults(); } });
+    updateIndexButton();
+})();
+
+
+
+// === 超大型著作阅读位置记忆：稳定正文块定位 + 原有像素位置回退 ===
+(() => {
+    const storageKey = "reading-position:" + window.location.pathname;
+    const anchorKey = "reading-anchor:" + window.location.pathname;
+    const readingLine = 80;
+    // 正文段落、各级标题、表格、引文和文末注释均使用稳定的阅读块。
+    const blocks = Array.from(document.querySelectorAll(
+        ".article-body > .capital-part-heading, .article-body > p, .article-body > blockquote, .article-body .section-block[id] > :not(section):not(.editor-inline-note), .article-footnotes[id] > :not(.editor-inline-note)"
+    ));
+    const keys = blocks.map(element => element.id ||
+        element.parentElement.id + ":" + Array.prototype.indexOf.call(element.parentElement.children, element));
+    const targets = new Map(keys.map((key, index) => [key, blocks[index]]));
+    let saveTimer;
+    let ready = false;
+    function saveReadingPosition() {
+        if (!ready) return;
+        try {
+            localStorage.setItem(storageKey, String(Math.max(0, window.scrollY)));
+            if (!blocks.length || blocks[0].getBoundingClientRect().top > readingLine) {
+                localStorage.removeItem(anchorKey);
+                return;
+            }
+            // 二分查找阅读线之前最近的文献块，避免滚动时遍历整卷正文。
+            let low = 0, high = blocks.length - 1;
+            while (low < high) {
+                const mid = Math.ceil((low + high) / 2);
+                if (blocks[mid].getBoundingClientRect().top <= readingLine) low = mid;
+                else high = mid - 1;
+            }
+            const rect = blocks[low].getBoundingClientRect();
+            const offset = readingLine - rect.top;
+            localStorage.setItem(anchorKey, JSON.stringify({
+                key: keys[low], offset, height: rect.height, width: window.innerWidth
+            }));
+        } catch (error) {}
+    }
+    window.addEventListener("pageshow", () => {
+        if (ready) return;
+        try {
+            const savedPosition = localStorage.getItem(storageKey);
+            if (savedPosition !== null && !window.location.hash) {
+                let position = Number(savedPosition);
+                try {
+                    const stored = JSON.parse(localStorage.getItem(anchorKey) || "null");
+                    const target = stored && targets.get(stored.key);
+                    if (target && Number.isFinite(stored.offset)) {
+                        const rect = target.getBoundingClientRect();
+                        let offset = stored.offset;
+                        // 设备宽度变化时按块内比例恢复；同宽度保持原来的像素偏移。
+                        if (stored.width !== window.innerWidth && stored.height > 0) {
+                            offset = stored.offset / stored.height * rect.height;
+                        }
+                        position = window.scrollY + rect.top + offset - readingLine;
+                    }
+                } catch (error) {}
+                if (Number.isFinite(position)) {
+                    window.scrollTo({ top: Math.max(0, position), behavior: "instant" });
+                }
+            }
+        } catch (error) {}
+        ready = true;
+    });
+    window.addEventListener("scroll", () => {
+        if (!ready) return;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveReadingPosition, 150);
+    }, { passive: true });
+    window.addEventListener("pagehide", saveReadingPosition);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") saveReadingPosition();
+    });
+})();
+
+// === 目录滚动条自动隐藏 ===
+(() => {
+    const idleDelay = 500;
+
+    document.querySelectorAll(
+  ".capital-toc-scroll, .index-scroll, .reader-search-results"
+    ).forEach(area => {
+const drawer = area.closest(".index-drawer, .reader-search");
+        let timer;
+
+        area.classList.add("scrollbar-auto-hide");
+
+        // 隐藏滚动条
+        function hide() {
+            clearTimeout(timer);
+            area.classList.remove("scrollbar-active");
+        }
+
+        // 显示滚动条并重新计时
+        function show() {
+            // 弹窗关闭或没有可滚动内容时不显示
+            if (
+                (drawer && drawer.getAttribute("aria-hidden") === "true") ||
+                area.scrollHeight <= area.clientHeight + 1
+            ) {
+                hide();
+                return;
+            }
+
+            area.classList.add("scrollbar-active");
+
+            clearTimeout(timer);
+
+            timer = setTimeout(hide, idleDelay);
+        }
+
+        // 滚动时显示
+        area.addEventListener("scroll", show, {
+            passive: true
+        });
+
+        // 使用鼠标滚轮时显示
+        area.addEventListener("wheel", show, {
+            passive: true
+        });
+
+        // 普通点击或触摸时显示；目录折叠按钮交给状态监听处理
+        area.addEventListener("pointerdown", event => {
+            if (event.target.closest(".tree-toggle")) return;
+            show();
+        }, {
+            passive: true
+        });
+
+        // 鼠标靠近滚动条时重新显示
+        area.addEventListener("pointermove", event => {
+            if (
+                area.getBoundingClientRect().right -
+                event.clientX <= 16
+            ) {
+                show();
+            }
+        }, {
+            passive: true
+        });
+
+        // 监听各级目录展开与收起
+        new MutationObserver(show).observe(area, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["hidden"]
+        });
+
+        // 监听红星浮动目录打开与关闭
+        if (drawer) {
+            new MutationObserver(() => {
+                if (drawer.getAttribute("aria-hidden") === "false") {
+                    requestAnimationFrame(show);
+                } else {
+                    hide();
+                }
+            }).observe(drawer, {
+                attributes: true,
+                attributeFilter: ["aria-hidden"]
+            });
+        }
+    });
+})();
+
+</script></body>
+</html>
